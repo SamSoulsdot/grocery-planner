@@ -256,7 +256,18 @@ class Planner(
         val breakfast = recipe.kind == RecipeKind.BREAKFAST
         val protein = protein(recipe)
         private val pieces = recipe.ingredients.filter { it.amount != null && catalog.ingredient(it.ingredientId).unit == MeasureUnit.PIECE }
-            .map { it.amount!! / recipe.servings }
+            .map { it.amount!! / recipe.servings }.toDoubleArray()
+        private var noiseSeed: Int? = null
+        private var noise = 0.0
+
+        /** Piccola preferenza pseudocasuale che dipende solo dal seme: rende diversi due piani altrimenti pari. */
+        fun noise(seed: Int): Double {
+            if (noiseSeed != seed) {
+                noise = (hash(seed, recipe.id) % NOISE).toDouble()
+                noiseSeed = seed
+            }
+            return noise
+        }
 
         /** Dosi scomode, come un quarto di uovo, sono sconsigliate ma non vietate. */
         fun awkward(servings: Int): Boolean = pieces.any { perServing ->
@@ -270,7 +281,7 @@ class Planner(
         return MEATS.firstOrNull { it in main } ?: main
     }
 
-    private val memo = HashMap<Long, Long>()
+    private val memo = CostCache()
 
     private fun cents(ingredient: Int, amount: Double, unspecified: Int): Long {
         // Arrotondare al milligrammo evita che errori accumulati cambino il numero di confezioni.
@@ -288,7 +299,12 @@ class Planner(
         private val unspecified = IntArray(ingredientIds.size)
         private val deltaAmount = DoubleArray(ingredientIds.size)
         private val deltaCount = IntArray(ingredientIds.size)
-        private val mains = start.indices.filter { start[it].slot.type != MealType.BREAKFAST }
+        private val days = IntArray(start.size) { start[it].slot.day }
+        private val mains = start.indices.filter { start[it].slot.type != MealType.BREAKFAST }.toIntArray()
+        private val positions = IntArray(start.size) { mains.indexOf(it) }
+
+        /** Costo attuale di ogni ingrediente: evita di ricalcolarlo per ogni ricetta provata. */
+        private val paid = LongArray(ingredientIds.size)
         private var cost = 0L
         private var monotony = 0.0
 
@@ -302,10 +318,17 @@ class Planner(
 
         fun set(index: Int, recipe: Compiled) {
             cost = costWith(index, recipe)
-            monotony += penalty(index, recipe) - (chosen[index]?.let { penalty(index, it) } ?: 0.0)
-            chosen[index]?.let { apply(it, base[index].servings, -1, amounts, unspecified) }
+            monotony += penalty(index, recipe) - currentPenalty(index)
+            val old = chosen[index]
+            old?.let { apply(it, base[index].servings, -1, amounts, unspecified) }
             apply(recipe, base[index].servings, 1, amounts, unspecified)
+            old?.let(::pay)
+            pay(recipe)
             chosen[index] = recipe
+        }
+
+        private fun pay(recipe: Compiled) {
+            for (id in recipe.ingredients) paid[id] = cents(id, amounts[id], unspecified[id])
         }
 
         private fun apply(recipe: Compiled, servings: Int, sign: Int, target: DoubleArray, counts: IntArray) {
@@ -329,7 +352,7 @@ class Planner(
             var change = 0L
             for (id in recipe.ingredients) {
                 if (deltaAmount[id] != 0.0 || deltaCount[id] != 0) {
-                    change += cents(id, amounts[id] + deltaAmount[id], unspecified[id] + deltaCount[id]) - cents(id, amounts[id], unspecified[id])
+                    change += cents(id, amounts[id] + deltaAmount[id], unspecified[id] + deltaCount[id]) - paid[id]
                 }
                 deltaAmount[id] = 0.0
                 deltaCount[id] = 0
@@ -339,11 +362,18 @@ class Planner(
 
         fun score(): Double = score(cost, monotony)
 
-        fun scoreWith(index: Int, recipe: Compiled): Double =
-            score(costWith(index, recipe), monotony + penalty(index, recipe) - (chosen[index]?.let { penalty(index, it) } ?: 0.0))
+        fun scoreWith(index: Int, recipe: Compiled): Double = scoreWith(index, recipe, currentPenalty(index))
+
+        private fun scoreWith(index: Int, recipe: Compiled, released: Double): Double =
+            score(costWith(index, recipe), monotony + penalty(index, recipe) - released)
+
+        private fun currentPenalty(index: Int): Double = chosen[index]?.let { penalty(index, it) } ?: 0.0
 
         // Le opzioni sono già in ordine di identificativo: a parità di valore vince sempre la prima.
-        fun best(index: Int): Compiled = options(index).minBy { scoreWith(index, it) }
+        fun best(index: Int): Compiled {
+            val released = currentPenalty(index)
+            return options(index).minBy { scoreWith(index, it, released) }
+        }
 
         fun cheapest(index: Int): Compiled = options(index).minBy { costWith(index, it) }
 
@@ -356,17 +386,25 @@ class Planner(
 
         /** Quanto la ricetta, in quella posizione, rende il piano monotono o scomodo. */
         private fun penalty(index: Int, recipe: Compiled): Double {
-            var result = (hash(seed, recipe.recipe.id) % NOISE).toDouble()
+            var result = recipe.noise(seed)
             if (recipe.awkward(base[index].servings)) result += AWKWARD
-            val repeats = chosen.indices.filter { it != index && chosen[it] === recipe }
-            if (recipe.breakfast) return result + repeats.size * REPEATED_BREAKFAST
-            result += repeats.size * REPEATED_MAIN + repeats.count { abs(base[it].slot.day - base[index].slot.day) <= 1 } * REPEATED_SOON
-            val position = mains.indexOf(index)
-            for (near in intArrayOf(position - 1, position + 1)) {
-                val other = mains.getOrNull(near)?.let { chosen[it] } ?: continue
+            val day = days[index]
+            var repeats = 0
+            var close = 0
+            for (other in chosen.indices) {
+                if (other == index || chosen[other] !== recipe) continue
+                repeats++
+                if (abs(days[other] - day) <= 1) close++
+            }
+            if (recipe.breakfast) return result + repeats * REPEATED_BREAKFAST
+            result += repeats * REPEATED_MAIN + close * REPEATED_SOON
+            val position = positions[index]
+            for (near in position - 1..position + 1 step 2) {
+                if (near !in mains.indices) continue
+                val other = chosen[mains[near]] ?: continue
                 if (other.recipe.cuisine == recipe.recipe.cuisine) result += SAME_CUISINE
                 if (other.protein == recipe.protein) result += SAME_PROTEIN
-                if (base[mains[near]].slot.day == base[index].slot.day && other.recipe.kind == recipe.recipe.kind) result += SAME_KIND
+                if (days[mains[near]] == day && other.recipe.kind == recipe.recipe.kind) result += SAME_KIND
             }
             return result
         }

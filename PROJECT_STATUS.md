@@ -28,15 +28,30 @@ Ultima esecuzione completa: 27 dicembre 2026.
 
 | Suite | Superati | Falliti |
 |---|---|---|
-| Motore Android (`:core`) | 68 | 0 |
+| Motore Android (`:core`) | 69 | 0 |
 | Client e sincronizzazione (`:cloud`) | 23 | 0 |
-| App su Robolectric: dati, account, percorsi completi (`:app`) | 24 | 0 |
+| App su Robolectric: dati, account, sincronizzazione (MockK), percorsi completi (`:app`) | 30 | 0 |
 | Backend con PostgreSQL reale | 225 | 0 |
 | End-to-end: client Android, FastAPI e PostgreSQL reali, accesso simulato | 3 | 0 |
 
 Altri controlli: Android Lint e ruff senza segnalazioni, `pip-audit` senza vulnerabilità note, nessun segreto trovato nel repository.
 
-@@EMULATORE@@
+### Prova su emulatore (Android 14)
+
+- **APK release** (firmato con una chiave usa e getta): configurazione iniziale, piano, lista, funzionamento senza rete, supermercati,
+  sostituzione di un pasto con ricalcolo di costo e budget, avviso di budget superato con alternative.
+- **Aggiornamento** da una versione precedente: piano e dati conservati.
+- **APK debug**: configurazione iniziale, piano e lista.
+- Nessun crash dell'app. L'emulatore non aveva accelerazione hardware, quindi i suoi tempi non dicono nulla su un telefono vero.
+
+### Prestazioni
+
+| Misura (computer di sviluppo) | Risultato |
+|---|---|
+| Primo piano dopo l'avvio | circa 105 ms (340 prima dell'ottimizzazione) |
+| Piano, mediana e massimo su 144 profili diversi | 13 ms e 170 ms |
+| API: catalogo completo | 21 ms, 283 kB |
+| API: negozi, prodotti, prezzi, ricette | 4-7 ms |
 
 Non provati: telefoni fisici, Supabase reale, immagine Docker del backend (mai costruita).
 

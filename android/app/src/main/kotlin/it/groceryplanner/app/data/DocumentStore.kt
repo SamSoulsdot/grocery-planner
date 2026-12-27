@@ -11,7 +11,6 @@ import it.groceryplanner.core.model.Pantry
 import it.groceryplanner.core.model.Profile
 import it.groceryplanner.core.shopping.ShoppingState
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.KSerializer
@@ -42,10 +41,20 @@ class DocumentStore(private val database: AppDatabase, private val now: () -> Lo
         value
     }
 
-    val user: Flow<UserData> = combine(
-        observe(DocumentKind.PROFILE, Profile.serializer()), observe(DocumentKind.PANTRY, Pantry.serializer()),
-        observe(DocumentKind.PLAN, MealPlan.serializer()), observe(DocumentKind.SHOPPING_LIST, ShoppingState.serializer()),
-    ) { profile, pantry, plan, shopping -> UserData(profile, pantry ?: Pantry(), plan, shopping ?: ShoppingState()) }
+    /**
+     * Una sola lettura per tutti i documenti: con letture separate, per un istante si vedrebbe un
+     * profilo nuovo (per esempio con un'allergia in più) accanto al piano vecchio.
+     */
+    val user: Flow<UserData> = dao.observeAll()
+        .map { rows -> rows.filter { it.kind != DocumentKind.PRICES.code }.associate { it.kind to it.payload } }
+        .distinctUntilChanged()
+        .map { payloads ->
+            fun <T : Any> document(kind: DocumentKind, serializer: KSerializer<T>): T? = payloads[kind.code]?.let { read(it, serializer) }
+            UserData(
+                document(DocumentKind.PROFILE, Profile.serializer()), document(DocumentKind.PANTRY, Pantry.serializer()) ?: Pantry(),
+                document(DocumentKind.PLAN, MealPlan.serializer()), document(DocumentKind.SHOPPING_LIST, ShoppingState.serializer()) ?: ShoppingState(),
+            )
+        }
 
     /**
      * Legge, trasforma e salva i dati dell'utente in un'unica transazione: una sincronizzazione

@@ -14,4 +14,4 @@ Prima versione.
 - Catalogo di 95 ricette con fonte, licenza e allergeni verificati in fase di compilazione.
 - Archivio di 8.818 punti vendita e 733 prodotti per Esselunga, Lidl, Eurospin, Conad, Coop, ALDI e MD.
 - Backend FastAPI con PostgreSQL, RLS, account e sincronizzazione fra telefoni.
-- Importazione di listini autorizzati e connettore Open Prices.
+- Importazione di listini autorizzati e connettore Open Prices, provato con dati reali.

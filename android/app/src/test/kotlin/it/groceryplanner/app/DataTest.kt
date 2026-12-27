@@ -13,6 +13,7 @@ import it.groceryplanner.core.UserData
 import it.groceryplanner.core.model.Pantry
 import it.groceryplanner.core.model.PantryItem
 import it.groceryplanner.core.model.Profile
+import it.groceryplanner.core.shopping.ShoppingState
 import java.io.File
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -20,6 +21,10 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import org.junit.Test
@@ -63,6 +68,20 @@ class DataTest {
         documents.edit { it.copy(profile = Profile(people = 4)) to Unit }
         assertFalse(documents.replace(LocalDocument(DocumentKind.PROFILE, JsonObject(emptyMap()), 5, false, 3_000), old.updatedAt))
         assertEquals(4, documents.get(DocumentKind.PROFILE, Profile.serializer())!!.people)
+    }
+
+    @Test
+    fun `chi osserva i dati non vede mai profilo e lista di momenti diversi`() = runBlocking {
+        val torn = mutableListOf<UserData>()
+        val reader = launch(Dispatchers.Default) {
+            documents.user.collect { if (it.profile != null && it.shopping.bought["sale"] != it.profile!!.people.toDouble()) torn += it }
+        }
+        repeat(300) { round ->
+            val people = 1 + round % 8
+            documents.edit { it.copy(profile = Profile(people = people), shopping = ShoppingState(bought = mapOf("sale" to people.toDouble()))) to Unit }
+        }
+        reader.cancelAndJoin()
+        assertEquals(emptyList(), torn)
     }
 
     @Test

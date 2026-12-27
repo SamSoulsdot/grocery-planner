@@ -42,6 +42,9 @@ interface DocumentDao {
     @Query("SELECT * FROM documents")
     suspend fun all(): List<DocumentRow>
 
+    @Query("SELECT * FROM documents")
+    fun observeAll(): Flow<List<DocumentRow>>
+
     @Query("SELECT COUNT(*) FROM documents WHERE dirty = 1")
     fun observeDirtyCount(): Flow<Int>
 
