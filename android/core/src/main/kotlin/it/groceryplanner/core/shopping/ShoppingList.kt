@@ -34,10 +34,14 @@ data class ShoppingState(
     val removed: Set<String> = emptySet(),
     val custom: List<CustomItem> = emptyList(),
     val customBought: Set<String> = emptySet(),
+    /** Ingrediente → supermercato diverso dal principale dove comprarlo. */
+    val places: Map<String, ChainId> = emptyMap(),
 )
 
 data class ShoppingLine(
     val ingredient: Ingredient,
+    /** Dove si compra; null se non è stato scelto nessun supermercato. */
+    val chain: ChainId?,
     /** Fabbisogno del piano al netto della dispensa; null: quanto basta. */
     val needed: Double?,
     val inPantry: Double?,
@@ -77,6 +81,9 @@ data class ShoppingList(
     val departments: List<Pair<String, List<ShoppingLine>>> = lines
         .groupBy { it.ingredient.department }.toList()
         .sortedBy { (name, _) -> DEPARTMENTS.indexOf(name).let { if (it < 0) DEPARTMENTS.size else it } }
+
+    /** Righe per supermercato, il principale per primo. Con un solo negozio c'è un solo gruppo. */
+    val stores: List<Pair<ChainId?, List<ShoppingLine>>> = lines.groupBy { it.chain }.toList().sortedWith(compareBy({ it.first != chain }, { it.first }))
 
     val totalCents: Long = lines.sumOf { it.cents } + custom.sumOf { it.cents ?: 0 }
     val inCartCents: Long = lines.filter { it.checked }.sumOf { it.cents } + custom.filter { it.id in customBought }.sumOf { it.cents ?: 0 }
@@ -120,7 +127,8 @@ object ShoppingListBuilder {
                 continue
             }
             if (id in state.removed && bought == null) continue
-            lines += line(ingredient, need, missing, bought, plan, pantry, prices.quote(chain, ingredient), state)
+            val place = state.places[id] ?: chain
+            lines += line(ingredient, place, need, missing, bought, plan, pantry, prices.quote(place, ingredient), state)
         }
         return ShoppingList(
             chain = chain,
@@ -133,7 +141,7 @@ object ShoppingListBuilder {
     }
 
     private fun line(
-        ingredient: Ingredient, need: Need?, missing: Missing?, bought: Double?, plan: MealPlan?,
+        ingredient: Ingredient, chain: ChainId?, need: Need?, missing: Missing?, bought: Double?, plan: MealPlan?,
         pantry: Pantry, quote: Quote, state: ShoppingState,
     ): ShoppingLine {
         val id = ingredient.id
@@ -157,7 +165,7 @@ object ShoppingListBuilder {
             null
         }
         return ShoppingLine(
-            ingredient = ingredient, needed = missing?.amount, inPantry = pantry.find(id)?.amount, basket = basket,
+            ingredient = ingredient, chain = chain, needed = missing?.amount, inPantry = pantry.find(id)?.amount, basket = basket,
             bought = bought, cents = boughtCents + basket.cents, quote = quote, paidCents = paid,
             edited = override != null, usedIn = need?.usedIn.orEmpty(), buyCloseTo = close,
         )

@@ -15,12 +15,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -52,7 +50,9 @@ import it.groceryplanner.app.ui.SourcesRoute
 import it.groceryplanner.app.ui.WorkspaceViewModel
 import it.groceryplanner.app.ui.appViewModel
 import it.groceryplanner.app.ui.capitalised
+import it.groceryplanner.app.ui.components.Button
 import it.groceryplanner.app.ui.components.Choices
+import it.groceryplanner.app.ui.components.FieldTitle
 import it.groceryplanner.app.ui.components.FoodFields
 import it.groceryplanner.app.ui.components.Glyph
 import it.groceryplanner.app.ui.components.Heading
@@ -60,12 +60,15 @@ import it.groceryplanner.app.ui.components.HouseholdFields
 import it.groceryplanner.app.ui.components.IngredientPicker
 import it.groceryplanner.app.ui.components.ListRow
 import it.groceryplanner.app.ui.components.Loading
+import it.groceryplanner.app.ui.components.MARGIN
 import it.groceryplanner.app.ui.components.MoneyFields
-import it.groceryplanner.app.ui.components.PriceTag
+import it.groceryplanner.app.ui.components.Muted
+import it.groceryplanner.app.ui.components.Price
 import it.groceryplanner.app.ui.components.Screen
 import it.groceryplanner.app.ui.components.Sheet
-import it.groceryplanner.app.ui.components.Shelf
 import it.groceryplanner.app.ui.components.Stepper
+import it.groceryplanner.app.ui.components.TasteFields
+import it.groceryplanner.app.ui.components.TextButton
 import it.groceryplanner.app.ui.count
 import it.groceryplanner.core.model.Format
 import it.groceryplanner.core.model.Ingredient
@@ -100,8 +103,8 @@ class ProfileViewModel(
             val change = repository.change { space ->
                 val old = space.user.profile
                 val updated = space.withProfile(profile)
-                // Un nuovo supermercato abituale vale subito anche per la spesa in corso.
-                val user = if (old?.preferredChain != profile.preferredChain) updated.user.copy(shopping = updated.user.shopping.copy(chain = null)) else updated.user
+                // I supermercati nuovi valgono subito anche per la spesa in corso.
+                val user = if (old?.chains != profile.chains) updated.user.copy(shopping = updated.user.shopping.copy(chain = null, places = updated.user.shopping.places.filterValues { it in profile.chains })) else updated.user
                 user to updated
             }
             when {
@@ -134,38 +137,41 @@ fun ProfileScreen(open: (Any) -> Unit, viewModel: ProfileViewModel = profileView
     val profile = space.user.profile ?: return Loading()
     Screen("Profilo") { padding ->
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding)) {
-            Shelf {
-                ListRow("Preferenze", detail = summary(profile, space.catalog.ingredients), icon = R.drawable.ic_edit, onClick = { open(EditProfileRoute) })
-                ListRow(
-                    "Dispensa", icon = R.drawable.ic_kitchen, onClick = { open(PantryRoute) },
-                    detail = if (space.pantry.items.isEmpty()) "Segna quello che hai già" else count(space.pantry.items.size, "prodotto", "prodotti"),
-                )
-                ListRow(
-                    "Prezzi che hai segnato", icon = R.drawable.ic_shopping_cart, onClick = { open(PricesRoute) },
-                    detail = if (prices.isEmpty()) "Nessuno, si aggiungono dalla lista" else count(prices.size, "prezzo", "prezzi"),
-                )
-                ListRow("Account", detail = accountSummary(account), icon = R.drawable.ic_sync, onClick = { open(AccountRoute) })
+            for (section in ProfileSection.entries) {
+                ListRow(section.label, detail = summary(section, profile, space.catalog.ingredients), onClick = { open(EditProfileRoute(section)) })
             }
-            Heading("Aspetto")
-            Choices(ThemeChoice.entries, { it == theme }, { it.label }, viewModel::theme)
-            Heading("Informazioni")
-            Shelf {
-                ListRow("Fonti e licenze", detail = "Ricette, prezzi, negozi e prodotti", icon = R.drawable.ic_info, onClick = { open(SourcesRoute) })
-            }
-            Text(
-                "Versione ${BuildConfig.VERSION_NAME}, catalogo ${space.catalog.data.version}", Modifier.padding(top = 16.dp),
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Heading("In casa")
+            ListRow(
+                "Dispensa", onClick = { open(PantryRoute) },
+                detail = if (space.pantry.items.isEmpty()) "Segna quello che hai già" else count(space.pantry.items.size, "prodotto", "prodotti"),
             )
+            ListRow(
+                "Prezzi che hai segnato", onClick = { open(PricesRoute) },
+                detail = if (prices.isEmpty()) "Nessuno, si aggiungono dalla lista" else count(prices.size, "prezzo", "prezzi"),
+            )
+            Heading("App")
+            ListRow("Account", detail = accountSummary(account), onClick = { open(AccountRoute) })
+            ListRow("Fonti e licenze", detail = "Ricette, prezzi, negozi e prodotti", onClick = { open(SourcesRoute) })
+            FieldTitle("Aspetto")
+            Choices(ThemeChoice.entries, { it == theme }, { it.label }, viewModel::theme)
+            Muted("Versione ${BuildConfig.VERSION_NAME}, catalogo ${space.catalog.data.version}", Modifier.padding(top = 20.dp))
         }
     }
 }
 
-private fun summary(profile: Profile, ingredients: Map<String, Ingredient>): String = listOfNotNull(
-    "${count(profile.people, "persona", "persone")}, ${count(profile.planDays, "giorno", "giorni")}, ${Format.euro(profile.weeklyBudgetCents)} a settimana",
-    "Alimentazione ${profile.diet.label.lowercase()}",
-    profile.avoidAllergens.takeIf { it.isNotEmpty() }?.sortedBy { it.ordinal }?.joinToString(", ") { it.label.lowercase() }?.let { "Allergie: $it" },
-    profile.dislikedIngredients.mapNotNull { ingredients[it]?.name?.lowercase() }.sorted().takeIf { it.isNotEmpty() }?.joinToString(", ")?.let { "Esclusi: $it" },
-).joinToString(". ")
+private fun summary(section: ProfileSection, profile: Profile, ingredients: Map<String, Ingredient>): String = when (section) {
+    ProfileSection.HOUSEHOLD ->
+        "${count(profile.people, "persona", "persone")}, ${count(profile.planDays, "giorno", "giorni")}, ricette fino a ${Format.minutes(profile.maxMinutes)}"
+    ProfileSection.MONEY -> "${Format.euro(profile.weeklyBudgetCents)} a settimana. " +
+        if (profile.chains.isEmpty()) "Nessun supermercato scelto" else profile.chains.joinToString(", ") { it.label }
+    ProfileSection.TASTE -> (if (profile.cuisines.isEmpty()) "Tutte le cucine" else profile.cuisines.sorted().joinToString(", ") { it.label }) +
+        if (profile.goals.isEmpty()) "" else ". " + profile.goals.sorted().joinToString(", ") { it.label.lowercase() }.capitalised()
+    ProfileSection.FOOD -> listOfNotNull(
+        profile.diet.label, profile.avoidAllergens.takeIf { it.isNotEmpty() }?.sorted()?.joinToString(", ") { it.label.lowercase() }?.let { "Allergie: $it" },
+        profile.dislikedIngredients.mapNotNull { ingredients[it]?.name?.lowercase() }.sorted().takeIf { it.isNotEmpty() }?.joinToString(", ")?.let { "Esclusi: $it" },
+        if (profile.avoidAlcohol) "Niente alcol" else null,
+    ).joinToString(". ")
+}
 
 private fun accountSummary(state: AccountState?): String = when (state) {
     null -> ""
@@ -180,7 +186,7 @@ private fun accountSummary(state: AccountState?): String = when (state) {
 }
 
 @Composable
-fun EditProfileScreen(onBack: () -> Unit, viewModel: ProfileViewModel = profileViewModel("edit")) {
+fun EditProfileScreen(section: ProfileSection, onBack: () -> Unit, viewModel: ProfileViewModel = profileViewModel("edit")) {
     val workspace by viewModel.workspace.collectAsStateWithLifecycle()
     val saved by viewModel.saved.collectAsStateWithLifecycle()
     ShowMessages(viewModel.messages)
@@ -193,22 +199,25 @@ fun EditProfileScreen(onBack: () -> Unit, viewModel: ProfileViewModel = profileV
     LaunchedEffect(saved) { if (saved) onBack() }
     BackHandler(profile != original) { leaving = true }
     Screen(
-        "Preferenze", onBack = leave,
+        section.label, onBack = leave,
         bottom = {
-            Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
+            Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = MARGIN, vertical = 12.dp)) {
                 if (problem != null) Text(problem, Modifier.padding(bottom = 8.dp), color = MaterialTheme.colorScheme.error)
                 Button({ viewModel.save(profile) }, Modifier.fillMaxWidth(), enabled = problem == null && profile != original) { Text("Salva") }
             }
         },
     ) { padding ->
         Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(padding)) {
-            Heading("A tavola")
-            HouseholdFields(profile) { profile = it }
-            Heading("Spesa")
-            MoneyFields(profile) { profile = it }
-            Stepper("Costo di viaggio al km", profile.travelCentsPerKm, 0..100, { profile = profile.copy(travelCentsPerKm = it) }, step = 5, text = { Format.euro(it.toLong()) })
-            Heading("Cibo")
-            FoodFields(profile, space.catalog) { profile = it }
+            when (section) {
+                ProfileSection.HOUSEHOLD -> HouseholdFields(profile) { profile = it }
+                ProfileSection.MONEY -> {
+                    MoneyFields(profile) { profile = it }
+                    Stepper("Costo di viaggio al km", profile.travelCentsPerKm, 0..100, { profile = profile.copy(travelCentsPerKm = it) }, step = 5, text = { Format.euro(it.toLong()) })
+                    Muted("Lo tolgo dal risparmio quando valuto un secondo negozio.")
+                }
+                ProfileSection.TASTE -> TasteFields(profile, space.catalog) { profile = it }
+                ProfileSection.FOOD -> FoodFields(profile, space.catalog) { profile = it }
+            }
         }
     }
     if (leaving) AlertDialog(
@@ -257,10 +266,10 @@ private fun PantrySheet(ingredient: Ingredient, item: PantryItem, save: (Double?
     var text by remember(item) { mutableStateOf(item.amount?.let { Format.number(it) }.orEmpty()) }
     val value = Format.parseNumber(text)
     Column(
-        Modifier.verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding().padding(horizontal = 16.dp).padding(bottom = 16.dp),
+        Modifier.verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding().padding(horizontal = MARGIN).padding(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(ingredient.name, style = MaterialTheme.typography.headlineSmall)
+        Text(ingredient.name, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         OutlinedTextField(
             text, { text = it }, Modifier.fillMaxWidth(), label = { Text("Quantità in ${ingredient.unit.symbol}") }, singleLine = true,
             isError = text.isNotEmpty() && value == null, supportingText = { Text("Lascia vuoto se ne hai abbastanza") },
@@ -294,7 +303,7 @@ fun PricesScreen(onBack: () -> Unit, viewModel: ProfileViewModel = profileViewMo
                     detail = "${record.chain.label}, ${ingredient?.let { Format.amount(record.amount, it.unit) } ?: Format.number(record.amount)}, ${Dates.full(record.observedOn)}",
                     trailing = {
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            PriceTag((record.price * 100).roundToLong(), true)
+                            Price((record.price * 100).roundToLong(), true)
                             IconButton({ viewModel.removePrice(record) }) { Glyph(R.drawable.ic_delete, "Elimina il prezzo") }
                         }
                     },
@@ -334,7 +343,7 @@ fun SourcesScreen(onBack: () -> Unit, viewModel: ProfileViewModel = profileViewM
             }
             item {
                 Heading("Caratteri e icone")
-                Text("Barlow e Barlow Condensed, SIL Open Font License 1.1. Material Symbols, Apache 2.0.", style = MaterialTheme.typography.bodyLarge)
+                Text("Alegreya Sans di Juan Pablo del Peral, SIL Open Font License 1.1. Material Symbols, Apache 2.0.", style = MaterialTheme.typography.bodyLarge)
             }
         }
     }

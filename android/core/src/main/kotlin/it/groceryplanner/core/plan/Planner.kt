@@ -4,6 +4,7 @@ import it.groceryplanner.core.model.Catalog
 import it.groceryplanner.core.model.MealPlan
 import it.groceryplanner.core.model.MealType
 import it.groceryplanner.core.model.MeasureUnit
+import it.groceryplanner.core.model.NutritionGoal
 import it.groceryplanner.core.model.Pantry
 import it.groceryplanner.core.model.PantryItem
 import it.groceryplanner.core.model.PlannedMeal
@@ -11,6 +12,7 @@ import it.groceryplanner.core.model.Profile
 import it.groceryplanner.core.model.Recipe
 import it.groceryplanner.core.model.RecipeKind
 import it.groceryplanner.core.model.Slot
+import it.groceryplanner.core.model.family
 import it.groceryplanner.core.price.PriceBook
 import it.groceryplanner.core.shopping.CostModel
 import it.groceryplanner.core.shopping.Needs
@@ -77,27 +79,30 @@ class Planner(
     private val candidates = MealType.entries.associateWith { RecipeFilter.candidates(catalog, profile, it) }
 
     /** Nuovo piano. Dei pasti in [keep] restano quelli bloccati e ancora compatibili con il profilo. */
-    fun generate(startDate: LocalDate, seed: Int = 0, keep: List<PlannedMeal> = emptyList()): PlanResult =
-        fill(startDate, seed, keep.filter { it.locked })
+    fun generate(
+        startDate: LocalDate, seed: Int = 0, keep: List<PlannedMeal> = emptyList(),
+        /** Ricette proposte di recente, dalla più nuova: si evitano finché ce ne sono altre adatte. */
+        recent: List<String> = emptyList(),
+    ): PlanResult = fill(startDate, Variation(seed, recent), keep.filter { it.locked })
 
     /**
      * Adatta un piano esistente a un profilo modificato: conserva i pasti ancora validi, sostituisce
      * gli altri e aggiunge o toglie giorni e pasti. Le porzioni cambiate a mano restano.
      */
     fun adapt(plan: MealPlan, previousPeople: Int): PlanResult = fill(
-        plan.startDate, plan.seed,
+        plan.startDate, plan.variation,
         plan.meals.map { if (it.servings == previousPeople) it.copy(servings = profile.people) else it },
     )
 
-    private fun fill(startDate: LocalDate, seed: Int, keep: List<PlannedMeal>): PlanResult {
+    private fun fill(startDate: LocalDate, variation: Variation, keep: List<PlannedMeal>): PlanResult {
         val slots = slots(profile.planDays, profile.mealTypes)
         val fixed = keep.filter { it.slot in slots && stillValid(it) }
         slots.map { it.type }.distinct().firstOrNull { type ->
             candidates.getValue(type).isEmpty() && slots.any { s -> s.type == type && fixed.none { it.slot == s } }
         }?.let { return PlanResult.NoRecipes(it, RecipeFilter.recoverable(catalog, profile, it)) }
 
-        val meals = search(slots, fixed, seed, Weights.VARIED)
-        val plan = MealPlan(startDate, profile.planDays, meals, seed, catalog.data.version)
+        val meals = search(slots, fixed, variation, Weights.VARIED)
+        val plan = MealPlan(startDate, profile.planDays, meals, variation.seed, catalog.data.version, variation.recent)
         return PlanResult.Ready(plan, check(plan), available(slots))
     }
 
@@ -133,7 +138,7 @@ class Planner(
         val current = plan.meal(slot) ?: return emptyList()
         val before = cost(plan.meals)
         val meals = plan.meals.sortedBy { it.slot }
-        val state = State(meals, plan.seed, Weights.VARIED)
+        val state = State(meals, plan.variation, Weights.VARIED)
         val index = meals.indexOfFirst { it.slot == slot }
         val planned = plan.meals.mapNotNull { it.recipeId }.toSet()
         return RecipeFilter.selectable(catalog, profile, slot.type).filter { it.id != current.recipeId }
@@ -156,13 +161,13 @@ class Planner(
 
     private fun alternatives(plan: MealPlan, fixed: List<PlannedMeal>, cost: Long): List<BudgetAlternative> = buildList {
         val budget = profile.weeklyBudgetCents
-        val cheapestMeals = search(plan.meals.map { it.slot }, fixed, plan.seed, Weights.CHEAPEST)
+        val cheapestMeals = search(plan.meals.map { it.slot }, fixed, plan.variation, Weights.CHEAPEST)
         val cheapest = cost(cheapestMeals)
         if (cheapest < cost) add(BudgetAlternative.CheapestPlan(plan.copy(meals = cheapestMeals), cheapest))
 
         val basics = Pantry.BASICS.filter { id -> pantry.find(id) == null }
         val stocked = Planner(catalog, profile, basics.fold(pantry) { all, id -> all.with(PantryItem(id)) }, prices)
-        val stockedMeals = stocked.search(plan.meals.map { it.slot }, fixed, plan.seed, Weights.VARIED)
+        val stockedMeals = stocked.search(plan.meals.map { it.slot }, fixed, plan.variation, Weights.VARIED)
         val stockedCost = stocked.cost(stockedMeals)
         val used = Needs.of(stockedMeals, catalog).keys.filter { it in basics }
         if (used.isNotEmpty() && stockedCost < cost) {
@@ -171,7 +176,7 @@ class Planner(
 
         if (cheapest > budget) {
             for (days in profile.planDays - 1 downTo 1) {
-                val meals = search(slots(days, profile.mealTypes), fixed.filter { it.slot.day < days }, plan.seed, Weights.CHEAPEST)
+                val meals = search(slots(days, profile.mealTypes), fixed.filter { it.slot.day < days }, plan.variation, Weights.CHEAPEST)
                 val reduced = cost(meals)
                 if (reduced <= budget) {
                     add(BudgetAlternative.FewerDays(days, plan.copy(days = days, meals = meals), reduced))
@@ -180,7 +185,7 @@ class Planner(
             }
             if (profile.mealsPerDay > 1) {
                 val types = profile.copy(mealsPerDay = profile.mealsPerDay - 1).mealTypes
-                val meals = search(slots(profile.planDays, types), fixed.filter { it.slot.type in types }, plan.seed, Weights.CHEAPEST)
+                val meals = search(slots(profile.planDays, types), fixed.filter { it.slot.type in types }, plan.variation, Weights.CHEAPEST)
                 val reduced = cost(meals)
                 if (reduced <= budget) add(BudgetAlternative.FewerMeals(profile.mealsPerDay - 1, plan.copy(meals = meals), reduced))
             }
@@ -191,30 +196,30 @@ class Planner(
     /** Arrotonda all'euro superiore, così il budget proposto basta davvero. */
     private fun roundUp(cents: Long) = (cents + 99) / 100 * 100
 
-    private fun search(slots: List<Slot>, fixed: List<PlannedMeal>, seed: Int, weights: Weights): List<PlannedMeal> {
+    private fun search(slots: List<Slot>, fixed: List<PlannedMeal>, variation: Variation, weights: Weights): List<PlannedMeal> {
         val pinned = fixed.associateBy { it.slot }
         val free = slots.indices.filter { slots[it] !in pinned }
         val empty = slots.map { pinned[it] ?: PlannedMeal(it, null, profile.people) }
 
         // Partenze diverse riducono il rischio di fermarsi su una soluzione mediocre.
-        val greedy = State(empty, seed, weights)
+        val greedy = State(empty, variation, weights)
         free.forEach { greedy.set(it, greedy.best(it)) }
-        val frugal = State(empty, seed, weights)
+        val frugal = State(empty, variation, weights)
         free.forEach { frugal.set(it, frugal.cheapest(it)) }
         val starts = mutableListOf(greedy, frugal)
         // Partendo dal piano più economico, se il budget è raggiungibile il risultato ci rientra.
-        if (weights == Weights.VARIED) starts += State(search(slots, fixed, seed, Weights.CHEAPEST), seed, weights)
+        if (weights == Weights.VARIED) starts += State(search(slots, fixed, variation, Weights.CHEAPEST), variation, weights)
         val best = starts.onEach { improve(it, free) }.minBy { it.score() }
-        return perturb(best, free, seed, weights).meals()
+        return perturb(best, free, variation, weights).meals()
     }
 
     /** Cambia alcuni pasti in modo pseudocasuale ma ripetibile e tiene il risultato solo se migliora. */
-    private fun perturb(start: State, free: List<Int>, seed: Int, weights: Weights): State {
+    private fun perturb(start: State, free: List<Int>, variation: Variation, weights: Weights): State {
         if (free.size < 3) return start
-        val random = Random(seed)
+        val random = Random(variation.seed)
         var best = start
         repeat(PERTURBATIONS) {
-            val trial = State(best.meals(), seed, weights)
+            val trial = State(best.meals(), variation, weights)
             repeat(minOf(4, free.size / 2)) {
                 val index = free[random.nextInt(free.size)]
                 trial.set(index, trial.options(index).let { it[random.nextInt(it.size)] })
@@ -254,19 +259,34 @@ class Planner(
         val perServing = DoubleArray(ingredients.size) { i -> totals.getValue(ingredients[i]).sumOf { it.amount ?: 0.0 } / recipe.servings }
         val unspecified = IntArray(ingredients.size) { i -> totals.getValue(ingredients[i]).count { it.amount == null } }
         val breakfast = recipe.kind == RecipeKind.BREAKFAST
-        val protein = protein(recipe)
+        val family = recipe.family
+        val main = mainIngredient(recipe)
+        val base = heaviest(recipe, BASES)
+
+        /** Quanto la ricetta si allontana da cucine e obiettivi scelti, qualunque sia la sua posizione. */
+        val offTaste: Double = run {
+            val elsewhere = !breakfast && profile.cuisines.isNotEmpty() && family !in profile.cuisines
+            // Senza valori nutrizionali affidabili la ricetta resta a metà classifica: non è né premiata né esclusa.
+            val distance = if (profile.goals.isEmpty()) 0.0 else 1 - (NutritionGoal.score(profile.goals, recipe.nutrition) ?: 0.5)
+            (if (elsewhere) OTHER_CUISINE else 0.0) + distance * GOAL
+        }
         private val pieces = recipe.ingredients.filter { it.amount != null && catalog.ingredient(it.ingredientId).unit == MeasureUnit.PIECE }
             .map { it.amount!! / recipe.servings }.toDoubleArray()
-        private var noiseSeed: Int? = null
-        private var noise = 0.0
+        private var known: Variation? = null
+        private var novelty = 0.0
 
-        /** Piccola preferenza pseudocasuale che dipende solo dal seme: rende diversi due piani altrimenti pari. */
-        fun noise(seed: Int): Double {
-            if (noiseSeed != seed) {
-                noise = (hash(seed, recipe.id) % NOISE).toDouble()
-                noiseSeed = seed
+        /**
+         * Una piccola preferenza pseudocasuale, che dipende solo dal seme e rende diversi due piani altrimenti
+         * pari, più il ricordo dei piani precedenti: le ricette appena proposte pesano più di quelle lontane.
+         */
+        fun staleness(variation: Variation): Double {
+            if (known !== variation) {
+                val age = variation.recent.indexOf(recipe.id)
+                val memory = if (age < 0) 0.0 else (if (breakfast) RECENT_BREAKFAST else RECENT_MAIN) * (1 - age.toDouble() / MealPlan.MEMORY)
+                novelty = hash(variation.seed, recipe.id) % NOISE + memory
+                known = variation
             }
-            return noise
+            return novelty
         }
 
         /** Dosi scomode, come un quarto di uovo, sono sconsigliate ma non vietate. */
@@ -275,11 +295,18 @@ class Planner(
         }
     }
 
-    private fun protein(recipe: Recipe): String {
+    /** Che cosa caratterizza il piatto: carne, pesce, legumi, uova, formaggio o verdura. */
+    private fun mainIngredient(recipe: Recipe): String {
         val main = recipe.ingredients.filter { catalog.ingredient(it.ingredientId).department in PROTEIN_DEPARTMENTS }
-            .maxByOrNull { it.amount ?: 0.0 }?.ingredientId ?: return "vegetale"
+            .maxByOrNull { it.amount ?: 0.0 }?.ingredientId ?: return heaviest(recipe, MEATLESS) ?: "verdura"
         return MEATS.firstOrNull { it in main } ?: main
     }
+
+    /** Il gruppo con la dose più grande fra quelli indicati, null se nessuno è presente. */
+    private fun heaviest(recipe: Recipe, groups: Map<String, String>): String? = recipe.ingredients
+        .mapNotNull { row -> groups[row.ingredientId]?.let { it to (row.amount ?: 0.0) } }.maxByOrNull { it.second }?.first
+
+    private val MealPlan.variation get() = Variation(seed, recent)
 
     private val memo = CostCache()
 
@@ -292,7 +319,7 @@ class Planner(
     }
 
     /** Piano parziale con costo e penalità aggiornati in modo incrementale. */
-    private inner class State(start: List<PlannedMeal>, private val seed: Int, private val weights: Weights) {
+    private inner class State(start: List<PlannedMeal>, private val variation: Variation, private val weights: Weights) {
         private val base = start
         private val chosen = arrayOfNulls<Compiled>(start.size)
         private val amounts = DoubleArray(ingredientIds.size)
@@ -308,6 +335,9 @@ class Planner(
         private var cost = 0L
         private var monotony = 0.0
 
+        /** Distanza complessiva da cucine e obiettivi scelti. */
+        private var offTaste = 0.0
+
         init {
             start.forEachIndexed { index, meal -> meal.recipeId?.let(compiled::get)?.let { set(index, it) } }
         }
@@ -320,6 +350,7 @@ class Planner(
             cost = costWith(index, recipe)
             monotony += penalty(index, recipe) - currentPenalty(index)
             val old = chosen[index]
+            offTaste += recipe.offTaste - (old?.offTaste ?: 0.0)
             old?.let { apply(it, base[index].servings, -1, amounts, unspecified) }
             apply(recipe, base[index].servings, 1, amounts, unspecified)
             old?.let(::pay)
@@ -360,12 +391,15 @@ class Planner(
             return change
         }
 
-        fun score(): Double = score(cost, monotony)
+        fun score(): Double = score(cost, monotony, offTaste)
 
         fun scoreWith(index: Int, recipe: Compiled): Double = scoreWith(index, recipe, currentPenalty(index))
 
         private fun scoreWith(index: Int, recipe: Compiled, released: Double): Double =
-            score(costWith(index, recipe), monotony + penalty(index, recipe) - released)
+            score(
+                costWith(index, recipe), monotony + penalty(index, recipe) - released,
+                offTaste + recipe.offTaste - (chosen[index]?.offTaste ?: 0.0),
+            )
 
         private fun currentPenalty(index: Int): Double = chosen[index]?.let { penalty(index, it) } ?: 0.0
 
@@ -377,16 +411,16 @@ class Planner(
 
         fun cheapest(index: Int): Compiled = options(index).minBy { costWith(index, it) }
 
-        private fun score(cents: Long, monotony: Double): Double {
+        private fun score(cents: Long, monotony: Double, offTaste: Double): Double {
             val excess = (cents - profile.weeklyBudgetCents).coerceAtLeast(0)
             val overspent = if (excess > 0) OVER_BUDGET_FIXED + excess * OVER_BUDGET else 0.0
             val tight = (cents - profile.weeklyBudgetCents * COMFORT).coerceAtLeast(0.0) * TIGHT
-            return cents * weights.cost + tight + overspent + monotony * weights.variety
+            return cents * weights.cost + tight + overspent + monotony * weights.variety + offTaste * weights.taste
         }
 
         /** Quanto la ricetta, in quella posizione, rende il piano monotono o scomodo. */
         private fun penalty(index: Int, recipe: Compiled): Double {
-            var result = recipe.noise(seed)
+            var result = recipe.staleness(variation)
             if (recipe.awkward(base[index].servings)) result += AWKWARD
             val day = days[index]
             var repeats = 0
@@ -398,22 +432,36 @@ class Planner(
             }
             if (recipe.breakfast) return result + repeats * REPEATED_BREAKFAST
             result += repeats * REPEATED_MAIN + close * REPEATED_SOON
+            // Sull'intera settimana: troppi piatti con lo stesso ingrediente principale o la stessa base stancano.
+            for (other in chosen.indices) {
+                val meal = chosen[other]
+                if (other == index || meal == null || meal === recipe || meal.breakfast) continue
+                if (meal.main == recipe.main) result += WEEKLY_MAIN
+                if (meal.base != null && meal.base == recipe.base) result += WEEKLY_BASE
+                // Chi sceglie più cucine si aspetta di trovarle tutte, non solo la più economica.
+                if (profile.cuisines.size > 1 && meal.family == recipe.family) result += WEEKLY_FAMILY
+            }
             val position = positions[index]
             for (near in position - 1..position + 1 step 2) {
                 if (near !in mains.indices) continue
                 val other = chosen[mains[near]] ?: continue
-                if (other.recipe.cuisine == recipe.recipe.cuisine) result += SAME_CUISINE
-                if (other.protein == recipe.protein) result += SAME_PROTEIN
+                // Chi sceglie una sola cucina la vuole vedere spesso.
+                if (profile.cuisines.size != 1 && other.recipe.cuisine == recipe.recipe.cuisine) result += SAME_CUISINE
+                if (other.main == recipe.main) result += SAME_MAIN
+                if (other.base != null && other.base == recipe.base) result += SAME_BASE
                 if (days[mains[near]] == day && other.recipe.kind == recipe.recipe.kind) result += SAME_KIND
             }
             return result
         }
     }
 
-    private enum class Weights(val cost: Double, val variety: Double) {
-        VARIED(0.25, 1.0),
-        CHEAPEST(1.0, 0.05),
+    private enum class Weights(val cost: Double, val variety: Double, val taste: Double) {
+        VARIED(0.25, 1.0, 1.0),
+        CHEAPEST(1.0, 0.05, 0.2),
     }
+
+    /** Che cosa distingue un piano da un altro a parità di dati: il seme e le ricette già viste. */
+    private class Variation(val seed: Int, val recent: List<String>)
 
     private companion object {
         // Penalità in centesimi equivalenti.
@@ -421,19 +469,49 @@ class Planner(
         const val OVER_BUDGET = 20.0
         // I prezzi sono in gran parte stime: oltre il 92% del budget la varietà deve valere di più.
         const val COMFORT = 0.92
-        const val TIGHT = 1.5
-        const val REPEATED_MAIN = 700.0
-        const val REPEATED_SOON = 500.0
-        const val REPEATED_BREAKFAST = 45.0
+        const val TIGHT = 3.0
+        // Un piatto torna nella stessa settimana solo se non c'è altro o se il budget non lascia scelta.
+        const val REPEATED_MAIN = 4_000.0
+        const val REPEATED_SOON = 1_500.0
+        const val REPEATED_BREAKFAST = 180.0
+
+        /** Meno di [REPEATED_MAIN]: finite le ricette della cucina scelta, meglio un'altra cucina che lo stesso piatto. */
+        const val OTHER_CUISINE = 2_500.0
+        const val RECENT_MAIN = 1_500.0
+        const val RECENT_BREAKFAST = 150.0
+        const val GOAL = 900.0
         const val SAME_CUISINE = 60.0
-        const val SAME_PROTEIN = 90.0
+        const val SAME_MAIN = 90.0
+        const val SAME_BASE = 70.0
+        const val WEEKLY_MAIN = 35.0
+        const val WEEKLY_BASE = 25.0
+        const val WEEKLY_FAMILY = 45.0
         const val SAME_KIND = 40.0
         const val AWKWARD = 150.0
-        const val NOISE = 180
+        const val NOISE = 260
         const val MAX_PASSES = 6
         const val PERTURBATIONS = 24
         val PROTEIN_DEPARTMENTS = setOf("Carne", "Pesce")
         val MEATS = listOf("pollo", "manzo", "maiale", "agnello", "tacchino", "vitello")
+
+        private fun groups(vararg entries: Pair<String, String>) =
+            entries.flatMap { (name, ids) -> ids.split(' ').map { it to name } }.toMap()
+
+        val MEATLESS = groups(
+            "legumi" to "lenticchie-rosse lenticchie ceci-scatola ceci-secchi fagioli-rossi fagioli-neri fagioli-cannellini fagioli-bianchi-spagna fagioli-borlotti " +
+                "fagioli-secchi fave piselli-surgelati piselli-spezzati",
+            "uova" to "uova",
+            "formaggio" to "parmigiano pecorino-romano gruyere appenzeller cheddar feta scamorza emmental formaggio-spalmabile mozzarella ricotta gorgonzola " +
+                "mascarpone provolone caciocavallo fontina taleggio",
+            "tofu" to "tofu",
+        )
+        val BASES = groups(
+            "pasta" to "spaghetti pasta-corta linguine fettuccine-uovo capelli-angelo lasagne noodles-uovo noodles-grano noodles-riso gnocchi",
+            "riso" to "riso-risotto riso-bomba riso-basmati riso-comune riso-integrale riso-jasmine",
+            "patate" to "patate patate-novelle patata-dolce",
+            "pane" to "pane-cassetta pane piadina-wrap",
+            "cereali" to "bulgur grits polenta farro orzo couscous quinoa",
+        )
 
         fun hash(seed: Int, id: String): Int {
             var value = seed * 31 + 17

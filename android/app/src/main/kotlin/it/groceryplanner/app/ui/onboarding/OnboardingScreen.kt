@@ -11,11 +11,8 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -30,11 +27,19 @@ import it.groceryplanner.app.data.GroceryRepository
 import it.groceryplanner.app.ui.LocalContainer
 import it.groceryplanner.app.ui.WorkspaceViewModel
 import it.groceryplanner.app.ui.appViewModel
+import it.groceryplanner.app.ui.components.Button
 import it.groceryplanner.app.ui.components.Choices
 import it.groceryplanner.app.ui.components.FoodFields
 import it.groceryplanner.app.ui.components.HouseholdFields
+import it.groceryplanner.app.ui.components.MARGIN
 import it.groceryplanner.app.ui.components.MoneyFields
+import it.groceryplanner.app.ui.components.Muted
+import it.groceryplanner.app.ui.components.OutlinedButton
 import it.groceryplanner.app.ui.components.Screen
+import it.groceryplanner.app.ui.components.TasteFields
+import it.groceryplanner.app.ui.components.TextButton
+import it.groceryplanner.app.ui.components.TileBand
+import it.groceryplanner.app.ui.components.outdent
 import it.groceryplanner.app.ui.profile.AccountScreen
 import it.groceryplanner.core.UserData
 import it.groceryplanner.core.Workspace
@@ -75,7 +80,7 @@ class OnboardingViewModel(repository: GroceryRepository) : WorkspaceViewModel(re
     }
 }
 
-private val TITLES = listOf("Chi mangia e quando", "Quanto e dove", "Che cosa mangiate", "Che cosa avete già")
+private val TITLES = listOf("Chi mangia e quando", "Quanto e dove", "Che cosa vi piace", "Che cosa evitate", "Che cosa avete già")
 
 @Composable
 fun OnboardingScreen(viewModel: OnboardingViewModel = appViewModel { OnboardingViewModel(it.repository) }) {
@@ -94,7 +99,7 @@ fun OnboardingScreen(viewModel: OnboardingViewModel = appViewModel { OnboardingV
     Screen(
         TITLES[step], onBack = if (step > 0) ({ step-- }) else null,
         bottom = {
-            Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = MARGIN, vertical = 12.dp), Arrangement.spacedBy(12.dp)) {
                 if (step < TITLES.lastIndex) {
                     Button({ step++ }, Modifier.weight(1f), enabled = step != 1 || problems.isEmpty()) { Text("Continua") }
                 } else {
@@ -108,7 +113,8 @@ fun OnboardingScreen(viewModel: OnboardingViewModel = appViewModel { OnboardingV
     ) { padding ->
         AnimatedContent(step, label = "passo") { current ->
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding)) {
-                Text("Passo ${current + 1} di ${TITLES.size}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (current == 0) TileBand(Modifier.outdent(MARGIN).padding(bottom = 12.dp), rows = 2)
+                Muted("Passo ${current + 1} di ${TITLES.size}")
                 when (current) {
                     0 -> {
                         HouseholdFields(draft.profile, viewModel::profile)
@@ -118,13 +124,14 @@ fun OnboardingScreen(viewModel: OnboardingViewModel = appViewModel { OnboardingV
                         MoneyFields(draft.profile, viewModel::profile)
                         problems.firstOrNull()?.let { Text(it, Modifier.padding(top = 12.dp), color = MaterialTheme.colorScheme.error) }
                     }
-                    2 -> FoodFields(draft.profile, catalog, viewModel::profile)
+                    2 -> TasteFields(draft.profile, catalog, viewModel::profile)
+                    3 -> FoodFields(draft.profile, catalog, viewModel::profile)
                     else -> {
                         Text(
                             "Segna i prodotti base che hai in casa: non finiranno nella lista. Gli altri si aggiungono dopo, dal profilo.",
                             Modifier.padding(vertical = 12.dp), style = MaterialTheme.typography.bodyLarge,
                         )
-                        Choices(Pantry.BASICS, { it in draft.basics }, { catalog.ingredient(it).name }, viewModel::toggleBasic)
+                        Choices(Pantry.BASICS, { it in draft.basics }, { catalog.ingredient(it).name }, viewModel::toggleBasic, multiple = true)
                     }
                 }
             }

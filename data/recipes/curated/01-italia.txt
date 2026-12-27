@@ -292,3 +292,199 @@ s: Aggiungi il formaggio spalmabile a pezzi e mescola fino a ottenere una crema.
 s: Versa il latte e porta a leggero bollore.
 s: Unisci il parmigiano, mescola finché è sciolto e togli dal fuoco.
 s: Scola la pasta e servila con la salsa.
+
+@ baked-mostaccioli
+t: Penne al forno piccanti con mozzarella
+c: italiana
+k: primo
+i: sugo-arrabbiata | 24 oz or 1 jar of Fradiavolo Sauce | =680 | 24 once. La salsa "fra diavolo" è un sugo di pomodoro piccante: in Italia il più simile è l'arrabbiata
+i: pasta-corta | 1 box mostaccioli rigati or penne rigate | =454 | una confezione americana da 16 once
+i: mozzarella | 8 oz shredded mozzarella cheese
+n: I've found that pre-shredded cheese
+s: Porta a bollore una pentola d'acqua e cuoci la pasta per 6 minuti, molto al dente.
+s: Mescola bene pasta e sugo in una pirofila.
+s: Copri con abbondante mozzarella grattugiata, meglio se tagliata al momento, finché non si vede più la pasta.
+s: Cuoci in forno a 175 °C per 20 minuti, oppure a 190 °C ventilato per 15 minuti.
+
+@ chicken-pasta-casserole
+t: Pasta al forno con pollo e mozzarella
+c: italoamericana
+k: piatto_unico
+i: pasta-corta | 16oz (450g) macaroni
+i: petto-pollo | 24oz (700g) raw chicken breast
+i: mozzarella | 9oz (250g) mozzarella cheese
+i: parmigiano | 1.5oz (40g) parmesan cheese
+i: pangrattato | 1.5oz (40g) bread crumbs
+i: polpa-pomodoro | 16oz (450g) diced tomatoes
+i: olio-evo | Some oil
+i: burro | oil and butter
+o: (Optional) More mozzarella and parmesan | facoltativo
+s: Scalda il forno a 200 °C.
+s: Taglia il pollo a dadini e cuocilo in padella con l'olio finché è cotto del tutto.
+s: Cuoci la pasta qualche minuto meno del solito, circa 7-8 minuti.
+s: Mescola pollo e pasta in una pirofila, unisci pomodoro e mozzarella e mescola ancora. Copri in modo uniforme con parmigiano e pangrattato e distribuisci circa un cucchiaio di burro.
+s: Cuoci in forno per 22-25 minuti, finché la superficie è dorata.
+
+@ chipolata-in-balsamic-vinegar
+t: Salsicce al forno con pomodorini e balsamico
+c: italiana
+k: secondo
+i: salsiccia | 12 chipolata sausages | =400 | 12 salsicce piccole e sottili da circa 33 g
+i: cipolla-rossa | 4 red onions
+i: pomodorini | 500g of cherry tomatoes
+i: aglio | 4 garlic cloves
+i: basilico | Fresh basil leaves
+i: aceto-balsamico | 3 tablespoons of balsamic vinegar ++ Black balsamic vinegar | =45 | 3 cucchiai, come indicato nei passaggi della fonte
+i: olio-evo | 3 tablespoons of oil
+i: pane-fresco | 1 loaf of ciabatta bread | =270 | una ciabatta media
+s: Scalda il forno a 200 °C.
+s: Metti le salsicce in una pirofila con le cipolle rosse a quarti.
+s: Unisci due spicchi d'aglio tritati e due interi con la buccia, da spalmare poi sul pane.
+s: Condisci con tre cucchiai di olio, mescola e cuoci per 30 minuti, girando tutto a metà cottura.
+s: Taglia a metà una parte dei pomodorini e lascia interi gli altri.
+s: Aggiungi pomodorini e tre cucchiai di aceto balsamico e cuoci per altri 30 minuti.
+s: Completa con basilico spezzettato e lascia riposare mentre scaldi il pane. Servi con il pane da intingere nel fondo.
+
+@ basic-meatballs
+t: Polpette di manzo e maiale al forno
+c: italoamericana
+k: secondo
+i: macinato-manzo | 1 pound ground beef
+i: macinato-maiale | 1 pound ground pork
+i: pangrattato | 1/2 cup italian breadcrumbs
+i: latte-intero | 1/3 cup milk
+i: cipolla | 1/4 cup yellow onion
+i: uova | 1 egg
+i: parmigiano | 1/2 cup shredded parmesan
+i: prezzemolo | 1/4-1/2 cup chopped parsley
+i: peperoncino-secco | 2 tbsp red pepper flakes
+i: origano | 2 tbsp dried oregano
+i: rosmarino | 1 tbsp rosemary
+i: basilico-secco | 1 tbsp basil
+i: aglio-polvere | 1 tbsp garlic powder
+i: olio-evo | 1-2 tbsp of oil
+o: Salt and pepper to taste | sale e pepe a piacere
+s: Scalda il forno a 200 °C.
+s: Riunisci in una ciotola tutti gli ingredienti, tranne l'olio, e mescolali.
+s: Compatta il composto con le mani e forma da 16 a 20 polpette grandi. Disponile su una teglia, se puoi con una griglia.
+s: Scalda uno o due cucchiai di olio in una padella ampia a fuoco medio-alto.
+s: Rosola le polpette poche alla volta, 2-3 minuti per lato, e rimettile sulla teglia. È normale che perdano un po' la forma.
+s: Finisci in forno finché sono cotte al cuore: circa 20 minuti se sono grandi, circa 10 se sono piccole. Con la carne macinata è bene arrivare a 71 °C al centro.
+s: Servi con la pasta o in un panino.
+
+@ spaghetti-and-meatballs
+t: Spaghetti con polpette al sugo
+c: italoamericana
+k: piatto_unico
+i: cipolla | 1/2 chopped sweet yellow onion
+i: aglio | 3 cloves chopped garlic
+i: carote | 1 cup finely chopped carrots
+i: funghi | 1 cup chopped cremini brown mushrooms ++ 1/2 cup finely chopped cremini brown mushrooms
+i: pomodori-pelati | 2 cans (28 oz.) Italian plum tomatoes | =1588 | due lattine da 28 once
+i: prezzemolo | 1/4 cup chopped fresh Italian parsley ++ 2 tbsp. finely chopped Italian parsley
+i: basilico | 1/4 cup chopped fresh basil ++ 2 tbsp. finely chopped basil
+i: concentrato-pomodoro | 3 tbsp. tomato paste
+i: parmigiano | 1/4 cup grated Parmesan-Romano cheese blend | =50 | un quarto di tazza nel sugo e uno nelle polpette. La fonte usa un misto di parmigiano e pecorino
+i: macinato-manzo | 1 lb. ground beef
+i: salsiccia | 1/2 lb. fresh bulk Italian style pork sausage
+i: uova | 2 large eggs
+i: pangrattato | 3/4 cup unseasoned breadcrumbs
+i: spaghetti | 1 1/2 lb. dry spaghetti
+i: olio-evo | Heat olive oil
+o: 1/4 cup red wine (optional) | facoltativo
+o: Red wine (optional) | facoltativo
+s: Scalda un po' d'olio in una pentola a fuoco medio-alto e cuoci la cipolla per 2 minuti. Unisci l'aglio per 30 secondi.
+s: Aggiungi carote e una tazza di funghi e cuoci per 2 minuti, poi il concentrato e cuoci ancora un minuto.
+s: Unisci i pelati e gran parte di basilico e prezzemolo. Schiaccia i pomodori finché il sugo si addensa, circa 5 minuti, poi abbassa la fiamma.
+s: Mescola con le mani manzo, salsiccia, erbe e funghi rimasti, uova, pangrattato, metà del parmigiano, sale e pepe, senza lavorare troppo.
+s: Forma polpettine da 2-3 cm e rosolale nell'olio per 2-3 minuti, senza cuocerle del tutto.
+s: Unisci al sugo il resto del parmigiano e le polpette. Cuoci a fuoco dolce per 30-45 minuti e intanto lessa la pasta.
+s: Se serve, allunga il sugo con un po' di acqua di cottura. Servi la pasta con sugo e polpette.
+
+@ ravioli
+t: Ravioli di ricotta e limone fatti in casa
+c: italiana
+k: primo
+r: 30 | let it rest in the fridge a bit so it's easier to roll out (15-30 mins)
+i: uova | 4 eggs ++ 1 egg
+i: farina-00 | 400 g 00 flour
+i: olio-evo | Drizzle of olive oil
+i: limone | 1 lemon
+i: pecorino-romano | 50 g grated Pecorino Romano cheese
+i: ricotta | 250 g ricotta
+o: Chopped leftover lobster legs, lobster tail, or minced crab (optional) | ripieno di mare, facoltativo
+s: Disponi la farina a fontana, rompi al centro quattro uova e aggiungi un filo d'olio.
+s: Incorpora la farina con una forchetta, poi impasta con le mani per 5-10 minuti finché l'impasto è liscio.
+s: Avvolgi l'impasto e lascialo riposare in frigorifero per 15-30 minuti.
+s: Mescola ricotta e l'uovo rimasto, unisci scorza e succo del limone, il pecorino grattugiato, sale e pepe.
+s: Dividi l'impasto in quattro e stendilo sottile, quasi trasparente, tenendo coperti i pezzi che non usi.
+s: Distribuisci il ripieno a cucchiaini, lasciando spazio intorno. Copri con un'altra sfoglia o ripiega la stessa e premi bene per far uscire l'aria. Se non si attacca, inumidisci il bordo.
+s: Taglia i ravioli e sigilla i bordi con una forchetta.
+s: Cuocili in acqua bollente salata per 1-2 minuti: sono pronti quando salgono a galla.
+
+@ herbs-pizza
+t: Pizza ripiena di spinaci e ricotta
+c: italiana
+k: piatto_unico
+r: 30 | 30 min for rising
+i: farina-00 | 350 g flour
+i: burro | 25 g butter
+i: lievito-birra | 15 g brewer's yeast
+i: olio-evo | extra-virgin olive oil or lard
+i: spinaci-surgelati | 500 g boiled herbs | =500 | la fonte chiede erbe già lessate, per esempio spinaci: quelli surgelati sono già scottati
+i: ricotta | 250 g ricotta
+i: pepe-nero | pepper (optional)
+i: noce-moscata | nutmeg (optional)
+s: Lessa gli spinaci, strizzali con cura e tritali finemente.
+s: Mescolali con ricotta, sale, pepe e noce moscata.
+s: Impasta la farina con acqua tiepida, un po' di sale e olio.
+s: Unisci il burro ammorbidito e il lievito e lavora fino a ottenere un impasto morbido.
+s: Dividi l'impasto in due e stendi due dischi spessi circa 1 cm.
+s: Metti il primo disco su carta forno, copri con il ripieno lasciando libero 1,5 cm di bordo, chiudi con l'altro disco e sigilla tutto intorno.
+s: Copri con un panno e lascia lievitare.
+s: Bucherella la superficie con una forchetta e cuoci in forno preriscaldato a 180 °C per 30 minuti.
+
+@ ragu-napoletano
+t: Ragù napoletano con carne e polpette
+c: italiana
+k: secondo
+i: pomodori-pelati | 6-10 lbs San Marzano plum tomatoes
+i: aglio | 8 cloves garlic ++ 4-8 cloves garlic minced
+i: cipolla | 1.5 white onions ++ 1/2 onion minced
+i: vino-rosso | 6-8 oz red wine | =240 | 8 once di liquido
+i: basilico | 8 fresh basil leaves ++ Sprig of fresh basil chopped | =10 | 8 foglie e un rametto
+i: origano | Dry oregano
+i: peperoncino-secco | Red pepper
+i: filetto-maiale | 1-2 lb pork tenderloin
+i: salsiccia | 1-2 lb sweet and or spicy Italian sausage
+i: manzo-spezzatino | 1 lb cubed stewing beef
+i: macinato-manzo | 1-2 lb total of ground beef chuck, veal, and pork | =907 | la fonte usa un misto di manzo, vitello e maiale
+i: pecorino-romano | 1 1/2 cups grated Pecorino Romano cheese
+i: pangrattato | 1 1/2 cups breadcrumbs
+i: uova | 2-3 eggs
+i: latte-intero | Splash of milk
+i: prezzemolo | Handfull of fresh parsley chopped
+i: olio-evo | olive oil and sear each meat
+o: Tomato paste (optional) | facoltativo
+s: Schiaccia i pelati con le mani, cuocili per circa 30 minuti e passali per togliere bucce e semi. Se hai già la passata, salta questo passaggio.
+s: Mescola con le mani macinato, pecorino, pangrattato, uova, un goccio di latte, prezzemolo, basilico, mezza cipolla e parte dell'aglio. Forma polpette tutte uguali.
+s: Copri d'olio il fondo di una pentola capiente e rosola una carne alla volta, comprese le polpette, senza cuocerle del tutto.
+s: Fai appassire cipolla e aglio, poi sfuma con il vino.
+s: Rimetti tutta la carne, unisci pomodoro e basilico e condisci con origano, peperoncino, sale, pepe e un pizzico di zucchero.
+s: Cuoci senza coperchio a fuoco bassissimo per 4-5 ore, mescolando perché non attacchi.
+s: Servi con ziti, penne o rigatoni. Sugo e carne si conservano in congelatore fino a 4-6 mesi.
+
+@ fennels-au-gratin
+t: Finocchi gratinati
+c: italiana
+k: contorno
+i: finocchio | 3 fennels
+i: pangrattato | grated bread
+i: parmigiano | grated cheese
+i: olio-evo | extra-virgin olive oil
+o: spices (optional) | facoltative
+s: Pulisci i finocchi e, se sono freschi, tieni da parte le barbe.
+s: Tagliali a fette di circa mezzo centimetro e disponili in una pirofila con pochissima acqua sul fondo.
+s: Condisci con olio, sale e pepe.
+s: Cospargi con abbondante formaggio grattugiato, poi con abbondante pangrattato. Aggiungi le barbe tenute da parte.
+s: Cuoci in forno a 200 °C per circa 45 minuti, finché i finocchi sono teneri.

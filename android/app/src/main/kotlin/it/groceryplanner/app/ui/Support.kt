@@ -58,6 +58,8 @@ fun ShowMessages(messages: Flow<String>) {
 
 object Dates {
     private val dayLong = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ITALY)
+    private val weekday = DateTimeFormatter.ofPattern("EEEE", Locale.ITALY)
+    private val short = DateTimeFormatter.ofPattern("EEE", Locale.ITALY)
     private val dayShort = DateTimeFormatter.ofPattern("d MMM", Locale.ITALY)
     private val full = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ITALY)
 
@@ -68,6 +70,14 @@ object Dates {
         else -> date.format(dayLong).capitalised()
     }
 
+    /** "Oggi", "Domani" o "Mercoledì": basta dentro la stessa settimana. */
+    fun weekday(date: LocalDate, today: LocalDate): String = when (date) {
+        today -> "Oggi"
+        today.plusDays(1) -> "Domani"
+        else -> date.format(weekday).capitalised()
+    }
+
+    fun shortDay(date: LocalDate): String = date.format(short).capitalised()
     fun long(date: LocalDate): String = date.format(dayLong).capitalised()
     fun range(from: LocalDate, to: LocalDate): String = if (from == to) from.format(dayShort) else "${from.format(dayShort)} – ${to.format(dayShort)}"
     fun full(date: LocalDate): String = date.format(full)

@@ -42,7 +42,8 @@ object StoreComparator {
     const val MIN_NET_SAVING_SHARE = 0.05
 
     fun compare(list: ShoppingList, prices: PriceBook, profile: Profile, distances: Map<ChainId, Double>): StoreComparison {
-        val open = list.lines.filter { !it.checked }
+        // Quello che l'utente ha già destinato a un altro negozio non entra nel confronto.
+        val open = list.lines.filter { !it.checked && it.chain == list.chain }
         val costs = ChainId.entries.associateWith { chain ->
             open.associate { line ->
                 val quote = prices.quote(chain, line.ingredient)
@@ -63,7 +64,9 @@ object StoreComparator {
         val home = list.chain ?: return StoreAdvice.NoPreferredStore
         val here = costs.getValue(home)
         var comparable = 0
-        val options = (ChainId.entries - home).mapNotNull { other ->
+        // Se l'utente ha scelto altri supermercati si confrontano quelli, altrimenti tutti.
+        val rivals = (profile.chains - home).ifEmpty { ChainId.entries - home }
+        val options = rivals.mapNotNull { other ->
             val there = costs.getValue(other)
             val shared = open.filter { here.getValue(it.id).first == PriceStatus.VERIFIED && there.getValue(it.id).first == PriceStatus.VERIFIED }
             comparable = maxOf(comparable, shared.size)

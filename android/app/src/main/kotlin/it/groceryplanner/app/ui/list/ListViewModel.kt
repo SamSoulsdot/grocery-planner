@@ -5,6 +5,7 @@ import it.groceryplanner.app.data.CatalogStore
 import it.groceryplanner.app.data.GroceryRepository
 import it.groceryplanner.app.ui.WorkspaceViewModel
 import it.groceryplanner.core.Workspace
+import it.groceryplanner.core.model.ChainId
 import it.groceryplanner.core.model.Format
 import it.groceryplanner.core.model.MeasureUnit
 import it.groceryplanner.core.price.Basket
@@ -44,6 +45,8 @@ class ListViewModel(repository: GroceryRepository, private val catalogs: Catalog
     fun restore(id: String) = edit { it.restoreLine(id) }
     fun haveAtHome(line: ShoppingLine) = edit("${line.ingredient.name}: aggiunto alla dispensa") { it.haveAtHome(line.id) }
 
+    fun buyAt(line: ShoppingLine, chain: ChainId) = edit { it.buyAt(listOf(line.id), chain) }
+
     fun saveCustom(id: String?, name: String, quantity: String, cents: Long?) =
         edit { it.saveCustom(CustomItem(id ?: UUID.randomUUID().toString(), name.trim(), quantity.trim(), cents)) }
 
@@ -68,12 +71,15 @@ fun ShoppingLine.quantityText(): String {
 
 /** Lista come testo semplice da inviare a un'altra persona. */
 fun ShoppingList.asText(space: Workspace): String = buildString {
-    appendLine("Lista della spesa" + (chain?.let { " da ${it.label}" } ?: ""))
-    for ((department, lines) in departments) {
-        val open = lines.filter { !it.checked }
-        if (open.isEmpty()) continue
-        appendLine().appendLine(department)
-        for (line in open) appendLine("- ${line.ingredient.name}, ${line.basket.describe(line)}")
+    appendLine("Lista della spesa" + (stores.singleOrNull()?.first?.let { " da ${it.label}" } ?: ""))
+    for ((place, here) in stores) {
+        if (stores.size > 1 && here.any { !it.checked }) appendLine().append("Da ").appendLine(place?.label)
+        for ((department, lines) in departments) {
+            val open = lines.filter { !it.checked && it.chain == place }
+            if (open.isEmpty()) continue
+            appendLine().appendLine(department)
+            for (line in open) appendLine("- ${line.ingredient.name}, ${line.basket.describe(line)}")
+        }
     }
     val others = custom.filter { it.id !in customBought }
     if (others.isNotEmpty()) appendLine().appendLine("Altro")

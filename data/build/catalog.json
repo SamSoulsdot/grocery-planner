@@ -1,5 +1,5 @@
 {
- "version": "64408cd9f33a",
+ "version": "41d098d8a9f4",
  "schemaVersion": 1,
  "priceReferences": [
   {
@@ -68,6 +68,29 @@
    "shelfDays": null,
    "referencePrice": {
     "perUnit": 0.032,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "aceto-balsamico",
+   "name": "Aceto balsamico di Modena",
+   "department": "Dispensa",
+   "unit": "ml",
+   "diet": "vegan",
+   "allergens": [
+    "solfiti"
+   ],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    250.0,
+    500.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.008,
     "referenceId": "stima"
    }
   },
@@ -219,6 +242,24 @@
    }
   },
   {
+   "id": "agnello-polpa",
+   "name": "Polpa di agnello",
+   "department": "Carne",
+   "unit": "g",
+   "diet": "meat",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": null,
+   "loose": true,
+   "packSizes": [],
+   "shelfDays": 3,
+   "referencePrice": {
+    "perUnit": 0.02,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "alloro",
    "name": "Foglie di alloro",
    "department": "Spezie",
@@ -343,6 +384,26 @@
    }
   },
   {
+   "id": "anice-stellato",
+   "name": "Anice stellato",
+   "department": "Spezie",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": 1.5,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    20.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.1,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "appenzeller",
    "name": "Formaggio Appenzeller",
    "department": "Formaggi",
@@ -421,6 +482,24 @@
    "loose": true,
    "packSizes": [],
    "shelfDays": 4,
+   "referencePrice": {
+    "perUnit": 0.007,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "avocado",
+   "name": "Avocado",
+   "department": "Ortofrutta",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": 200.0,
+   "density": null,
+   "loose": true,
+   "packSizes": [],
+   "shelfDays": 5,
    "referencePrice": {
     "perUnit": 0.007,
     "referenceId": "stima"
@@ -583,6 +662,50 @@
    "shelfDays": 4,
    "referencePrice": {
     "perUnit": 0.003,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "birra-frumento",
+   "name": "Birra di frumento",
+   "department": "Bevande",
+   "unit": "ml",
+   "diet": "vegan",
+   "allergens": [
+    "glutine"
+   ],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    500.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.004,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "birra-scura",
+   "name": "Birra scura",
+   "department": "Bevande",
+   "unit": "ml",
+   "diet": "vegan",
+   "allergens": [
+    "glutine"
+   ],
+   "possibleAllergens": [],
+   "pieceAmount": 330.0,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    330.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.005,
     "referenceId": "stima"
    }
   },
@@ -1046,13 +1169,13 @@
   },
   {
    "id": "chiodi-garofano",
-   "name": "Chiodi di garofano macinati",
+   "name": "Chiodi di garofano",
    "department": "Spezie",
    "unit": "g",
    "diet": "vegan",
    "allergens": [],
    "possibleAllergens": [],
-   "pieceAmount": null,
+   "pieceAmount": 0.1,
    "density": 0.42,
    "loose": false,
    "packSizes": [
@@ -1236,6 +1359,51 @@
    }
   },
   {
+   "id": "costine-maiale",
+   "name": "Costine di maiale",
+   "department": "Carne",
+   "unit": "g",
+   "diet": "meat",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": null,
+   "loose": true,
+   "packSizes": [],
+   "shelfDays": 3,
+   "referencePrice": {
+    "perUnit": 0.0085,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "cracker",
+   "name": "Cracker salati",
+   "department": "Dispensa",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [
+    "glutine"
+   ],
+   "possibleAllergens": [
+    "latte",
+    "sesamo",
+    "soia",
+    "uova"
+   ],
+   "pieceAmount": 3.0,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    500.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.005,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "creme-fraiche",
    "name": "Crème fraîche",
    "department": "Latticini e uova",
@@ -1349,6 +1517,53 @@
    }
   },
   {
+   "id": "doubanjiang",
+   "name": "Pasta di fave piccante (doubanjiang)",
+   "department": "Etnico",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [
+    "soia",
+    "glutine"
+   ],
+   "possibleAllergens": [
+    "sesamo"
+   ],
+   "pieceAmount": null,
+   "density": 1.15,
+   "loose": false,
+   "packSizes": [
+    230.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.014,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "edam",
+   "name": "Edam",
+   "department": "Formaggi",
+   "unit": "g",
+   "diet": "vegetarian",
+   "allergens": [
+    "latte"
+   ],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": 0.45,
+   "loose": false,
+   "packSizes": [
+    200.0
+   ],
+   "shelfDays": 20,
+   "referencePrice": {
+    "perUnit": 0.011,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "emmental",
    "name": "Emmental",
    "department": "Formaggi",
@@ -1387,6 +1602,29 @@
    "shelfDays": 5,
    "referencePrice": {
     "perUnit": 0.07,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "erbe-bruschetta",
+   "name": "Miscela di erbe per bruschetta",
+   "department": "Spezie",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [
+    "sedano",
+    "glutine"
+   ],
+   "pieceAmount": null,
+   "density": 0.3,
+   "loose": false,
+   "packSizes": [
+    40.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.06,
     "referenceId": "stima"
    }
   },
@@ -1483,6 +1721,52 @@
    "loose": false,
    "packSizes": [
     240.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.005,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "fagioli-neri-fermentati",
+   "name": "Fagioli neri fermentati (douchi)",
+   "department": "Etnico",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [
+    "soia"
+   ],
+   "possibleAllergens": [
+    "glutine"
+   ],
+   "pieceAmount": null,
+   "density": 0.6,
+   "loose": false,
+   "packSizes": [
+    180.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.014,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "fagioli-neri-secchi",
+   "name": "Fagioli neri secchi",
+   "department": "Dispensa",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [
+    "glutine"
+   ],
+   "pieceAmount": null,
+   "density": 0.8,
+   "loose": false,
+   "packSizes": [
+    400.0
    ],
    "shelfDays": null,
    "referencePrice": {
@@ -1616,6 +1900,28 @@
    }
   },
   {
+   "id": "farina-mais-precotta",
+   "name": "Farina di mais precotta per arepas",
+   "department": "Etnico",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [
+    "glutine"
+   ],
+   "pieceAmount": null,
+   "density": 0.6,
+   "loose": false,
+   "packSizes": [
+    1000.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.0035,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "farina-riso",
    "name": "Farina di riso",
    "department": "Dispensa",
@@ -1700,6 +2006,24 @@
    "shelfDays": null,
    "referencePrice": {
     "perUnit": 0.12,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "filetto-maiale",
+   "name": "Filetto di maiale",
+   "department": "Carne",
+   "unit": "g",
+   "diet": "meat",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": null,
+   "loose": true,
+   "packSizes": [],
+   "shelfDays": 3,
+   "referencePrice": {
+    "perUnit": 0.014,
     "referenceId": "stima"
    }
   },
@@ -1804,6 +2128,28 @@
    "shelfDays": 4,
    "referencePrice": {
     "perUnit": 0.005,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "funghi-scatola",
+   "name": "Funghi in scatola (sgocciolati)",
+   "department": "Dispensa",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [
+    "solfiti"
+   ],
+   "pieceAmount": null,
+   "density": 0.6,
+   "loose": false,
+   "packSizes": [
+    230.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.008,
     "referenceId": "stima"
    }
   },
@@ -2070,6 +2416,26 @@
    }
   },
   {
+   "id": "lievito-birra",
+   "name": "Lievito di birra fresco",
+   "department": "Frigo",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    25.0
+   ],
+   "shelfDays": 15,
+   "referencePrice": {
+    "perUnit": 0.01,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "lievito-dolci",
    "name": "Lievito per dolci",
    "department": "Dispensa",
@@ -2150,6 +2516,24 @@
    }
   },
   {
+   "id": "macinato-maiale",
+   "name": "Macinato di maiale",
+   "department": "Carne",
+   "unit": "g",
+   "diet": "meat",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": null,
+   "loose": true,
+   "packSizes": [],
+   "shelfDays": 1,
+   "referencePrice": {
+    "perUnit": 0.0095,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "macinato-manzo",
    "name": "Macinato di manzo",
    "department": "Carne",
@@ -2218,6 +2602,24 @@
    "shelfDays": 3,
    "referencePrice": {
     "perUnit": 0.0105,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "maiale-spalla",
+   "name": "Coppa o spalla di maiale a fette",
+   "department": "Carne",
+   "unit": "g",
+   "diet": "meat",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": 120.0,
+   "density": null,
+   "loose": true,
+   "packSizes": [],
+   "shelfDays": 3,
+   "referencePrice": {
+    "perUnit": 0.009,
     "referenceId": "stima"
    }
   },
@@ -2465,6 +2867,29 @@
    }
   },
   {
+   "id": "mozzarella",
+   "name": "Mozzarella",
+   "department": "Formaggi",
+   "unit": "g",
+   "diet": "vegetarian",
+   "allergens": [
+    "latte"
+   ],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": 0.47,
+   "loose": false,
+   "packSizes": [
+    125.0,
+    250.0
+   ],
+   "shelfDays": 7,
+   "referencePrice": {
+    "perUnit": 0.009,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "nocciole",
    "name": "Nocciole",
    "department": "Dispensa",
@@ -2554,6 +2979,61 @@
    "shelfDays": null,
    "referencePrice": {
     "perUnit": 0.007,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "noodles-istantanei",
+   "name": "Noodles istantanei",
+   "department": "Etnico",
+   "unit": "g",
+   "diet": "vegetarian",
+   "allergens": [
+    "glutine"
+   ],
+   "possibleAllergens": [
+    "uova",
+    "soia",
+    "latte",
+    "sesamo",
+    "sedano",
+    "senape",
+    "crostacei",
+    "pesce",
+    "molluschi",
+    "arachidi"
+   ],
+   "pieceAmount": 75.0,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    75.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.012,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "noodles-riso",
+   "name": "Noodles di riso",
+   "department": "Etnico",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [
+    "glutine"
+   ],
+   "pieceAmount": null,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    250.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.006,
     "referenceId": "stima"
    }
   },
@@ -2751,6 +3231,24 @@
    }
   },
   {
+   "id": "ossa-manzo",
+   "name": "Ossa di manzo per brodo",
+   "department": "Carne",
+   "unit": "g",
+   "diet": "meat",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": 300.0,
+   "density": null,
+   "loose": true,
+   "packSizes": [],
+   "shelfDays": 2,
+   "referencePrice": {
+    "perUnit": 0.003,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "pancetta-cubetti",
    "name": "Pancetta affumicata a cubetti",
    "department": "Salumi",
@@ -2770,6 +3268,24 @@
    "shelfDays": 15,
    "referencePrice": {
     "perUnit": 0.013,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "pancetta-fresca",
+   "name": "Pancetta fresca di maiale",
+   "department": "Carne",
+   "unit": "g",
+   "diet": "meat",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": null,
+   "loose": true,
+   "packSizes": [],
+   "shelfDays": 3,
+   "referencePrice": {
+    "perUnit": 0.009,
     "referenceId": "stima"
    }
   },
@@ -2797,6 +3313,31 @@
    "shelfDays": 5,
    "referencePrice": {
     "perUnit": 0.0034,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "pane-fresco",
+   "name": "Pane fresco (pagnotta, baguette o ciabatta)",
+   "department": "Pane",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [
+    "glutine"
+   ],
+   "possibleAllergens": [
+    "latte",
+    "soia",
+    "sesamo",
+    "uova"
+   ],
+   "pieceAmount": null,
+   "density": null,
+   "loose": true,
+   "packSizes": [],
+   "shelfDays": 2,
+   "referencePrice": {
+    "perUnit": 0.004,
     "referenceId": "stima"
    }
   },
@@ -3139,6 +3680,32 @@
    }
   },
   {
+   "id": "pate-fegato",
+   "name": "Paté di fegato",
+   "department": "Salumi",
+   "unit": "g",
+   "diet": "meat",
+   "allergens": [],
+   "possibleAllergens": [
+    "latte",
+    "glutine",
+    "uova",
+    "soia",
+    "guscio"
+   ],
+   "pieceAmount": null,
+   "density": 1.0,
+   "loose": false,
+   "packSizes": [
+    125.0
+   ],
+   "shelfDays": 20,
+   "referencePrice": {
+    "perUnit": 0.014,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "pecorino-romano",
    "name": "Pecorino Romano",
    "department": "Formaggi",
@@ -3177,6 +3744,26 @@
    "shelfDays": null,
    "referencePrice": {
     "perUnit": 0.045,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "pepe-sichuan",
+   "name": "Pepe di Sichuan",
+   "department": "Spezie",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": 0.35,
+   "loose": false,
+   "packSizes": [
+    25.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.16,
     "referenceId": "stima"
    }
   },
@@ -3237,6 +3824,33 @@
    }
   },
   {
+   "id": "pesto",
+   "name": "Pesto alla genovese",
+   "department": "Dispensa",
+   "unit": "g",
+   "diet": "vegetarian",
+   "allergens": [
+    "latte",
+    "guscio"
+   ],
+   "possibleAllergens": [
+    "arachidi",
+    "uova",
+    "soia"
+   ],
+   "pieceAmount": null,
+   "density": 1.0,
+   "loose": false,
+   "packSizes": [
+    190.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.014,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "petto-pollo",
    "name": "Petto di pollo",
    "department": "Carne",
@@ -3277,6 +3891,26 @@
    "shelfDays": 14,
    "referencePrice": {
     "perUnit": 0.006,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "pimento",
+   "name": "Pepe della Giamaica (pimento)",
+   "department": "Spezie",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": 0.4,
+   "loose": false,
+   "packSizes": [
+    30.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.09,
     "referenceId": "stima"
    }
   },
@@ -3498,6 +4132,46 @@
    }
   },
   {
+   "id": "quinoa",
+   "name": "Quinoa",
+   "department": "Dispensa",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [
+    "glutine"
+   ],
+   "pieceAmount": null,
+   "density": 0.72,
+   "loose": false,
+   "packSizes": [
+    400.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.009,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "ravanelli",
+   "name": "Ravanelli",
+   "department": "Ortofrutta",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": 15.0,
+   "density": null,
+   "loose": true,
+   "packSizes": [],
+   "shelfDays": 6,
+   "referencePrice": {
+    "perUnit": 0.004,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "relish-cetrioli",
    "name": "Cetriolini agrodolci (relish)",
    "department": "Dispensa",
@@ -3518,6 +4192,28 @@
    "shelfDays": null,
    "referencePrice": {
     "perUnit": 0.008,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "ricotta",
+   "name": "Ricotta",
+   "department": "Formaggi",
+   "unit": "g",
+   "diet": "vegetarian",
+   "allergens": [
+    "latte"
+   ],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": 1.03,
+   "loose": false,
+   "packSizes": [
+    250.0
+   ],
+   "shelfDays": 5,
+   "referencePrice": {
+    "perUnit": 0.006,
     "referenceId": "stima"
    }
   },
@@ -3806,6 +4502,30 @@
    "loose": false,
    "packSizes": [
     300.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.009,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "salsa-chili-pomodoro",
+   "name": "Salsa chili di pomodoro",
+   "department": "Dispensa",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [
+    "sedano",
+    "senape",
+    "solfiti"
+   ],
+   "pieceAmount": null,
+   "density": 1.1,
+   "loose": false,
+   "packSizes": [
+    340.0
    ],
    "shelfDays": null,
    "referencePrice": {
@@ -4453,6 +5173,27 @@
    }
   },
   {
+   "id": "spinaci-surgelati",
+   "name": "Spinaci surgelati",
+   "department": "Surgelati",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    450.0,
+    1000.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.0035,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "sriracha",
    "name": "Salsa sriracha",
    "department": "Etnico",
@@ -4492,6 +5233,30 @@
    "shelfDays": null,
    "referencePrice": {
     "perUnit": 0.002,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "sugo-arrabbiata",
+   "name": "Sugo pronto all'arrabbiata",
+   "department": "Dispensa",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [
+    "sedano",
+    "latte",
+    "glutine"
+   ],
+   "pieceAmount": 400.0,
+   "density": 1.05,
+   "loose": false,
+   "packSizes": [
+    400.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.0045,
     "referenceId": "stima"
    }
   },
@@ -4606,6 +5371,28 @@
    }
   },
   {
+   "id": "tortilla-mais",
+   "name": "Tortilla di mais",
+   "department": "Pane",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [
+    "glutine"
+   ],
+   "pieceAmount": 25.0,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    200.0
+   ],
+   "shelfDays": 30,
+   "referencePrice": {
+    "perUnit": 0.011,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "uova",
    "name": "Uova",
    "department": "Latticini e uova",
@@ -4626,6 +5413,28 @@
    "referencePrice": {
     "perUnit": 0.26,
     "referenceId": "mimit-cn-2024-07"
+   }
+  },
+  {
+   "id": "uvetta",
+   "name": "Uvetta",
+   "department": "Dispensa",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [
+    "solfiti"
+   ],
+   "pieceAmount": null,
+   "density": 0.6,
+   "loose": false,
+   "packSizes": [
+    250.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.007,
+    "referenceId": "stima"
    }
   },
   {
@@ -4679,6 +5488,30 @@
    }
   },
   {
+   "id": "vino-shaoxing",
+   "name": "Vino di riso Shaoxing",
+   "department": "Etnico",
+   "unit": "ml",
+   "diet": "vegan",
+   "allergens": [
+    "glutine"
+   ],
+   "possibleAllergens": [
+    "solfiti"
+   ],
+   "pieceAmount": null,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    500.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.009,
+    "referenceId": "stima"
+   }
+  },
+  {
    "id": "vitello-fettine",
    "name": "Fettine di vitello",
    "department": "Carne",
@@ -4693,6 +5526,33 @@
    "shelfDays": 2,
    "referencePrice": {
     "perUnit": 0.026,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "wurstel",
+   "name": "Würstel",
+   "department": "Salumi",
+   "unit": "g",
+   "diet": "meat",
+   "allergens": [],
+   "possibleAllergens": [
+    "latte",
+    "soia",
+    "senape",
+    "sedano",
+    "glutine",
+    "uova"
+   ],
+   "pieceAmount": null,
+   "density": null,
+   "loose": false,
+   "packSizes": [
+    250.0
+   ],
+   "shelfDays": 20,
+   "referencePrice": {
+    "perUnit": 0.008,
     "referenceId": "stima"
    }
   },
@@ -4840,6 +5700,27 @@
    "shelfDays": null,
    "referencePrice": {
     "perUnit": 0.00135,
+    "referenceId": "stima"
+   }
+  },
+  {
+   "id": "zucchero-canna",
+   "name": "Zucchero di canna",
+   "department": "Dispensa",
+   "unit": "g",
+   "diet": "vegan",
+   "allergens": [],
+   "possibleAllergens": [],
+   "pieceAmount": null,
+   "density": 0.85,
+   "loose": false,
+   "packSizes": [
+    500.0,
+    1000.0
+   ],
+   "shelfDays": null,
+   "referencePrice": {
+    "perUnit": 0.0029,
     "referenceId": "stima"
    }
   },
@@ -5124,6 +6005,66 @@
    "verified": true
   },
   {
+   "id": "baked-mostaccioli",
+   "title": "Penne al forno piccanti con mozzarella",
+   "cuisine": "italiana",
+   "kind": "primo",
+   "servings": 8,
+   "prepMinutes": 15,
+   "cookMinutes": 20,
+   "restMinutes": 0,
+   "totalMinutes": 35,
+   "difficulty": "facile",
+   "diet": "vegetarian",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "latte"
+   ],
+   "possibleAllergens": [
+    "sedano"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "sugo-arrabbiata",
+     "amount": 680.0,
+     "sourceText": "24 oz or 1 jar of Fradiavolo Sauce",
+     "note": "24 once. La salsa \"fra diavolo\" è un sugo di pomodoro piccante: in Italia il più simile è l'arrabbiata"
+    },
+    {
+     "ingredientId": "pasta-corta",
+     "amount": 454.0,
+     "sourceText": "1 box mostaccioli rigati or penne rigate",
+     "note": "una confezione americana da 16 once"
+    },
+    {
+     "ingredientId": "mozzarella",
+     "amount": 226.8,
+     "sourceText": "8 oz shredded mozzarella cheese",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Porta a bollore una pentola d'acqua e cuoci la pasta per 6 minuti, molto al dente.",
+    "Mescola bene pasta e sugo in una pirofila.",
+    "Copri con abbondante mozzarella grattugiata, meglio se tagliata al momento, finché non si vede più la pasta.",
+    "Cuoci in forno a 175 °C per 20 minuti, oppure a 190 °C ventilato per 15 minuti."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "zyansheep",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/baked-mostaccioli.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "97a4f901f2559b20145154b18c1dbf5ff22ddfea103f0617d60ba57ddf8c68b2"
+   },
+   "verified": true
+  },
+  {
    "id": "baked-pasta-with-broccoli",
    "title": "Pasta al forno con broccoli e scamorza",
    "cuisine": "italiana",
@@ -5202,6 +6143,136 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "74d24fa7715337d3422aa51fd2755120011c7605d2db2ed6b8dafb30dafa624f"
+   },
+   "verified": true
+  },
+  {
+   "id": "baked-rice",
+   "title": "Riso al forno alla valenciana",
+   "cuisine": "spagnola",
+   "kind": "piatto_unico",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 60,
+   "restMinutes": 0,
+   "totalMinutes": 80,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [],
+   "possibleAllergens": [
+    "glutine",
+    "latte",
+    "sedano",
+    "senape",
+    "soia",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "riso-bomba",
+     "amount": 400.0,
+     "sourceText": "400 g of bomba rice",
+     "note": null
+    },
+    {
+     "ingredientId": "ceci-scatola",
+     "amount": 150.0,
+     "sourceText": "150 g of cooked chickpeas",
+     "note": null
+    },
+    {
+     "ingredientId": "costine-maiale",
+     "amount": 500.0,
+     "sourceText": "500 g of pork ribs",
+     "note": null
+    },
+    {
+     "ingredientId": "pancetta-fresca",
+     "amount": 200.0,
+     "sourceText": "200 g of pork belly",
+     "note": null
+    },
+    {
+     "ingredientId": "patate",
+     "amount": 200.0,
+     "sourceText": "1 medium potato",
+     "note": null
+    },
+    {
+     "ingredientId": "pomodori",
+     "amount": 150.0,
+     "sourceText": "1 large tomato",
+     "note": "un pomodoro grande"
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 50.0,
+     "sourceText": "1 whole garlic head",
+     "note": "una testa intera"
+    },
+    {
+     "ingredientId": "polpa-pomodoro",
+     "amount": 100.0,
+     "sourceText": "100 g of crushed tomatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": 50.0,
+     "sourceText": "50 ml of extra virgin olive oil",
+     "note": null
+    },
+    {
+     "ingredientId": "brodo-manzo",
+     "amount": 800.0,
+     "sourceText": "800 ml of hot broth",
+     "note": null
+    },
+    {
+     "ingredientId": "paprika",
+     "amount": 2.3,
+     "sourceText": "1 teaspoon of sweet paprika",
+     "note": null
+    },
+    {
+     "ingredientId": "zafferano",
+     "amount": null,
+     "sourceText": "A few saffron threads",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Scalda il forno a 220 °C, sopra e sotto.",
+    "Sbuccia la patata e tagliala a fette di 1 cm.",
+    "In una casseruola adatta al forno scalda l'olio a fuoco medio-alto. Rosola costine e pancetta finché sono dorate e croccanti e tienile da parte.",
+    "Nello stesso olio friggi le fette di patata finché sono dorate e tienile da parte.",
+    "Unisci la paprika all'olio mescolando in fretta, poi la polpa di pomodoro e cuoci finché l'olio si separa.",
+    "Aggiungi ceci e riso e mescola per un paio di minuti.",
+    "Rimetti costine, pancetta e patate, disponi al centro la testa d'aglio intera e sopra le fette di pomodoro.",
+    "Versa il brodo caldo fino a coprire, unisci lo zafferano e regola di sale.",
+    "Cuoci in forno per 20-25 minuti, finché il riso ha assorbito tutto il brodo. Copri con un panno e lascia riposare 5 minuti."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "2 blood sausages (morcillas de cebolla)",
+     "reason": "la morcilla con cipolla è poco reperibile in Italia. Se la trovi, scottala nell'olio e mettila sopra il riso"
+    },
+    {
+     "sourceText": "Salt to taste",
+     "reason": "sale a piacere"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "daviduhden",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/baked-rice.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "3dfdc5c8d5b0de3df2e3552ce7c5bac5ec7e24b00ca0aea17d8ee0ee06f7cb1f"
    },
    "verified": true
   },
@@ -5286,6 +6357,144 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "f85957ef0996704c8a8989449a4b8a1e5e21449c5a05595091249843735bf7b6"
+   },
+   "verified": true
+  },
+  {
+   "id": "basic-meatballs",
+   "title": "Polpette di manzo e maiale al forno",
+   "cuisine": "italoamericana",
+   "kind": "secondo",
+   "servings": 4,
+   "prepMinutes": null,
+   "cookMinutes": 25,
+   "restMinutes": 0,
+   "totalMinutes": 25,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [
+    "caglio_animale"
+   ],
+   "allergens": [
+    "glutine",
+    "latte",
+    "uova"
+   ],
+   "possibleAllergens": [
+    "sesamo",
+    "soia"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "macinato-manzo",
+     "amount": 453.6,
+     "sourceText": "1 pound ground beef",
+     "note": null
+    },
+    {
+     "ingredientId": "macinato-maiale",
+     "amount": 453.6,
+     "sourceText": "1 pound ground pork",
+     "note": null
+    },
+    {
+     "ingredientId": "pangrattato",
+     "amount": 54.0,
+     "sourceText": "1/2 cup italian breadcrumbs",
+     "note": null
+    },
+    {
+     "ingredientId": "latte-intero",
+     "amount": 80.0,
+     "sourceText": "1/3 cup milk",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 39.0,
+     "sourceText": "1/4 cup yellow onion",
+     "note": null
+    },
+    {
+     "ingredientId": "uova",
+     "amount": 1.0,
+     "sourceText": "1 egg",
+     "note": null
+    },
+    {
+     "ingredientId": "parmigiano",
+     "amount": 50.4,
+     "sourceText": "1/2 cup shredded parmesan",
+     "note": null
+    },
+    {
+     "ingredientId": "prezzemolo",
+     "amount": 24.0,
+     "sourceText": "1/4-1/2 cup chopped parsley",
+     "note": null
+    },
+    {
+     "ingredientId": "peperoncino-secco",
+     "amount": 10.8,
+     "sourceText": "2 tbsp red pepper flakes",
+     "note": null
+    },
+    {
+     "ingredientId": "origano",
+     "amount": 6.0,
+     "sourceText": "2 tbsp dried oregano",
+     "note": null
+    },
+    {
+     "ingredientId": "rosmarino",
+     "amount": 1.8,
+     "sourceText": "1 tbsp rosemary",
+     "note": null
+    },
+    {
+     "ingredientId": "basilico-secco",
+     "amount": 2.4,
+     "sourceText": "1 tbsp basil",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio-polvere",
+     "amount": 9.75,
+     "sourceText": "1 tbsp garlic powder",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": 30.0,
+     "sourceText": "1-2 tbsp of oil",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Scalda il forno a 200 °C.",
+    "Riunisci in una ciotola tutti gli ingredienti, tranne l'olio, e mescolali.",
+    "Compatta il composto con le mani e forma da 16 a 20 polpette grandi. Disponile su una teglia, se puoi con una griglia.",
+    "Scalda uno o due cucchiai di olio in una padella ampia a fuoco medio-alto.",
+    "Rosola le polpette poche alla volta, 2-3 minuti per lato, e rimettile sulla teglia. È normale che perdano un po' la forma.",
+    "Finisci in forno finché sono cotte al cuore: circa 20 minuti se sono grandi, circa 10 se sono piccole. Con la carne macinata è bene arrivare a 71 °C al centro.",
+    "Servi con la pasta o in un panino."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "Salt and pepper to taste",
+     "reason": "sale e pepe a piacere"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "john-hubberts",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/basic-meatballs.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "620cc5dc47ac33c79e24a2a2794c9e7cd08b7d24816db0b775d0ade5d6050a98"
    },
    "verified": true
   },
@@ -6217,6 +7426,338 @@
    "verified": true
   },
   {
+   "id": "cheddar-crusted-chicken",
+   "title": "Petto di pollo in crosta di cheddar e panko",
+   "cuisine": "americana",
+   "kind": "secondo",
+   "servings": 2,
+   "prepMinutes": 10,
+   "cookMinutes": 20,
+   "restMinutes": 0,
+   "totalMinutes": 30,
+   "difficulty": "facile",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "latte",
+    "uova"
+   ],
+   "possibleAllergens": [
+    "senape",
+    "soia"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "petto-pollo",
+     "amount": 400.0,
+     "sourceText": "2 Chicken Breasts",
+     "note": null
+    },
+    {
+     "ingredientId": "maionese",
+     "amount": 27.9,
+     "sourceText": "2 Tbsp Mayonnaise",
+     "note": null
+    },
+    {
+     "ingredientId": "panko",
+     "amount": 15.0,
+     "sourceText": "1/4 cup Panko Breadcrumbs",
+     "note": null
+    },
+    {
+     "ingredientId": "cheddar",
+     "amount": 28.8,
+     "sourceText": "1/4 cup Cheddar Cheese",
+     "note": null
+    },
+    {
+     "ingredientId": "paprika-affumicata",
+     "amount": 3.5,
+     "sourceText": "1 Tbsp Smoked Paprika-Garlic Blend",
+     "note": "metà della miscela di paprika affumicata e aglio"
+    },
+    {
+     "ingredientId": "aglio-polvere",
+     "amount": 5.0,
+     "sourceText": "Smoked Paprika-Garlic Blend",
+     "note": "metà della miscela di paprika affumicata e aglio"
+    }
+   ],
+   "steps": [
+    "Mescola panko, cheddar grattugiato, paprika e aglio in un piatto. Scalda il forno a 220 °C.",
+    "Asciuga il pollo, incidilo per il lungo senza separarlo e aprilo a libro. Condisci con sale e pepe.",
+    "Spalma un lato con la maionese e premilo nella panatura.",
+    "Disponi il pollo su carta forno con la panatura verso l'alto e cuoci a metà forno per 18-20 minuti, finché è cotto al centro."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "joel-maxuel",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/cheddar-crusted-chicken.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "768d4b1b9e040e7b57be28c2b46d1403cda1be9df8dab53e5612433fce7dc80b"
+   },
+   "verified": true
+  },
+  {
+   "id": "cheesy-ham-and-potato-bake",
+   "title": "Patate gratinate con prosciutto e cheddar",
+   "cuisine": "finlandese",
+   "kind": "piatto_unico",
+   "servings": 4,
+   "prepMinutes": 30,
+   "cookMinutes": 90,
+   "restMinutes": 0,
+   "totalMinutes": 120,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "latte"
+   ],
+   "possibleAllergens": [
+    "glutine",
+    "soia"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "patate",
+     "amount": 1000.0,
+     "sourceText": "1 kg ( 2.2lb) of potatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "prosciutto-cotto",
+     "amount": 300.0,
+     "sourceText": "300g ( 0.7 lb) of smoked ham",
+     "note": "la fonte usa prosciutto affumicato: va bene un cotto affumicato"
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 150.0,
+     "sourceText": "1 onion chopped",
+     "note": null
+    },
+    {
+     "ingredientId": "cheddar",
+     "amount": 200.0,
+     "sourceText": "200g ( 0.5 lb) grated cheddar",
+     "note": null
+    },
+    {
+     "ingredientId": "panna",
+     "amount": 200.0,
+     "sourceText": "2 dl ( 1 cup) cream",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": null,
+     "sourceText": "a bit of butter or oil",
+     "note": null
+    },
+    {
+     "ingredientId": "cayenna",
+     "amount": null,
+     "sourceText": "cayenne pepper (optional)",
+     "note": null
+    },
+    {
+     "ingredientId": "timo",
+     "amount": null,
+     "sourceText": "thyme (optional)",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Fai appassire la cipolla in padella con un po' di burro.",
+    "Lava le patate e tagliale a fette di meno di 1 cm. Taglia il prosciutto a strisce.",
+    "Disponi le patate in una pirofila e copri con cipolla e prosciutto.",
+    "Versa la panna in modo uniforme, sala e pepa. Se vuoi, aggiungi un po' di cayenna e timo.",
+    "Copri con il cheddar grattugiato.",
+    "Cuoci in forno a 200 °C per un'ora e mezza, coprendo con un foglio di alluminio quando il formaggio ha preso colore."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "NestNik",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/cheesy-ham-and-potato-bake.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "ad445570b8b899a82beae242148d7f729c70c0ee25c6b62c1cccf1a201830d27"
+   },
+   "verified": true
+  },
+  {
+   "id": "cheesy-pasta-bake",
+   "title": "Pasta gratinata al cheddar",
+   "cuisine": "britannica",
+   "kind": "primo",
+   "servings": 4,
+   "prepMinutes": 15,
+   "cookMinutes": 60,
+   "restMinutes": 0,
+   "totalMinutes": 75,
+   "difficulty": "media",
+   "diet": "vegetarian",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "latte"
+   ],
+   "possibleAllergens": [],
+   "ingredients": [
+    {
+     "ingredientId": "pasta-corta",
+     "amount": 400.0,
+     "sourceText": "300-400g Pasta",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 50.0,
+     "sourceText": "50g Butter",
+     "note": null
+    },
+    {
+     "ingredientId": "farina-00",
+     "amount": 100.0,
+     "sourceText": "100g Flour",
+     "note": null
+    },
+    {
+     "ingredientId": "latte-intero",
+     "amount": 200.0,
+     "sourceText": "200ml Milk",
+     "note": null
+    },
+    {
+     "ingredientId": "cheddar",
+     "amount": 400.0,
+     "sourceText": "400g Cheddar Cheese",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Grattugia il formaggio e metti a cuocere la pasta.",
+    "Sciogli il burro in un pentolino, unisci la farina e mescola fino a ottenere una pasta che si stacca dai bordi. La quantità di farina può variare.",
+    "Versa il latte poco alla volta, mescolando per evitare grumi, e cuoci a fuoco basso finché la salsa è densa e non sa più di farina.",
+    "Aggiungi circa l'80% del formaggio e mescola finché è sciolto.",
+    "Scola la pasta, mettila in una pirofila e mescolala con la salsa.",
+    "Copri con il formaggio rimasto e cuoci in forno a 200 °C per circa 30 minuti."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "6 Rashers of bacon (optional)",
+     "reason": "facoltativo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "techiedamien",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/cheesy-pasta-bake.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "7810a4e0eaf098ada3e83b79ffa6ea4dfe18584e6323120056cd2948cae2d861"
+   },
+   "verified": true
+  },
+  {
+   "id": "chicken-in-red-wine-vinegar-sauce",
+   "title": "Pollo in salsa all'aceto e crème fraîche",
+   "cuisine": "francese",
+   "kind": "secondo",
+   "servings": 6,
+   "prepMinutes": 15,
+   "cookMinutes": 25,
+   "restMinutes": 0,
+   "totalMinutes": 40,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "latte",
+    "solfiti"
+   ],
+   "possibleAllergens": [],
+   "ingredients": [
+    {
+     "ingredientId": "olio-evo",
+     "amount": 44.0,
+     "sourceText": "3 tablespoons/ 44 milliliters extra-virgin olive oil",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 14.0,
+     "sourceText": "1 tablespoon/ 14 grams unsalted butter",
+     "note": null
+    },
+    {
+     "ingredientId": "pollo-intero",
+     "amount": 1200.0,
+     "sourceText": "1 whole chicken",
+     "note": null
+    },
+    {
+     "ingredientId": "scalogno",
+     "amount": 120.0,
+     "sourceText": "4 shallots",
+     "note": null
+    },
+    {
+     "ingredientId": "aceto-vino-rosso",
+     "amount": 240.0,
+     "sourceText": "1 cup/720 milliliters red wine vinegar",
+     "note": "la fonte scrive \"1 cup/720 ml\", ma una tazza è 240 ml: vale la tazza"
+    },
+    {
+     "ingredientId": "creme-fraiche",
+     "amount": 240.0,
+     "sourceText": "1 cup/240 milliliters crème fraîche",
+     "note": "una tazza"
+    }
+   ],
+   "steps": [
+    "Strofina i pezzi di pollo con sale e pepe.",
+    "Scalda olio e burro in una padella larga e alta a fuoco medio-alto e aggiungi il pollo con la pelle verso il basso.",
+    "Rosola da entrambi i lati finché la pelle è dorata e il pollo è cotto, circa 12-15 minuti. Tienilo in caldo coperto.",
+    "Elimina metà del grasso e rosola nell'altra metà gli scalogni tritati.",
+    "Versa piano l'aceto e fai ridurre quasi a sciroppo. Unisci la crème fraîche e cuoci per circa 5 minuti.",
+    "Rimetti il pollo in padella, avvolgilo nella salsa e scaldalo bene."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "Finely chopped parsley (optional)",
+     "reason": "facoltativo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": null,
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/chicken-in-red-wine-vinegar-sauce.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "34ef1eff0f8e3c7f0f9a8b0fd9dad41bedf4edfb3386a2929e5ae3599d9944bc"
+   },
+   "verified": true
+  },
+  {
    "id": "chicken-paprikash",
    "title": "Paprikash di pollo",
    "cuisine": "ungherese",
@@ -6331,6 +7872,106 @@
    "verified": true
   },
   {
+   "id": "chicken-pasta-casserole",
+   "title": "Pasta al forno con pollo e mozzarella",
+   "cuisine": "italoamericana",
+   "kind": "piatto_unico",
+   "servings": 4,
+   "prepMinutes": 5,
+   "cookMinutes": 35,
+   "restMinutes": 0,
+   "totalMinutes": 40,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [
+    "caglio_animale"
+   ],
+   "allergens": [
+    "glutine",
+    "latte"
+   ],
+   "possibleAllergens": [
+    "sesamo",
+    "soia",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "pasta-corta",
+     "amount": 450.0,
+     "sourceText": "16oz (450g) macaroni",
+     "note": null
+    },
+    {
+     "ingredientId": "petto-pollo",
+     "amount": 700.0,
+     "sourceText": "24oz (700g) raw chicken breast",
+     "note": null
+    },
+    {
+     "ingredientId": "mozzarella",
+     "amount": 250.0,
+     "sourceText": "9oz (250g) mozzarella cheese",
+     "note": null
+    },
+    {
+     "ingredientId": "parmigiano",
+     "amount": 40.0,
+     "sourceText": "1.5oz (40g) parmesan cheese",
+     "note": null
+    },
+    {
+     "ingredientId": "pangrattato",
+     "amount": 40.0,
+     "sourceText": "1.5oz (40g) bread crumbs",
+     "note": null
+    },
+    {
+     "ingredientId": "polpa-pomodoro",
+     "amount": 450.0,
+     "sourceText": "16oz (450g) diced tomatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": null,
+     "sourceText": "Some oil",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": null,
+     "sourceText": "oil and butter",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Scalda il forno a 200 °C.",
+    "Taglia il pollo a dadini e cuocilo in padella con l'olio finché è cotto del tutto.",
+    "Cuoci la pasta qualche minuto meno del solito, circa 7-8 minuti.",
+    "Mescola pollo e pasta in una pirofila, unisci pomodoro e mozzarella e mescola ancora. Copri in modo uniforme con parmigiano e pangrattato e distribuisci circa un cucchiaio di burro.",
+    "Cuoci in forno per 22-25 minuti, finché la superficie è dorata."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "(Optional) More mozzarella and parmesan",
+     "reason": "facoltativo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "miika-nissi",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/chicken-pasta-casserole.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "9d305d3a15fc3322e946682b2b9e0c450ba3615e4509501e5d61b4f11c804f2e"
+   },
+   "verified": true
+  },
+  {
    "id": "chicken-satay",
    "title": "Satay di pollo con salsa di arachidi",
    "cuisine": "thailandese",
@@ -6425,6 +8066,265 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "911e3db0a35b7afcbcf4e9697ac7c87d4cf9c373ec16a4b72fc56e4e7393255f"
+   },
+   "verified": true
+  },
+  {
+   "id": "chicken-tikka-masala",
+   "title": "Pollo tikka masala a cottura lenta",
+   "cuisine": "indiana",
+   "kind": "secondo",
+   "servings": 8,
+   "prepMinutes": 25,
+   "cookMinutes": 240,
+   "restMinutes": 0,
+   "totalMinutes": 265,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "latte"
+   ],
+   "possibleAllergens": [
+    "glutine",
+    "sedano",
+    "senape"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "passata",
+     "amount": 822.15,
+     "sourceText": "1 can (29 ounces) tomato puree",
+     "note": null
+    },
+    {
+     "ingredientId": "yogurt-bianco",
+     "amount": 370.0,
+     "sourceText": "1-1/2 cups plain yogurt",
+     "note": "una tazza e mezza"
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 100.0,
+     "sourceText": "1/2 large onion",
+     "note": "mezza cipolla grande"
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": 30.0,
+     "sourceText": "2 tablespoons olive oil",
+     "note": null
+    },
+    {
+     "ingredientId": "zenzero",
+     "amount": 9.0,
+     "sourceText": "4-1/2 teaspoons minced fresh gingerroot",
+     "note": "quattro cucchiaini e mezzo"
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 20.0,
+     "sourceText": "4 garlic cloves",
+     "note": null
+    },
+    {
+     "ingredientId": "garam-masala",
+     "amount": 6.75,
+     "sourceText": "1 tablespoon garam masala",
+     "note": null
+    },
+    {
+     "ingredientId": "sale",
+     "amount": 15.0,
+     "sourceText": "2-1/2 teaspoons salt",
+     "note": "due cucchiaini e mezzo"
+    },
+    {
+     "ingredientId": "cumino",
+     "amount": 3.0,
+     "sourceText": "1-1/2 teaspoons ground cumin",
+     "note": "un cucchiaino e mezzo"
+    },
+    {
+     "ingredientId": "paprika",
+     "amount": 2.3,
+     "sourceText": "1 teaspoon paprika",
+     "note": null
+    },
+    {
+     "ingredientId": "pepe-nero",
+     "amount": 1.88,
+     "sourceText": "3/4 teaspoon pepper",
+     "note": null
+    },
+    {
+     "ingredientId": "cayenna",
+     "amount": 1.0,
+     "sourceText": "1/2 teaspoon cayenne pepper",
+     "note": null
+    },
+    {
+     "ingredientId": "cannella",
+     "amount": 0.65,
+     "sourceText": "1/4 teaspoon ground cinnamon",
+     "note": null
+    },
+    {
+     "ingredientId": "petto-pollo",
+     "amount": 1134.0,
+     "sourceText": "2-1/2 pounds boneless skinless chicken breasts",
+     "note": "due libbre e mezza"
+    },
+    {
+     "ingredientId": "peperoncino-fresco",
+     "amount": 10.0,
+     "sourceText": "1 jalapeno pepper",
+     "note": null
+    },
+    {
+     "ingredientId": "alloro",
+     "amount": 0.3,
+     "sourceText": "1 bay leaf",
+     "note": null
+    },
+    {
+     "ingredientId": "amido-mais",
+     "amount": 8.25,
+     "sourceText": "1 tablespoon cornstarch",
+     "note": null
+    },
+    {
+     "ingredientId": "panna",
+     "amount": 240.0,
+     "sourceText": "1 cup heavy whipping cream",
+     "note": null
+    },
+    {
+     "ingredientId": "riso-basmati",
+     "amount": null,
+     "sourceText": "Hot cooked basmati rice",
+     "note": null
+    }
+   ],
+   "steps": [
+    "In una pentola a cottura lenta (slow cooker) da 5 litri mescola passata, yogurt, cipolla tritata, olio, zenzero, aglio e tutte le spezie.",
+    "Aggiungi il pollo a cubi, il peperoncino diviso a metà senza semi e l'alloro.",
+    "Copri e cuoci a temperatura bassa per 4 ore, finché il pollo è tenero. Togli peperoncino e alloro.",
+    "Mescola amido di mais e panna e unisci poco alla volta alla salsa. Copri e cuoci a temperatura alta per 15-20 minuti, finché si addensa.",
+    "Servi con riso basmati."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "Chopped fresh cilantro, optional",
+     "reason": "facoltativo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": null,
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/chicken-tikka-masala.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "9fdd56d635ed790d7d0127390146521eff42ea776dfd9b12bb0f58bbd8fb57f4"
+   },
+   "verified": true
+  },
+  {
+   "id": "chipolata-in-balsamic-vinegar",
+   "title": "Salsicce al forno con pomodorini e balsamico",
+   "cuisine": "italiana",
+   "kind": "secondo",
+   "servings": 4,
+   "prepMinutes": 5,
+   "cookMinutes": 60,
+   "restMinutes": 0,
+   "totalMinutes": 65,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "solfiti"
+   ],
+   "possibleAllergens": [
+    "latte",
+    "sesamo",
+    "soia",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "salsiccia",
+     "amount": 400.0,
+     "sourceText": "12 chipolata sausages",
+     "note": "12 salsicce piccole e sottili da circa 33 g"
+    },
+    {
+     "ingredientId": "cipolla-rossa",
+     "amount": 600.0,
+     "sourceText": "4 red onions",
+     "note": null
+    },
+    {
+     "ingredientId": "pomodorini",
+     "amount": 500.0,
+     "sourceText": "500g of cherry tomatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 20.0,
+     "sourceText": "4 garlic cloves",
+     "note": null
+    },
+    {
+     "ingredientId": "basilico",
+     "amount": null,
+     "sourceText": "Fresh basil leaves",
+     "note": null
+    },
+    {
+     "ingredientId": "aceto-balsamico",
+     "amount": 45.0,
+     "sourceText": "3 tablespoons of balsamic vinegar; Black balsamic vinegar",
+     "note": "3 cucchiai, come indicato nei passaggi della fonte"
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": 45.0,
+     "sourceText": "3 tablespoons of oil",
+     "note": null
+    },
+    {
+     "ingredientId": "pane-fresco",
+     "amount": 270.0,
+     "sourceText": "1 loaf of ciabatta bread",
+     "note": "una ciabatta media"
+    }
+   ],
+   "steps": [
+    "Scalda il forno a 200 °C.",
+    "Metti le salsicce in una pirofila con le cipolle rosse a quarti.",
+    "Unisci due spicchi d'aglio tritati e due interi con la buccia, da spalmare poi sul pane.",
+    "Condisci con tre cucchiai di olio, mescola e cuoci per 30 minuti, girando tutto a metà cottura.",
+    "Taglia a metà una parte dei pomodorini e lascia interi gli altri.",
+    "Aggiungi pomodorini e tre cucchiai di aceto balsamico e cuoci per altri 30 minuti.",
+    "Completa con basilico spezzettato e lascia riposare mentre scaldi il pane. Servi con il pane da intingere nel fondo."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "Kensix",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/chipolata-in-balsamic-vinegar.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "0f1cdf660f2c7b5c525a4dfd9b2df6cf0718cb0aa48845c4120acf8fd82300a2"
    },
    "verified": true
   },
@@ -6961,6 +8861,91 @@
    "verified": true
   },
   {
+   "id": "crunchy-coated-chicken-breasts",
+   "title": "Petto di pollo in crosta di cracker e parmigiano",
+   "cuisine": "americana",
+   "kind": "secondo",
+   "servings": 5,
+   "prepMinutes": 15,
+   "cookMinutes": 30,
+   "restMinutes": 0,
+   "totalMinutes": 45,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [
+    "caglio_animale"
+   ],
+   "allergens": [
+    "glutine",
+    "latte",
+    "senape"
+   ],
+   "possibleAllergens": [
+    "sesamo",
+    "soia",
+    "solfiti",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "petto-pollo",
+     "amount": 850.0,
+     "sourceText": "5 boneless, skinless chicken breasts, about 6 ounces each",
+     "note": "cinque petti da 6 once"
+    },
+    {
+     "ingredientId": "cracker",
+     "amount": 165.0,
+     "sourceText": "55 Saltine crackers",
+     "note": null
+    },
+    {
+     "ingredientId": "parmigiano",
+     "amount": 50.4,
+     "sourceText": "1/2 cup grated Parmesan cheese",
+     "note": null
+    },
+    {
+     "ingredientId": "timo",
+     "amount": 1.25,
+     "sourceText": "1 tsp dried thyme",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": 60.0,
+     "sourceText": "4 tbsp olive oil",
+     "note": null
+    },
+    {
+     "ingredientId": "senape-digione",
+     "amount": null,
+     "sourceText": "Dijon mustard",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Scalda il forno a 200 °C e rivesti una teglia.",
+    "Sbriciola i cracker in una ciotola con timo, parmigiano, sale e pepe. Condisci con l'olio e mescola bene.",
+    "Elimina il grasso dai petti di pollo e battili fino a uno spessore uniforme.",
+    "Sala e pepa il pollo, spalma di senape un lato e premilo nelle briciole. Spalma l'altro lato e coprilo con altre briciole.",
+    "Cuoci per circa 18 minuti, finché il pollo è cotto del tutto."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/crunchy-coated-chicken-breasts.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "72336c4926acc66c9d8c5f772109b51d0b844a56a4702d9071c78906cccfc9b2"
+   },
+   "verified": true
+  },
+  {
    "id": "dominican-spaghetti",
    "title": "Spaghetti alla dominicana",
    "cuisine": "dominicana",
@@ -7093,6 +9078,107 @@
    "verified": true
   },
   {
+   "id": "easy-chicken-and-rice-casserole",
+   "title": "Riso al forno con pollo e verdure",
+   "cuisine": "americana",
+   "kind": "piatto_unico",
+   "servings": 4,
+   "prepMinutes": 5,
+   "cookMinutes": 40,
+   "restMinutes": 0,
+   "totalMinutes": 45,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "latte",
+    "sedano"
+   ],
+   "possibleAllergens": [
+    "solfiti"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "cipolla",
+     "amount": 78.0,
+     "sourceText": "1/2 cup Onion",
+     "note": null
+    },
+    {
+     "ingredientId": "sedano",
+     "amount": 50.4,
+     "sourceText": "1/2 cup Celery",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 28.5,
+     "sourceText": "2 Tbsp Butter",
+     "note": null
+    },
+    {
+     "ingredientId": "petto-pollo",
+     "amount": 370.0,
+     "sourceText": "2 cups Chicken, cooked and chopped",
+     "note": "due tazze di pollo cotto, da circa 370 g a crudo"
+    },
+    {
+     "ingredientId": "riso-comune",
+     "amount": 124.8,
+     "sourceText": "2/3 cup Long Grain White Rice",
+     "note": null
+    },
+    {
+     "ingredientId": "funghi-scatola",
+     "amount": 283.5,
+     "sourceText": "1 can (10 oz) Mushrooms with liquid",
+     "note": null
+    },
+    {
+     "ingredientId": "piselli-surgelati",
+     "amount": 70.0,
+     "sourceText": "1 cup Frozen Peas and Carrots",
+     "note": "mezza tazza di piselli"
+    },
+    {
+     "ingredientId": "carote",
+     "amount": 65.0,
+     "sourceText": "Frozen Peas and Carrots",
+     "note": "mezza tazza di carote a dadini"
+    },
+    {
+     "ingredientId": "timo",
+     "amount": 1.25,
+     "sourceText": "1 tsp Dried Thyme and Rosemary",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Se non hai pollo già cotto, lessalo o cuocilo in padella e taglialo a pezzi.",
+    "Cuoci cipolla e sedano nel burro finché sono morbidi.",
+    "Unisci tutti gli altri ingredienti e 420 ml di acqua calda.",
+    "Versa in una pirofila con coperchio e cuoci in forno a 175 °C per circa 30 minuti, finché il riso è cotto."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "1 3/4 cups Hot water",
+     "reason": "acqua di rubinetto"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "joel-maxuel",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/easy-chicken-and-rice-casserole.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "89efeefad97555e97bced8475371df03c60e10ddeb69e8f4cd3eb7884d8c6e85"
+   },
+   "verified": true
+  },
+  {
    "id": "eggroll-in-a-bowl",
    "title": "Involtino primavera nel piatto",
    "cuisine": "cinese",
@@ -7184,6 +9270,101 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "59b3e7648cdcb570cfd8df5fad978cea909377ad088dcac6b2a65aaaae102001"
+   },
+   "verified": true
+  },
+  {
+   "id": "eggs-benedict",
+   "title": "Uova alla Benedict",
+   "cuisine": "americana",
+   "kind": "colazione",
+   "servings": 2,
+   "prepMinutes": 15,
+   "cookMinutes": 20,
+   "restMinutes": 0,
+   "totalMinutes": 35,
+   "difficulty": "facile",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "latte",
+    "solfiti",
+    "uova"
+   ],
+   "possibleAllergens": [
+    "sesamo",
+    "soia"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "uova",
+     "amount": 7.0,
+     "sourceText": "3 egg yolks; 4 eggs",
+     "note": null
+    },
+    {
+     "ingredientId": "limone",
+     "amount": 40.05,
+     "sourceText": "1 tablespoon lemon juice",
+     "note": "1 limone da 120 g rende circa 45 ml di succo"
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 114.0,
+     "sourceText": "1/2 cup unsalted butter",
+     "note": null
+    },
+    {
+     "ingredientId": "aceto-vino-bianco",
+     "amount": 15.0,
+     "sourceText": "1 tablespoon white vinegar",
+     "note": null
+    },
+    {
+     "ingredientId": "pane-cassetta",
+     "amount": 120.0,
+     "sourceText": "2 english muffins or toast",
+     "note": "quattro fette di pane tostato"
+    },
+    {
+     "ingredientId": "prosciutto-cotto",
+     "amount": 100.0,
+     "sourceText": "4 slices of Canadian bacon or ham",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Frulla i tuorli di tre uova con il succo di limone. Versa piano il burro fuso continuando a frullare, finché la salsa è densa. Se serve, allungala con poca acqua tiepida.",
+    "Porta a leggero bollore una pentola con almeno 10 cm d'acqua e aggiungi l'aceto.",
+    "Rompi le altre uova una alla volta in una ciotolina e falle scivolare nell'acqua. Cuoci per 3-4 minuti e scolale su carta da cucina.",
+    "Tosta il pane e scalda il prosciutto in padella finché è leggermente dorato.",
+    "Metti una fetta di prosciutto su ogni toast, poi un uovo e la salsa."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "Cayenne pepper or hot sauce, to taste (optional)",
+     "reason": "facoltativo"
+    },
+    {
+     "sourceText": "Butter, for spreading on muffins (optional)",
+     "reason": "facoltativo"
+    },
+    {
+     "sourceText": "Chives, finely chopped (optional)",
+     "reason": "facoltativa"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "Enzo Stever",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/eggs-benedict.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "c53bd8741a0ba37972f00b755d880fed91b406842a298ea31c5f4820afbe9104"
    },
    "verified": true
   },
@@ -7837,6 +10018,82 @@
    "verified": true
   },
   {
+   "id": "fennels-au-gratin",
+   "title": "Finocchi gratinati",
+   "cuisine": "italiana",
+   "kind": "contorno",
+   "servings": 3,
+   "prepMinutes": 20,
+   "cookMinutes": 45,
+   "restMinutes": 0,
+   "totalMinutes": 65,
+   "difficulty": "media",
+   "diet": "vegetarian",
+   "flags": [
+    "caglio_animale"
+   ],
+   "allergens": [
+    "glutine",
+    "latte"
+   ],
+   "possibleAllergens": [
+    "sesamo",
+    "soia",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "finocchio",
+     "amount": 750.0,
+     "sourceText": "3 fennels",
+     "note": null
+    },
+    {
+     "ingredientId": "pangrattato",
+     "amount": null,
+     "sourceText": "grated bread",
+     "note": null
+    },
+    {
+     "ingredientId": "parmigiano",
+     "amount": null,
+     "sourceText": "grated cheese",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": null,
+     "sourceText": "extra-virgin olive oil",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Pulisci i finocchi e, se sono freschi, tieni da parte le barbe.",
+    "Tagliali a fette di circa mezzo centimetro e disponili in una pirofila con pochissima acqua sul fondo.",
+    "Condisci con olio, sale e pepe.",
+    "Cospargi con abbondante formaggio grattugiato, poi con abbondante pangrattato. Aggiungi le barbe tenute da parte.",
+    "Cuoci in forno a 200 °C per circa 45 minuti, finché i finocchi sono teneri."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "spices (optional)",
+     "reason": "facoltative"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "pestanzul",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/fennels-au-gratin.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "12b23dc411447ba72d02960c027ba4f5fae1792608acdea9c4fdad83424a4259"
+   },
+   "verified": true
+  },
+  {
    "id": "finnish-salmon-soup",
    "title": "Zuppa finlandese di salmone (lohikeitto)",
    "cuisine": "finlandese",
@@ -8053,6 +10310,140 @@
    "verified": true
   },
   {
+   "id": "french-onion-soup",
+   "title": "Zuppa di cipolle gratinata",
+   "cuisine": "francese",
+   "kind": "zuppa",
+   "servings": 5,
+   "prepMinutes": 30,
+   "cookMinutes": 180,
+   "restMinutes": 0,
+   "totalMinutes": 210,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [
+    "caglio_animale"
+   ],
+   "allergens": [
+    "glutine",
+    "latte",
+    "pesce",
+    "soia",
+    "solfiti"
+   ],
+   "possibleAllergens": [
+    "sedano",
+    "senape",
+    "sesamo",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "cipolla",
+     "amount": 1050.0,
+     "sourceText": "6-7 Onions",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 113.0,
+     "sourceText": "1 stick of butter",
+     "note": "un panetto americano"
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": 120.0,
+     "sourceText": "1/2 cup Olive oil",
+     "note": null
+    },
+    {
+     "ingredientId": "pane-fresco",
+     "amount": 250.0,
+     "sourceText": "1 Baguette Loaf",
+     "note": "una baguette"
+    },
+    {
+     "ingredientId": "brodo-pollo",
+     "amount": 430.0,
+     "sourceText": "1 Can of Chicken Broth",
+     "note": "una lattina da 14,5 once"
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 15.0,
+     "sourceText": "3 Garlic cloves",
+     "note": null
+    },
+    {
+     "ingredientId": "zucchero-canna",
+     "amount": 51.0,
+     "sourceText": "1/4 cup brown sugar",
+     "note": null
+    },
+    {
+     "ingredientId": "aceto-balsamico",
+     "amount": null,
+     "sourceText": "Balsamic vinegar, to taste",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-worcester",
+     "amount": null,
+     "sourceText": "Worcestershire Sauce, to taste",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-soia",
+     "amount": null,
+     "sourceText": "Soy Sauce, to taste",
+     "note": null
+    },
+    {
+     "ingredientId": "brodo-manzo",
+     "amount": 1890.0,
+     "sourceText": "64oz Beef Broth",
+     "note": "64 once di liquido"
+    },
+    {
+     "ingredientId": "alloro",
+     "amount": 0.9,
+     "sourceText": "2-3 Bay Leaves",
+     "note": null
+    },
+    {
+     "ingredientId": "gruyere",
+     "amount": null,
+     "sourceText": "Melty cheese, preferably guereye or swiss",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Fai appassire le cipolle a spicchi sottili in una casseruola coperta a fuoco medio-basso, con sale, burro e parte dell'olio, per circa 2 ore, mescolando ogni tanto.",
+    "Quando sono morbide e ridotte, scolale, raccogli il liquido e spennellalo sulle fette di pane.",
+    "Rimetti le cipolle a fuoco medio-alto senza coperchio e sfumale poco alla volta con il brodo di pollo. Unisci l'aglio tritato, lo zucchero, aceto balsamico, salsa Worcester e salsa di soia, aspettando ogni volta che il fondo si asciughi.",
+    "Quando le cipolle sono ben caramellate, versa il brodo di manzo e l'alloro, copri e porta a leggero bollore.",
+    "Tosta il pane in forno a 200 °C, coprilo di formaggio e passalo sotto il grill finché fonde. Servilo nella zuppa."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "Salt, to taste",
+     "reason": "sale a piacere"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "joe-powerhouse",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/french-onion-soup.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "4f184b8d73c8385a7239c7207febd6257a932ef7a27d1f3f61616e87ac8b9736"
+   },
+   "verified": true
+  },
+  {
    "id": "french-toast",
    "title": "French toast",
    "cuisine": "americana",
@@ -8123,6 +10514,99 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "80021eb1d82c64f894ecb52cd910a925d9cb4414aebf84d1c987ea3c153cdbe7"
+   },
+   "verified": true
+  },
+  {
+   "id": "frijol-con-puerco",
+   "title": "Fagioli neri con maiale dello Yucatán",
+   "cuisine": "messicana",
+   "kind": "piatto_unico",
+   "servings": 8,
+   "prepMinutes": 10,
+   "cookMinutes": 135,
+   "restMinutes": 0,
+   "totalMinutes": 145,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [],
+   "possibleAllergens": [
+    "glutine"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "fagioli-neri-secchi",
+     "amount": 1000.0,
+     "sourceText": "1 kg of black beans",
+     "note": null
+    },
+    {
+     "ingredientId": "maiale-lonza",
+     "amount": 2000.0,
+     "sourceText": "2 kg of pork loin or ribs",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 150.0,
+     "sourceText": "1 white onion",
+     "note": null
+    },
+    {
+     "ingredientId": "coriandolo",
+     "amount": 54.0,
+     "sourceText": "15 branches of coriander; 1 cup of chopped cilantro",
+     "note": "un mazzetto da 15 rametti e una tazza tritata"
+    },
+    {
+     "ingredientId": "ravanelli",
+     "amount": 150.0,
+     "sourceText": "8 to 10 radishes",
+     "note": "dieci ravanelli"
+    },
+    {
+     "ingredientId": "avocado",
+     "amount": 200.0,
+     "sourceText": "1 Mexican avocado",
+     "note": null
+    },
+    {
+     "ingredientId": "limone",
+     "amount": 480.0,
+     "sourceText": "4 lemons",
+     "note": null
+    },
+    {
+     "ingredientId": "tortilla-mais",
+     "amount": null,
+     "sourceText": "Mexican tortillas",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Metti i fagioli in una pentola capiente con 6 litri d'acqua.",
+    "Porta a bollore a fuoco medio e cuoci con il coperchio semiaperto per 45 minuti.",
+    "Unisci il maiale a pezzi di 5 cm, la cipolla a metà, i rametti di coriandolo legati e il sale.",
+    "Cuoci per un'altra ora e mezza, finché la carne è cotta e tenera. Se il brodo si asciuga, aggiungi acqua bollente.",
+    "Servi con ravanelli a fettine, coriandolo tritato, avocado a cubetti, spicchi di limone e tortillas."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "Yucatan style tomato sauce",
+     "reason": "facoltativa"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "bianca-purin",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/frijol-con-puerco.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "0a32d236a665610518a649222bc04cc23cdfa5b511880a9ea665e5b493df55a0"
    },
    "verified": true
   },
@@ -8297,6 +10781,76 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "58ae752c512e2388d4f055735ebc26ebf38739716c2c25daf84001f60145053c"
+   },
+   "verified": true
+  },
+  {
+   "id": "ginataang-kalabasa",
+   "title": "Zucca al latte di cocco",
+   "cuisine": "filippina",
+   "kind": "secondo",
+   "servings": 8,
+   "prepMinutes": 10,
+   "cookMinutes": 30,
+   "restMinutes": 0,
+   "totalMinutes": 40,
+   "difficulty": "media",
+   "diet": "vegan",
+   "flags": [],
+   "allergens": [],
+   "possibleAllergens": [
+    "solfiti"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "zucca",
+     "amount": 1000.0,
+     "sourceText": "One medium sized squash",
+     "note": "una zucca media"
+    },
+    {
+     "ingredientId": "latte-cocco",
+     "amount": 800.0,
+     "sourceText": "Two cans of coconut milk",
+     "note": "due lattine da 400 ml"
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 150.0,
+     "sourceText": "One onion",
+     "note": "una cipolla"
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 15.0,
+     "sourceText": "A few cloves of garlic",
+     "note": "circa tre spicchi"
+    },
+    {
+     "ingredientId": "olio-semi",
+     "amount": null,
+     "sourceText": "oiled stock pot",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Elimina i semi della zucca, sbucciala e tagliala a cubi grandi.",
+    "Soffriggi cipolla e aglio tritati in una pentola unta finché sono trasparenti.",
+    "Unisci il latte di cocco e la zucca e cuoci a fuoco dolce finché è morbida.",
+    "Schiaccia circa metà della zucca e lascia il resto a cubi.",
+    "Togli dal fuoco. Nelle Filippine si serve sul riso."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "jacob-smith",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/ginataang-kalabasa.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "7feb0d5b1a7972930e75682d1507009246ac8cb8b71c1f50ca0c20d8458e95af"
    },
    "verified": true
   },
@@ -8983,6 +11537,176 @@
    "verified": true
   },
   {
+   "id": "ham-and-lentil-soup",
+   "title": "Zuppa di lenticchie e prosciutto a cottura lenta",
+   "cuisine": "americana",
+   "kind": "zuppa",
+   "servings": 6,
+   "prepMinutes": 5,
+   "cookMinutes": 480,
+   "restMinutes": 0,
+   "totalMinutes": 485,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "sedano"
+   ],
+   "possibleAllergens": [
+    "glutine",
+    "latte",
+    "soia"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "lenticchie",
+     "amount": 398.4,
+     "sourceText": "2 cup Lentils",
+     "note": null
+    },
+    {
+     "ingredientId": "prosciutto-cotto",
+     "amount": 226.8,
+     "sourceText": "1/2 lb Ham",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 150.0,
+     "sourceText": "1 Onion",
+     "note": null
+    },
+    {
+     "ingredientId": "alloro",
+     "amount": 0.3,
+     "sourceText": "1 Bay leaf",
+     "note": null
+    },
+    {
+     "ingredientId": "sedano",
+     "amount": 100.0,
+     "sourceText": "2 ribs Celery",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 5.0,
+     "sourceText": "1 clove Garlic",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Riunisci tutti gli ingredienti con circa 2 litri d'acqua in una pentola a cottura lenta (slow cooker).",
+    "Copri e cuoci a temperatura bassa per 8-10 ore.",
+    "Regola il condimento e servi."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "joel-maxuel",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/ham-and-lentil-soup.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "b4c1d917d4dd6e417c1fb99837ce57379f1876e5cc0a9036a1fb4bf2695d5f65"
+   },
+   "verified": true
+  },
+  {
+   "id": "herbs-pizza",
+   "title": "Pizza ripiena di spinaci e ricotta",
+   "cuisine": "italiana",
+   "kind": "piatto_unico",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 30,
+   "restMinutes": 30,
+   "totalMinutes": 50,
+   "difficulty": "media",
+   "diet": "vegetarian",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "latte"
+   ],
+   "possibleAllergens": [],
+   "ingredients": [
+    {
+     "ingredientId": "farina-00",
+     "amount": 350.0,
+     "sourceText": "350 g flour",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 25.0,
+     "sourceText": "25 g butter",
+     "note": null
+    },
+    {
+     "ingredientId": "lievito-birra",
+     "amount": 15.0,
+     "sourceText": "15 g brewer's yeast",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": null,
+     "sourceText": "extra-virgin olive oil or lard",
+     "note": null
+    },
+    {
+     "ingredientId": "spinaci-surgelati",
+     "amount": 500.0,
+     "sourceText": "500 g boiled herbs",
+     "note": "la fonte chiede erbe già lessate, per esempio spinaci: quelli surgelati sono già scottati"
+    },
+    {
+     "ingredientId": "ricotta",
+     "amount": 250.0,
+     "sourceText": "250 g ricotta",
+     "note": null
+    },
+    {
+     "ingredientId": "pepe-nero",
+     "amount": null,
+     "sourceText": "pepper (optional)",
+     "note": null
+    },
+    {
+     "ingredientId": "noce-moscata",
+     "amount": null,
+     "sourceText": "nutmeg (optional)",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Lessa gli spinaci, strizzali con cura e tritali finemente.",
+    "Mescolali con ricotta, sale, pepe e noce moscata.",
+    "Impasta la farina con acqua tiepida, un po' di sale e olio.",
+    "Unisci il burro ammorbidito e il lievito e lavora fino a ottenere un impasto morbido.",
+    "Dividi l'impasto in due e stendi due dischi spessi circa 1 cm.",
+    "Metti il primo disco su carta forno, copri con il ripieno lasciando libero 1,5 cm di bordo, chiudi con l'altro disco e sigilla tutto intorno.",
+    "Copri con un panno e lascia lievitare.",
+    "Bucherella la superficie con una forchetta e cuoci in forno preriscaldato a 180 °C per 30 minuti."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "pestanzul",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/herbs-pizza.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "124183ed17df6d74061e41cf4da89812300b313ddffba0e6be7841d0a38abb5b"
+   },
+   "verified": true
+  },
+  {
    "id": "hoisin-tofu-and-broccoli",
    "title": "Tofu e broccoli in salsa hoisin",
    "cuisine": "cinese",
@@ -9215,6 +11939,188 @@
    "verified": true
   },
   {
+   "id": "instant-tom-yam-kung-noodle-soup",
+   "title": "Noodles in brodo al cocco, funghi e uova",
+   "cuisine": "thailandese",
+   "kind": "zuppa",
+   "servings": 2,
+   "prepMinutes": 10,
+   "cookMinutes": 10,
+   "restMinutes": 0,
+   "totalMinutes": 20,
+   "difficulty": "facile",
+   "diet": "vegetarian",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "uova"
+   ],
+   "possibleAllergens": [
+    "arachidi",
+    "crostacei",
+    "latte",
+    "molluschi",
+    "pesce",
+    "sedano",
+    "senape",
+    "sesamo",
+    "soia",
+    "solfiti"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "noodles-istantanei",
+     "amount": 150.0,
+     "sourceText": "2 packages of vegetable- or tom yam-quick noodles",
+     "note": "due confezioni da circa 75 g"
+    },
+    {
+     "ingredientId": "latte-cocco",
+     "amount": 400.0,
+     "sourceText": "1 can coconut milk",
+     "note": null
+    },
+    {
+     "ingredientId": "funghi",
+     "amount": 130.0,
+     "sourceText": "10 small or 5 big mushrooms",
+     "note": "dieci funghi piccoli"
+    },
+    {
+     "ingredientId": "uova",
+     "amount": 2.0,
+     "sourceText": "2 eggs",
+     "note": null
+    },
+    {
+     "ingredientId": "lattuga",
+     "amount": 30.0,
+     "sourceText": "A few salad leaves",
+     "note": "qualche foglia"
+    },
+    {
+     "ingredientId": "lime",
+     "amount": 70.0,
+     "sourceText": "1 lime",
+     "note": null
+    },
+    {
+     "ingredientId": "coriandolo",
+     "amount": null,
+     "sourceText": "Coriander",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Porta a bollore il latte di cocco con un po' d'acqua e le spezie dei noodles. Se lo vuoi meno cremoso, aggiungi altra acqua.",
+    "Taglia funghi e coriandolo e dividi il lime in quattro.",
+    "Quando bolle unisci i funghi e rompi le uova direttamente nella pentola, senza più mescolare. Aspetta un minuto.",
+    "Aggiungi noodles e foglie di insalata.",
+    "Dopo 3-5 minuti è pronto. Servi in ciotole con succo di lime e coriandolo."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "ricky-linden",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/instant-tom-yam-kung-noodle-soup.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "97a2ceb7fe49534eedb0de5f376955011d5627d9d24cecd2231bfde0a411bcbc"
+   },
+   "verified": true
+  },
+  {
+   "id": "irish-potato-casserole",
+   "title": "Sformato irlandese di patate e cheddar",
+   "cuisine": "irlandese",
+   "kind": "contorno",
+   "servings": 6,
+   "prepMinutes": 5,
+   "cookMinutes": 45,
+   "restMinutes": 0,
+   "totalMinutes": 50,
+   "difficulty": "media",
+   "diet": "vegetarian",
+   "flags": [],
+   "allergens": [
+    "latte",
+    "uova"
+   ],
+   "possibleAllergens": [],
+   "ingredients": [
+    {
+     "ingredientId": "patate",
+     "amount": 312.0,
+     "sourceText": "2 cups Potatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 114.0,
+     "sourceText": "1/2 cup Butter",
+     "note": null
+    },
+    {
+     "ingredientId": "uova",
+     "amount": 2.0,
+     "sourceText": "2 whole Eggs",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 3.25,
+     "sourceText": "1 tsp Onion",
+     "note": null
+    },
+    {
+     "ingredientId": "sale",
+     "amount": 6.0,
+     "sourceText": "1 tsp Salt",
+     "note": null
+    },
+    {
+     "ingredientId": "paprika",
+     "amount": 0.58,
+     "sourceText": "1/4 tsp Paprika",
+     "note": null
+    },
+    {
+     "ingredientId": "latte-intero",
+     "amount": 120.0,
+     "sourceText": "1/2 cup Milk",
+     "note": null
+    },
+    {
+     "ingredientId": "cheddar",
+     "amount": 57.6,
+     "sourceText": "1/2 cup Sharp Cheddar Cheese",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Scalda il forno a 175 °C e imburra una pirofila da un litro e mezzo.",
+    "Mescola bene le patate grattugiate con burro fuso, uova sbattute, cipolla, sale e paprika.",
+    "Versa il composto nella pirofila e bagnalo con il latte.",
+    "Cuoci per 40 minuti. Cospargi di cheddar e rimetti in forno finché è sciolto e leggermente dorato."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "joel-maxuel",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/irish-potato-casserole.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "315db41ba401dd5c990e2f3e31c5d6521b49de8903627ac9309b2af24cc150cc"
+   },
+   "verified": true
+  },
+  {
    "id": "japanese-noodle-soup",
    "title": "Ramen casalingo con braciola di maiale",
    "cuisine": "giapponese",
@@ -9433,6 +12339,229 @@
    "verified": true
   },
   {
+   "id": "kalderetang-manok",
+   "title": "Kaldereta, spezzatino filippino di pollo",
+   "cuisine": "filippina",
+   "kind": "secondo",
+   "servings": 5,
+   "prepMinutes": 30,
+   "cookMinutes": 60,
+   "restMinutes": 0,
+   "totalMinutes": 90,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "latte",
+    "pesce"
+   ],
+   "possibleAllergens": [
+    "crostacei",
+    "glutine",
+    "guscio",
+    "molluschi",
+    "soia",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "cosce-pollo",
+     "amount": 453.6,
+     "sourceText": "1 lb of chicken",
+     "note": null
+    },
+    {
+     "ingredientId": "patate",
+     "amount": 400.0,
+     "sourceText": "2 chopped potatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "carote",
+     "amount": 160.0,
+     "sourceText": "2 chopped carrots",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 150.0,
+     "sourceText": "1 chopped onion",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 10.0,
+     "sourceText": "2 chopped cloves of garlic",
+     "note": null
+    },
+    {
+     "ingredientId": "passata",
+     "amount": null,
+     "sourceText": "Tomato sauce",
+     "note": null
+    },
+    {
+     "ingredientId": "peperoni",
+     "amount": null,
+     "sourceText": "Chopped bell pepper",
+     "note": null
+    },
+    {
+     "ingredientId": "piselli-surgelati",
+     "amount": null,
+     "sourceText": "Dried peas",
+     "note": null
+    },
+    {
+     "ingredientId": "pate-fegato",
+     "amount": null,
+     "sourceText": "Liver spread",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-pesce",
+     "amount": null,
+     "sourceText": "Fish sauce",
+     "note": null
+    },
+    {
+     "ingredientId": "cheddar",
+     "amount": null,
+     "sourceText": "Grated cheese",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": null,
+     "sourceText": "in a pan of olive oil",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Soffriggi cipolla e aglio nell'olio.",
+    "Unisci il pollo e rosolalo, poi condisci con sale e pepe.",
+    "Aggiungi la salsa di pesce e tre tazze d'acqua, fai bollire qualche minuto e unisci la passata.",
+    "Aggiungi patate, carote e paté di fegato. Mescola e cuoci finché il sugo si addensa e le verdure sono tenere.",
+    "Unisci piselli, peperone e formaggio grattugiato e cuoci ancora un minuto, finché il formaggio è sciolto. Il pollo deve essere cotto del tutto."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "1 chopped tomato (optional)",
+     "reason": "facoltativo"
+    },
+    {
+     "sourceText": "3 cups of water",
+     "reason": "acqua di rubinetto"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "jess-calape",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/kalderetang-manok.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "bbe0f85d697ddd92f68399ef7b53ced9cb50400a7b649eb50867c78793cc0027"
+   },
+   "verified": true
+  },
+  {
+   "id": "korv-stroganoff",
+   "title": "Stroganoff svedese di würstel",
+   "cuisine": "svedese",
+   "kind": "secondo",
+   "servings": 4,
+   "prepMinutes": 5,
+   "cookMinutes": 20,
+   "restMinutes": 0,
+   "totalMinutes": 25,
+   "difficulty": "facile",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "latte",
+    "senape",
+    "soia"
+   ],
+   "possibleAllergens": [
+    "sedano",
+    "solfiti",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "wurstel",
+     "amount": 500.0,
+     "sourceText": "1/2 kg Swedish falukorv",
+     "note": "la falukorv svedese è una salsiccia cotta e affumicata: in Italia la più simile è il würstel"
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 150.0,
+     "sourceText": "1 yellow onion",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": 15.0,
+     "sourceText": "1 tbsp olive oil",
+     "note": null
+    },
+    {
+     "ingredientId": "concentrato-pomodoro",
+     "amount": 66.0,
+     "sourceText": "4 tbsp tomato purée",
+     "note": null
+    },
+    {
+     "ingredientId": "panna",
+     "amount": 250.0,
+     "sourceText": "2 1/2 dl cream",
+     "note": null
+    },
+    {
+     "ingredientId": "latte-intero",
+     "amount": 100.0,
+     "sourceText": "1 dl milk",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-soia",
+     "amount": 15.0,
+     "sourceText": "1 tbsp soy sauce",
+     "note": null
+    },
+    {
+     "ingredientId": "senape-digione",
+     "amount": 15.75,
+     "sourceText": "1 tbsp Dijon mustard",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Taglia i würstel a bastoncini e trita la cipolla.",
+    "Cuocili nell'olio per circa dieci minuti. Unisci il concentrato di pomodoro e cuoci ancora un minuto.",
+    "Aggiungi panna, latte, salsa di soia e senape e lascia sobbollire almeno cinque minuti.",
+    "Completa con abbondante pepe e, se serve, sale. Si serve con riso bollito."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": null,
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/korv-stroganoff.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "47e06cdb746ee2dc6ef98e4e8046361c7c901c3de6b7f732431919288c3008ad"
+   },
+   "verified": true
+  },
+  {
    "id": "kropsua",
    "title": "Kropsua, pancake finlandese al forno",
    "cuisine": "finlandese",
@@ -9527,6 +12656,158 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "ae784d3406ca6b6a97ec6f2bd134f2d48f8fe28d841dd47b30b7ddb7c02ad102"
+   },
+   "verified": true
+  },
+  {
+   "id": "lamb-biriyani",
+   "title": "Biryani di agnello",
+   "cuisine": "indiana",
+   "kind": "piatto_unico",
+   "servings": 4,
+   "prepMinutes": 30,
+   "cookMinutes": 75,
+   "restMinutes": 0,
+   "totalMinutes": 105,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [],
+   "possibleAllergens": [
+    "glutine",
+    "sedano",
+    "senape"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "cardamomo",
+     "amount": 1.5,
+     "sourceText": "4-5 pods of Cardamom",
+     "note": null
+    },
+    {
+     "ingredientId": "alloro",
+     "amount": 0.9,
+     "sourceText": "2-3 Bay leaves",
+     "note": null
+    },
+    {
+     "ingredientId": "cannella",
+     "amount": 12.0,
+     "sourceText": "3-4 Cinnamon Sticks",
+     "note": null
+    },
+    {
+     "ingredientId": "chiodi-garofano",
+     "amount": 0.8,
+     "sourceText": "8 Cloves",
+     "note": null
+    },
+    {
+     "ingredientId": "riso-basmati",
+     "amount": 400.0,
+     "sourceText": "400gm Basmati Rice",
+     "note": "400 grammi"
+    },
+    {
+     "ingredientId": "agnello-polpa",
+     "amount": 600.0,
+     "sourceText": "600gm Mutton / Lamb (Boneless)",
+     "note": "600 grammi"
+    },
+    {
+     "ingredientId": "cipolla-rossa",
+     "amount": 300.0,
+     "sourceText": "2 Onions (Preferably Red)",
+     "note": null
+    },
+    {
+     "ingredientId": "pomodori",
+     "amount": 240.0,
+     "sourceText": "2 Tomatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 50.0,
+     "sourceText": "10 Garlic pearls",
+     "note": null
+    },
+    {
+     "ingredientId": "zenzero",
+     "amount": 25.0,
+     "sourceText": "5cm piece of Ginger",
+     "note": "un pezzo di 5 cm"
+    },
+    {
+     "ingredientId": "garam-masala",
+     "amount": 3.38,
+     "sourceText": "1/2 Tbsp of Garam Masala",
+     "note": null
+    },
+    {
+     "ingredientId": "paprika-affumicata",
+     "amount": 6.9,
+     "sourceText": "1 Tbsp of Chilli Powder or Hungarian Smoked Paprika",
+     "note": null
+    },
+    {
+     "ingredientId": "limone",
+     "amount": 60.0,
+     "sourceText": "Juice of 1/2 Lemon",
+     "note": null
+    },
+    {
+     "ingredientId": "curcuma",
+     "amount": null,
+     "sourceText": "Dash of Tumeric Powder",
+     "note": null
+    },
+    {
+     "ingredientId": "curry",
+     "amount": null,
+     "sourceText": "Dash of Curry Powder",
+     "note": null
+    },
+    {
+     "ingredientId": "coriandolo",
+     "amount": 5.0,
+     "sourceText": "1 Sprig of Mint / Coriander (Garnish)",
+     "note": "un rametto"
+    },
+    {
+     "ingredientId": "olio-semi",
+     "amount": 30.0,
+     "sourceText": "30 ml of neutral oil",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Sciacqua il riso finché l'acqua è limpida e lascialo a bagno almeno 30 minuti.",
+    "Taglia i pomodori a dadini e le cipolle a fettine. Riduci in pasta aglio e zenzero.",
+    "In una pentola capiente scalda l'olio e tosta le spezie intere per 30 secondi.",
+    "Cuoci le cipolle per circa 3 minuti, poi unisci pomodori, aglio e zenzero per altri 3 minuti.",
+    "Aggiungi l'agnello, mezzo litro d'acqua e il sale. Alza la fiamma, unisci curcuma, curry e paprika e cuoci per 40-50 minuti, aggiungendo acqua se serve.",
+    "Porta l'acqua a circa il doppio del peso del riso e riporta a bollore. Unisci riso, garam masala e succo di limone.",
+    "Quando circa l'80% dell'acqua è evaporato, abbassa la fiamma al minimo e regola sale e spezie.",
+    "Copri e cuoci per altri 10 minuti. Completa con il coriandolo."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "1 Green chilli (Optional)",
+     "reason": "facoltativo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "ram-pari",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/lamb-biriyani.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "c1ae92eee2ae8cbd31615b38d1707a2314ebee99a7adcc2dc23dbdb36b6b6bda"
    },
    "verified": true
   },
@@ -10051,6 +13332,219 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "dd8047e17bfaf9531ed09352306ad88b131f3c79f8a8ac7d583382d0146e1d80"
+   },
+   "verified": true
+  },
+  {
+   "id": "mapo-tofu",
+   "title": "Mapo tofu con maiale",
+   "cuisine": "cinese",
+   "kind": "secondo",
+   "servings": 4,
+   "prepMinutes": 10,
+   "cookMinutes": 15,
+   "restMinutes": 0,
+   "totalMinutes": 25,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [
+    "alcol"
+   ],
+   "allergens": [
+    "glutine",
+    "soia"
+   ],
+   "possibleAllergens": [
+    "latte",
+    "sedano",
+    "senape",
+    "sesamo",
+    "solfiti",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "macinato-maiale",
+     "amount": 450.0,
+     "sourceText": "450 g (1 lb) ground pork",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-soia",
+     "amount": 15.0,
+     "sourceText": "1 tbsp soy sauce",
+     "note": null
+    },
+    {
+     "ingredientId": "vino-shaoxing",
+     "amount": 15.0,
+     "sourceText": "1 tbsp Shaoxing cooking wine",
+     "note": null
+    },
+    {
+     "ingredientId": "amido-mais",
+     "amount": 2.75,
+     "sourceText": "1 tsp cornstarch",
+     "note": null
+    },
+    {
+     "ingredientId": "pepe-nero",
+     "amount": 2.5,
+     "sourceText": "1 tsp white pepper powder",
+     "note": "la fonte usa pepe bianco"
+    },
+    {
+     "ingredientId": "doubanjiang",
+     "amount": 34.5,
+     "sourceText": "2 tbsp spicy doubanjiang",
+     "note": null
+    },
+    {
+     "ingredientId": "fagioli-neri-fermentati",
+     "amount": 3.0,
+     "sourceText": "1 tsp dou-chi",
+     "note": null
+    },
+    {
+     "ingredientId": "cipollotto",
+     "amount": 60.0,
+     "sourceText": "2-3 chopped scallions",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 20.0,
+     "sourceText": "2-4 minced garlic cloves",
+     "note": null
+    },
+    {
+     "ingredientId": "zenzero",
+     "amount": 20.0,
+     "sourceText": "2 inch minced ginger",
+     "note": "un pezzo di 5 cm"
+    },
+    {
+     "ingredientId": "brodo-pollo",
+     "amount": 400.0,
+     "sourceText": "400 ml chicken broth",
+     "note": null
+    },
+    {
+     "ingredientId": "tofu",
+     "amount": 340.0,
+     "sourceText": "340 g (1 package) soft tofu",
+     "note": "la fonte usa tofu morbido"
+    },
+    {
+     "ingredientId": "pepe-sichuan",
+     "amount": 5.25,
+     "sourceText": "1 tbsp Sichuan peppercorns",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-semi",
+     "amount": null,
+     "sourceText": "cooking oil",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Condisci il macinato con vino, salsa di soia, amido, pepe e un goccio d'olio.",
+    "Scalda l'olio nel wok e rosola la carne sgranandola.",
+    "Aggiungi il doubanjiang e cuoci per circa un minuto.",
+    "Unisci zenzero, aglio, parte bianca dei cipollotti e fagioli neri fermentati e cuoci finché profumano.",
+    "Versa il brodo e porta a bollore.",
+    "Aggiungi il tofu a cubetti, abbassa la fiamma e cuoci per circa 15 minuti.",
+    "All'ultimo unisci il pepe di Sichuan pestato e il verde dei cipollotti. Si serve con riso al vapore."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "mfed3",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/mapo-tofu.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "15554758632b901912ab798210921ddfe60ec69a4b477010aaf32335c87808fc"
+   },
+   "verified": true
+  },
+  {
+   "id": "marinated-pork-steaks",
+   "title": "Fettine di maiale marinate a miele, soia e lime",
+   "cuisine": "internazionale",
+   "kind": "secondo",
+   "servings": 3,
+   "prepMinutes": 35,
+   "cookMinutes": 10,
+   "restMinutes": 0,
+   "totalMinutes": 45,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "soia"
+   ],
+   "possibleAllergens": [],
+   "ingredients": [
+    {
+     "ingredientId": "olio-evo",
+     "amount": 90.0,
+     "sourceText": "6 tablespoons olive oil",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-soia",
+     "amount": 60.0,
+     "sourceText": "1/4 cup soy sauce",
+     "note": null
+    },
+    {
+     "ingredientId": "miele",
+     "amount": 84.0,
+     "sourceText": "1/4 cup of honey",
+     "note": null
+    },
+    {
+     "ingredientId": "lime",
+     "amount": 70.0,
+     "sourceText": "Juice from 1 lime",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 15.0,
+     "sourceText": "3 peeled cloves garlic",
+     "note": null
+    },
+    {
+     "ingredientId": "maiale-spalla",
+     "amount": 480.0,
+     "sourceText": "4 1/4 inch thick boneless pork shoulder steaks",
+     "note": "quattro fettine sottili da circa 120 g"
+    }
+   ],
+   "steps": [
+    "Mescola olio, salsa di soia, miele e succo di lime. Aggiungi pepe e aglio schiacciato.",
+    "Copri le fettine con la marinata e lasciale per circa 30 minuti.",
+    "Scalda bene griglia o padella. Cuoci la carne girandola ogni 2 minuti, per circa 10 minuti in tutto, finché è cotta al centro.",
+    "Negli ultimi minuti versa la marinata rimasta e falla bollire.",
+    "Lascia riposare 10 minuti prima di servire."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "ricky-linden",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/marinated-pork-steaks.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "5e73fa52f9a3f8e82aeb150a633faccf695815574e0c15124e16fd88b0bb4664"
    },
    "verified": true
   },
@@ -10858,6 +14352,111 @@
    "verified": true
   },
   {
+   "id": "okonomiyaki",
+   "title": "Okonomiyaki, frittella giapponese di cavolo",
+   "cuisine": "giapponese",
+   "kind": "piatto_unico",
+   "servings": 1,
+   "prepMinutes": 10,
+   "cookMinutes": 10,
+   "restMinutes": 0,
+   "totalMinutes": 20,
+   "difficulty": "facile",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "uova"
+   ],
+   "possibleAllergens": [
+    "latte",
+    "senape",
+    "soia"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "farina-00",
+     "amount": 125.0,
+     "sourceText": "125g flour",
+     "note": null
+    },
+    {
+     "ingredientId": "uova",
+     "amount": 1.0,
+     "sourceText": "1 egg",
+     "note": null
+    },
+    {
+     "ingredientId": "bacon",
+     "amount": 50.0,
+     "sourceText": "Thinly sliced meat, any kind can do, sliced pork, beef, even bacon",
+     "note": "la fonte non indica la dose: circa due o tre fette"
+    },
+    {
+     "ingredientId": "cavolo-cappuccio",
+     "amount": 160.0,
+     "sourceText": "2-4 leaves cabbage",
+     "note": null
+    },
+    {
+     "ingredientId": "maionese",
+     "amount": null,
+     "sourceText": "Mayonnaise in squirt bottle",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Taglia il cavolo a strisce sottili.",
+    "Sbatti 125 ml d'acqua con l'uovo, poi incorpora farina e un pizzico di sale.",
+    "Unisci il cavolo alla pastella mescolando il meno possibile.",
+    "Rosola il bacon in una padella ben calda, giralo e versaci subito sopra la pastella.",
+    "Cuoci per 2-3 minuti, gira la frittella e cuoci altri 2-3 minuti.",
+    "Servi con il lato della carne verso l'alto e una griglia di maionese."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "125ml water",
+     "reason": "acqua di rubinetto"
+    },
+    {
+     "sourceText": "Dashi powder or any desired seasonings",
+     "reason": "a piacere"
+    },
+    {
+     "sourceText": "Pinch salt to taste",
+     "reason": "sale a piacere"
+    },
+    {
+     "sourceText": "Tonkatsu sauce",
+     "reason": "condimento a piacere"
+    },
+    {
+     "sourceText": "Sriacha in squirt bottle",
+     "reason": "condimento a piacere"
+    },
+    {
+     "sourceText": "Katsuobushi (Dried bonito flakes)",
+     "reason": "condimento a piacere"
+    },
+    {
+     "sourceText": "Nori (Dried roasted seaweed)",
+     "reason": "condimento a piacere"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": null,
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/okonomiyaki.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "b4d8bc85d77784d336f980e6f5903cc274226f74ade0c624d24f3946687fc354"
+   },
+   "verified": true
+  },
+  {
    "id": "overnight-oats",
    "title": "Avena notturna con banana e burro di arachidi",
    "cuisine": "internazionale",
@@ -11054,6 +14653,140 @@
    "verified": true
   },
   {
+   "id": "panang-style-beef-curry",
+   "title": "Curry panang di manzo e arachidi",
+   "cuisine": "thailandese",
+   "kind": "piatto_unico",
+   "servings": 4,
+   "prepMinutes": 10,
+   "cookMinutes": 26,
+   "restMinutes": 0,
+   "totalMinutes": 36,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "arachidi",
+    "crostacei",
+    "glutine",
+    "soia"
+   ],
+   "possibleAllergens": [
+    "guscio",
+    "pesce",
+    "sedano",
+    "senape",
+    "solfiti"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "macinato-manzo",
+     "amount": 226.8,
+     "sourceText": "1/2 lb Ground Beef",
+     "note": null
+    },
+    {
+     "ingredientId": "latte-cocco",
+     "amount": 400.0,
+     "sourceText": "1 can (400mL) Coconut Milk",
+     "note": null
+    },
+    {
+     "ingredientId": "peperoncino-fresco",
+     "amount": 10.0,
+     "sourceText": "1 Red Chili Pepper",
+     "note": null
+    },
+    {
+     "ingredientId": "pasta-curry-rosso",
+     "amount": 132.0,
+     "sourceText": "1/2 cup Red Curry Paste",
+     "note": null
+    },
+    {
+     "ingredientId": "burro-arachidi",
+     "amount": 21.0,
+     "sourceText": "4 tsp Peanut Butter",
+     "note": null
+    },
+    {
+     "ingredientId": "riso-jasmine",
+     "amount": 140.4,
+     "sourceText": "3/4 cup Jasmine Rice",
+     "note": null
+    },
+    {
+     "ingredientId": "coriandolo",
+     "amount": 3.0,
+     "sourceText": "2 Tbsp Cilantro",
+     "note": null
+    },
+    {
+     "ingredientId": "peperoni",
+     "amount": 180.0,
+     "sourceText": "1 Sweet Bell Pepper",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 56.7,
+     "sourceText": "1/2 Onion (2 oz)",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 9.0,
+     "sourceText": "1 Tbsp Garlic Puree",
+     "note": null
+    },
+    {
+     "ingredientId": "arachidi",
+     "amount": 28.35,
+     "sourceText": "1 oz Peanuts",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-soia",
+     "amount": 7.5,
+     "sourceText": "1/2 Tbsp Soy Sauce",
+     "note": null
+    },
+    {
+     "ingredientId": "pasta-curry-massaman",
+     "amount": 33.0,
+     "sourceText": "2 Tbsp Mild Curry Paste",
+     "note": "una pasta di curry delicata, come la massaman"
+    },
+    {
+     "ingredientId": "olio-semi",
+     "amount": 15.0,
+     "sourceText": "a tablespoon of oil",
+     "note": "un cucchiaio"
+    }
+   ],
+   "steps": [
+    "Lessa il riso coperto a fuoco basso per 12-14 minuti e tienilo in caldo.",
+    "Intanto taglia il peperone a pezzi, trita coriandolo e peperoncino. Senza semi è meno piccante.",
+    "Scalda l'olio in una padella a fuoco medio-alto e rosola la carne con l'aglio per 4-5 minuti.",
+    "Unisci peperone e cipolla e cuoci per 2-3 minuti. Aggiungi le due paste di curry, salsa di soia, burro di arachidi e peperoncino e mescola per un minuto.",
+    "Versa il latte di cocco e cuoci per 2-3 minuti, finché si addensa.",
+    "Mescola metà del coriandolo al riso. Servi il curry sul riso con arachidi tritate e il coriandolo rimasto."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "joel-maxuel",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/panang-style-beef-curry.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "b4baec09039b6a67d5757cf70ccd9f6593059abbd54d37f7bafc07c9ebcccf8e"
+   },
+   "verified": true
+  },
+  {
    "id": "pasta-alla-norma",
    "title": "Pasta alla Norma al forno",
    "cuisine": "italiana",
@@ -11157,6 +14890,507 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "9c4cb3f19e0b9d57c2495d17364d494ba21b4afe48a1361586b04759042d5a97"
+   },
+   "verified": true
+  },
+  {
+   "id": "pastitsio",
+   "title": "Pastitsio, pasta al forno greca",
+   "cuisine": "greca",
+   "kind": "piatto_unico",
+   "servings": 6,
+   "prepMinutes": 15,
+   "cookMinutes": 50,
+   "restMinutes": 0,
+   "totalMinutes": 65,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "latte"
+   ],
+   "possibleAllergens": [
+    "sedano",
+    "senape",
+    "soia",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "pasta-corta",
+     "amount": 600.0,
+     "sourceText": "600g penne rigate",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 200.0,
+     "sourceText": "1 large onion",
+     "note": "cipolla grande"
+    },
+    {
+     "ingredientId": "macinato-manzo",
+     "amount": 700.0,
+     "sourceText": "700g lean ground beef",
+     "note": null
+    },
+    {
+     "ingredientId": "pimento",
+     "amount": 3.0,
+     "sourceText": ".5 TB ground allspice",
+     "note": "mezzo cucchiaio"
+    },
+    {
+     "ingredientId": "cannella",
+     "amount": 4.0,
+     "sourceText": ".5 TB ground cinnamon",
+     "note": "mezzo cucchiaio"
+    },
+    {
+     "ingredientId": "chiodi-garofano",
+     "amount": 0.5,
+     "sourceText": ".25 TSP ground clove (optional)",
+     "note": "un quarto di cucchiaino"
+    },
+    {
+     "ingredientId": "concentrato-pomodoro",
+     "amount": 340.0,
+     "sourceText": "340g tomato paste",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 226.0,
+     "sourceText": "226g butter",
+     "note": null
+    },
+    {
+     "ingredientId": "farina-00",
+     "amount": 226.0,
+     "sourceText": "226g flour",
+     "note": null
+    },
+    {
+     "ingredientId": "latte-intero",
+     "amount": 1000.0,
+     "sourceText": "1L cold milk",
+     "note": null
+    },
+    {
+     "ingredientId": "brodo-pollo",
+     "amount": 237.0,
+     "sourceText": "237ml chicken stock",
+     "note": null
+    },
+    {
+     "ingredientId": "noce-moscata",
+     "amount": null,
+     "sourceText": "freshly grated nutmeg (optional)",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": null,
+     "sourceText": "onion in a bit of oil",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Scalda il forno a 190 °C. Cuoci la pasta in acqua salata, scolala e tienila da parte.",
+    "Fai appassire la cipolla in poco olio, unisci la carne e rosolala sgranandola. Elimina il grasso in eccesso, aggiungi le spezie e mescola per 30 secondi.",
+    "Diluisci il concentrato con acqua fino a ottenere una salsa densa, uniscilo alla carne e cuoci per 2-3 minuti.",
+    "Sciogli il burro, unisci la farina e mescola per 2-3 minuti. Versa piano il latte, poi il brodo, e cuoci finché la salsa si addensa. Condisci con noce moscata, sale e pepe.",
+    "In una pirofila stendi un velo di salsa bianca, metà della pasta, tutta la carne, il resto della pasta e il resto della salsa.",
+    "Cuoci coperto per 45 minuti, scoprendo negli ultimi 5-10. Lascia riposare 15 minuti."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "salted water",
+     "reason": "acqua di cottura"
+    },
+    {
+     "sourceText": "grated cheese (optional)",
+     "reason": "facoltativo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "'prox'",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/pastitsio.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "ae088218b5518b5a4c61fc3116ffbd2134f489ea755da6658eb8baeae7ea64ab"
+   },
+   "verified": true
+  },
+  {
+   "id": "pate-chinois",
+   "title": "Pâté chinois, sformato di manzo, mais e patate",
+   "cuisine": "canadese",
+   "kind": "piatto_unico",
+   "servings": 6,
+   "prepMinutes": 20,
+   "cookMinutes": 60,
+   "restMinutes": 0,
+   "totalMinutes": 80,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "latte",
+    "pesce",
+    "soia"
+   ],
+   "possibleAllergens": [
+    "sedano",
+    "solfiti"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "patate",
+     "amount": 680.4,
+     "sourceText": "1 1/2 lb of potatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 42.75,
+     "sourceText": "2 tbsp of butter; 1 tbsp of butter",
+     "note": null
+    },
+    {
+     "ingredientId": "latte-intero",
+     "amount": 120.0,
+     "sourceText": "1/2 cup milk",
+     "note": null
+    },
+    {
+     "ingredientId": "erbe-provenza",
+     "amount": 4.0,
+     "sourceText": "1 tsp of herbs de Provence or dried parsley; 1 tbsp of herbs de Provence",
+     "note": null
+    },
+    {
+     "ingredientId": "noce-moscata",
+     "amount": null,
+     "sourceText": "Pinch of nutmeg",
+     "note": null
+    },
+    {
+     "ingredientId": "paprika",
+     "amount": null,
+     "sourceText": "Paprika",
+     "note": null
+    },
+    {
+     "ingredientId": "macinato-manzo",
+     "amount": 453.6,
+     "sourceText": "1 lb of ground beef",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 150.0,
+     "sourceText": "1 onion",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-soia",
+     "amount": 15.0,
+     "sourceText": "1 tbsp of soya sauce",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-worcester",
+     "amount": 5.0,
+     "sourceText": "1 tsp of Worcestershire sauce",
+     "note": null
+    },
+    {
+     "ingredientId": "mais-scatola",
+     "amount": 570.0,
+     "sourceText": "1 small can (around 14oz) of whole kernel corn; 1 small can (around 14oz) of cream style corn",
+     "note": "due lattine, peso sgocciolato. La crema di mais è poco reperibile in Italia: frulla metà del mais"
+    }
+   ],
+   "steps": [
+    "Scalda il forno a 190 °C. Lessa le patate a pezzi per 20-30 minuti e scolale.",
+    "Schiacciale con due cucchiai di burro, il latte, un cucchiaino di erbe e la noce moscata. Regola di sale e pepe.",
+    "Rosola la cipolla nel burro rimasto e cuoci la carne finché è dorata. Unisci il resto delle erbe, salsa Worcester e salsa di soia e cuoci altri 2 minuti.",
+    "Frulla metà del mais. In una pirofila fai uno strato di carne, uno di mais intero, uno di mais frullato e copri con il purè.",
+    "Cospargi di paprika e cuoci in forno per 20-30 minuti."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "(optional) 1/2 cup of strong cheddar cheese, grated",
+     "reason": "facoltativo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "julien",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/pate-chinois.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "eef0f35a5bc92b65880ef7d71dfe5f152cde22e588534f9c38903af67fa73b63"
+   },
+   "verified": true
+  },
+  {
+   "id": "pesto-chicken-quinoa-bowls",
+   "title": "Quinoa al pesto con pollo e pomodorini",
+   "cuisine": "internazionale",
+   "kind": "piatto_unico",
+   "servings": 4,
+   "prepMinutes": 10,
+   "cookMinutes": 20,
+   "restMinutes": 0,
+   "totalMinutes": 30,
+   "difficulty": "facile",
+   "diet": "meat",
+   "flags": [
+    "caglio_animale"
+   ],
+   "allergens": [
+    "guscio",
+    "latte"
+   ],
+   "possibleAllergens": [
+    "arachidi",
+    "glutine",
+    "soia",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "quinoa",
+     "amount": 259.2,
+     "sourceText": "1 1/2 cups raw quinoa",
+     "note": null
+    },
+    {
+     "ingredientId": "petto-pollo",
+     "amount": 453.6,
+     "sourceText": "1 lb chicken breasts",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": 30.0,
+     "sourceText": "2 tbsp olive oil",
+     "note": null
+    },
+    {
+     "ingredientId": "limone",
+     "amount": 40.05,
+     "sourceText": "1 tbsp lemon juice",
+     "note": "1 limone da 120 g rende circa 45 ml di succo"
+    },
+    {
+     "ingredientId": "origano",
+     "amount": 1.0,
+     "sourceText": "1 tsp Italian seasoning (or dried oregano)",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio-polvere",
+     "amount": 3.25,
+     "sourceText": "1 tsp garlic powder",
+     "note": null
+    },
+    {
+     "ingredientId": "pomodorini",
+     "amount": 297.6,
+     "sourceText": "2 cups cherry tomatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "zucchine",
+     "amount": 200.0,
+     "sourceText": "1 medium zucchini",
+     "note": null
+    },
+    {
+     "ingredientId": "pesto",
+     "amount": 60.0,
+     "sourceText": "1/4 cup pesto",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Lessa la quinoa in acqua salata per circa 15 minuti e scolala bene.",
+    "Mescola olio, succo di limone, origano, aglio, sale e pepe. Aggiungi il pollo e rigiralo.",
+    "Cuoci il pollo in padella a fuoco medio-alto per 5-6 minuti per lato, finché al centro arriva a 74 °C. Lascialo riposare 5 minuti e affettalo.",
+    "Passa pomodorini e zucchina nella marinata rimasta e cuocili nella stessa padella per 3-4 minuti.",
+    "Mescola il pesto alla quinoa e servi con pollo e verdure. Si conserva 4 giorni in frigorifero."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "1/2 tsp red pepper flakes (optional)",
+     "reason": "facoltativo"
+    },
+    {
+     "sourceText": "Fresh basil and grated parmesan, to serve (optional)",
+     "reason": "facoltativi"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "mcginnisa",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/pesto-chicken-quinoa-bowls.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "c59e6c34e30d2bbc9d297ced75030a89645053d5e29bbbf09bedc6fcd4436960"
+   },
+   "verified": true
+  },
+  {
+   "id": "pho-soup",
+   "title": "Pho di manzo",
+   "cuisine": "vietnamita",
+   "kind": "zuppa",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 120,
+   "restMinutes": 0,
+   "totalMinutes": 140,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "pesce"
+   ],
+   "possibleAllergens": [
+    "crostacei",
+    "glutine",
+    "latte",
+    "molluschi",
+    "sedano",
+    "senape",
+    "soia",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "aglio",
+     "amount": 40.0,
+     "sourceText": "Garlic (4-8 large cloves)",
+     "note": "otto spicchi"
+    },
+    {
+     "ingredientId": "cipollotto",
+     "amount": null,
+     "sourceText": "Spring Onions",
+     "note": null
+    },
+    {
+     "ingredientId": "cardamomo",
+     "amount": 3.0,
+     "sourceText": "Cardamom Seeds (10 or so)",
+     "note": null
+    },
+    {
+     "ingredientId": "anice-stellato",
+     "amount": 7.5,
+     "sourceText": "Star Anise (4-5)",
+     "note": null
+    },
+    {
+     "ingredientId": "zenzero",
+     "amount": null,
+     "sourceText": "Ginger",
+     "note": null
+    },
+    {
+     "ingredientId": "cannella",
+     "amount": 15.0,
+     "sourceText": "Cinnamon Sticks (3-5 sticks)",
+     "note": "cinque stecche"
+    },
+    {
+     "ingredientId": "manzo-spezzatino",
+     "amount": 300.0,
+     "sourceText": "Diced Beef (300g)",
+     "note": null
+    },
+    {
+     "ingredientId": "ossa-manzo",
+     "amount": 900.0,
+     "sourceText": "Beef Bones with marrow (3x)",
+     "note": "tre ossa con midollo"
+    },
+    {
+     "ingredientId": "dado-pollo",
+     "amount": 30.0,
+     "sourceText": "Beef bouillon cubes (1-3)",
+     "note": "tre dadi. La fonte usa quelli di manzo"
+    },
+    {
+     "ingredientId": "coriandolo",
+     "amount": null,
+     "sourceText": "Coriander (to taste)",
+     "note": null
+    },
+    {
+     "ingredientId": "lime",
+     "amount": 70.0,
+     "sourceText": "1 Lime (to taste)",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-pesce",
+     "amount": null,
+     "sourceText": "Fish/Oyster Sauce",
+     "note": null
+    },
+    {
+     "ingredientId": "miele",
+     "amount": null,
+     "sourceText": "Honey or Brown Sugar",
+     "note": null
+    },
+    {
+     "ingredientId": "noodles-riso",
+     "amount": null,
+     "sourceText": "Rice noodles",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Tosta in forno aglio, cardamomo, cannella, anice stellato e zenzero finché sono ben coloriti.",
+    "Fai bollire le ossa ed elimina la schiuma. Unisci le spezie, se puoi in un filtro da tè.",
+    "Aggiungi i dadi, il manzo a pezzi, salsa di pesce e miele. Copri e cuoci a fuoco dolce per un paio d'ore.",
+    "Cuoci i noodles di riso per pochi minuti, al dente.",
+    "Togli le spezie dal brodo.",
+    "Metti i noodles in una ciotola, versa brodo e carne e completa con coriandolo, cipollotto e lime."
+   ],
+   "avoided": [
+    {
+     "allergen": "molluschi",
+     "reason": "la fonte lascia scegliere tra salsa di pesce e di ostriche: qui si usa quella di pesce"
+    }
+   ],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "jon-burga",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/pho-soup.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "5705f59053d5c297265a66ca6281a1f6d0c19924d3f7d43fdbec4593c84ba531"
    },
    "verified": true
   },
@@ -11372,6 +15606,104 @@
    "verified": true
   },
   {
+   "id": "portuguese-creamy-cod",
+   "title": "Merluzzo alla panna con patate",
+   "cuisine": "portoghese",
+   "kind": "piatto_unico",
+   "servings": 2,
+   "prepMinutes": 15,
+   "cookMinutes": 50,
+   "restMinutes": 0,
+   "totalMinutes": 65,
+   "difficulty": "media",
+   "diet": "fish",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "latte",
+    "pesce"
+   ],
+   "possibleAllergens": [],
+   "ingredients": [
+    {
+     "ingredientId": "merluzzo",
+     "amount": 250.0,
+     "sourceText": "2 cod fillets ( 250 grams)",
+     "note": null
+    },
+    {
+     "ingredientId": "latte-intero",
+     "amount": 400.0,
+     "sourceText": "400ml of milk",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 75.0,
+     "sourceText": "half an onion",
+     "note": "mezza cipolla"
+    },
+    {
+     "ingredientId": "farina-00",
+     "amount": 3.98,
+     "sourceText": "1/2 tablespoons of flour",
+     "note": null
+    },
+    {
+     "ingredientId": "patate",
+     "amount": 500.0,
+     "sourceText": "500 g of potatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "panna",
+     "amount": 150.0,
+     "sourceText": "150 ml fresh cream",
+     "note": null
+    },
+    {
+     "ingredientId": "mozzarella",
+     "amount": null,
+     "sourceText": "grated cheese (mozzarella works fine)",
+     "note": null
+    },
+    {
+     "ingredientId": "noce-moscata",
+     "amount": null,
+     "sourceText": "ground nutmeg",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": null,
+     "sourceText": "some olive oil",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Porta a bollore il latte, immergi i filetti di merluzzo e cuoci per 10-15 minuti.",
+    "Affetta la cipolla e falla dorare in padella con un po' di olio.",
+    "Scola il pesce tenendo il latte e sfaldalo.",
+    "Unisci il pesce alla cipolla per un paio di minuti, poi aggiungi il latte di cottura e la farina. Cuoci a fuoco basso per 5-10 minuti finché si addensa.",
+    "Taglia le patate a dadini e rosolale nell'olio per 5-10 minuti a fuoco basso.",
+    "Ungi una pirofila e mescola pesce e patate con noce moscata, sale e pepe.",
+    "Versa sopra la panna, cospargi di mozzarella e cuoci in forno per circa 20 minuti, finché è dorato. La fonte non indica la temperatura."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "taislin",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/portuguese-creamy-cod.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "092b0cbce242c699ea5a01889c52011b83a2975de19a449c3bb296fc085bb002"
+   },
+   "verified": true
+  },
+  {
    "id": "potato-leek-soup",
    "title": "Vellutata di patate e porri",
    "cuisine": "francese",
@@ -11465,6 +15797,255 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "bda3167fa46405df729245d7e0a859fa13de4402fb658337d42b16ddce7e1ded"
+   },
+   "verified": true
+  },
+  {
+   "id": "quiche",
+   "title": "Quiche con prosciutto e formaggio",
+   "cuisine": "francese",
+   "kind": "piatto_unico",
+   "servings": 4,
+   "prepMinutes": 160,
+   "cookMinutes": 30,
+   "restMinutes": 0,
+   "totalMinutes": 190,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "latte",
+    "uova"
+   ],
+   "possibleAllergens": [
+    "soia"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "farina-00",
+     "amount": 200.0,
+     "sourceText": "200g Flour",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 100.0,
+     "sourceText": "100g Butter or Margarine",
+     "note": null
+    },
+    {
+     "ingredientId": "prosciutto-cotto",
+     "amount": 200.0,
+     "sourceText": "200g of Ham",
+     "note": null
+    },
+    {
+     "ingredientId": "uova",
+     "amount": 4.0,
+     "sourceText": "4 Eggs",
+     "note": null
+    },
+    {
+     "ingredientId": "panna",
+     "amount": 250.0,
+     "sourceText": "1/4 Cream",
+     "note": "un quarto di litro"
+    },
+    {
+     "ingredientId": "edam",
+     "amount": 125.0,
+     "sourceText": "125g grinded Edamer Cheese",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Setaccia la farina, unisci il burro a pezzetti e cinque cucchiai d'acqua e impasta fino a ottenere un composto omogeneo.",
+    "Avvolgi l'impasto e lascialo riposare in frigorifero per due ore.",
+    "Scalda il forno a 200 °C e imburra e infarina uno stampo da 26 cm.",
+    "Stendi l'impasto a circa 4 mm, fodera lo stampo alzando i bordi e bucherella il fondo.",
+    "Distribuisci il prosciutto a pezzi.",
+    "Separa i tuorli dagli albumi. Sbatti i tuorli con la panna, unisci il formaggio grattugiato, sale e pepe, poi gli albumi montati a neve.",
+    "Versa il composto sul prosciutto e livella. Cuoci a metà forno per 30 minuti e lascia riposare qualche minuto."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "5 Tablespoons of Water",
+     "reason": "acqua di rubinetto"
+    },
+    {
+     "sourceText": "For the Baking Tin: More Butter and Flour",
+     "reason": "burro e farina per lo stampo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "benjamin-h",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/quiche.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "1452275bf9bb611e2fca8f1d106339ea2b0419877350a2cd0beeda81e05d3232"
+   },
+   "verified": true
+  },
+  {
+   "id": "ragu-napoletano",
+   "title": "Ragù napoletano con carne e polpette",
+   "cuisine": "italiana",
+   "kind": "secondo",
+   "servings": 10,
+   "prepMinutes": 60,
+   "cookMinutes": 300,
+   "restMinutes": 0,
+   "totalMinutes": 360,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [
+    "alcol",
+    "caglio_animale"
+   ],
+   "allergens": [
+    "glutine",
+    "latte",
+    "solfiti",
+    "uova"
+   ],
+   "possibleAllergens": [
+    "sesamo",
+    "soia"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "pomodori-pelati",
+     "amount": 4536.0,
+     "sourceText": "6-10 lbs San Marzano plum tomatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 80.0,
+     "sourceText": "8 cloves garlic; 4-8 cloves garlic minced",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 300.0,
+     "sourceText": "1.5 white onions; 1/2 onion minced",
+     "note": null
+    },
+    {
+     "ingredientId": "vino-rosso",
+     "amount": 240.0,
+     "sourceText": "6-8 oz red wine",
+     "note": "8 once di liquido"
+    },
+    {
+     "ingredientId": "basilico",
+     "amount": 10.0,
+     "sourceText": "8 fresh basil leaves; Sprig of fresh basil chopped",
+     "note": "8 foglie e un rametto"
+    },
+    {
+     "ingredientId": "origano",
+     "amount": null,
+     "sourceText": "Dry oregano",
+     "note": null
+    },
+    {
+     "ingredientId": "peperoncino-secco",
+     "amount": null,
+     "sourceText": "Red pepper",
+     "note": null
+    },
+    {
+     "ingredientId": "filetto-maiale",
+     "amount": 907.2,
+     "sourceText": "1-2 lb pork tenderloin",
+     "note": null
+    },
+    {
+     "ingredientId": "salsiccia",
+     "amount": 907.2,
+     "sourceText": "1-2 lb sweet and or spicy Italian sausage",
+     "note": null
+    },
+    {
+     "ingredientId": "manzo-spezzatino",
+     "amount": 453.6,
+     "sourceText": "1 lb cubed stewing beef",
+     "note": null
+    },
+    {
+     "ingredientId": "macinato-manzo",
+     "amount": 907.0,
+     "sourceText": "1-2 lb total of ground beef chuck, veal, and pork",
+     "note": "la fonte usa un misto di manzo, vitello e maiale"
+    },
+    {
+     "ingredientId": "pecorino-romano",
+     "amount": 151.2,
+     "sourceText": "1 1/2 cups grated Pecorino Romano cheese",
+     "note": null
+    },
+    {
+     "ingredientId": "pangrattato",
+     "amount": 162.0,
+     "sourceText": "1 1/2 cups breadcrumbs",
+     "note": null
+    },
+    {
+     "ingredientId": "uova",
+     "amount": 3.0,
+     "sourceText": "2-3 eggs",
+     "note": null
+    },
+    {
+     "ingredientId": "latte-intero",
+     "amount": null,
+     "sourceText": "Splash of milk",
+     "note": null
+    },
+    {
+     "ingredientId": "prezzemolo",
+     "amount": null,
+     "sourceText": "Handfull of fresh parsley chopped",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": null,
+     "sourceText": "olive oil and sear each meat",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Schiaccia i pelati con le mani, cuocili per circa 30 minuti e passali per togliere bucce e semi. Se hai già la passata, salta questo passaggio.",
+    "Mescola con le mani macinato, pecorino, pangrattato, uova, un goccio di latte, prezzemolo, basilico, mezza cipolla e parte dell'aglio. Forma polpette tutte uguali.",
+    "Copri d'olio il fondo di una pentola capiente e rosola una carne alla volta, comprese le polpette, senza cuocerle del tutto.",
+    "Fai appassire cipolla e aglio, poi sfuma con il vino.",
+    "Rimetti tutta la carne, unisci pomodoro e basilico e condisci con origano, peperoncino, sale, pepe e un pizzico di zucchero.",
+    "Cuoci senza coperchio a fuoco bassissimo per 4-5 ore, mescolando perché non attacchi.",
+    "Servi con ziti, penne o rigatoni. Sugo e carne si conservano in congelatore fino a 4-6 mesi."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "Tomato paste (optional)",
+     "reason": "facoltativo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "mfed3",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/ragu-napoletano.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "1dff51a11f1db10be8ebabdea1a537e3a81dbd7a940574c02ec96de4a5dda69e"
    },
    "verified": true
   },
@@ -11569,6 +16150,94 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "8ce91adb4d9726ce89bd2141dd7d21e9212b3c6777e5a7049488482b46a2acaf"
+   },
+   "verified": true
+  },
+  {
+   "id": "ravioli",
+   "title": "Ravioli di ricotta e limone fatti in casa",
+   "cuisine": "italiana",
+   "kind": "primo",
+   "servings": 4,
+   "prepMinutes": 30,
+   "cookMinutes": 2,
+   "restMinutes": 30,
+   "totalMinutes": 32,
+   "difficulty": "facile",
+   "diet": "vegetarian",
+   "flags": [
+    "caglio_animale"
+   ],
+   "allergens": [
+    "glutine",
+    "latte",
+    "uova"
+   ],
+   "possibleAllergens": [],
+   "ingredients": [
+    {
+     "ingredientId": "uova",
+     "amount": 5.0,
+     "sourceText": "4 eggs; 1 egg",
+     "note": null
+    },
+    {
+     "ingredientId": "farina-00",
+     "amount": 400.0,
+     "sourceText": "400 g 00 flour",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": null,
+     "sourceText": "Drizzle of olive oil",
+     "note": null
+    },
+    {
+     "ingredientId": "limone",
+     "amount": 120.0,
+     "sourceText": "1 lemon",
+     "note": null
+    },
+    {
+     "ingredientId": "pecorino-romano",
+     "amount": 50.0,
+     "sourceText": "50 g grated Pecorino Romano cheese",
+     "note": null
+    },
+    {
+     "ingredientId": "ricotta",
+     "amount": 250.0,
+     "sourceText": "250 g ricotta",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Disponi la farina a fontana, rompi al centro quattro uova e aggiungi un filo d'olio.",
+    "Incorpora la farina con una forchetta, poi impasta con le mani per 5-10 minuti finché l'impasto è liscio.",
+    "Avvolgi l'impasto e lascialo riposare in frigorifero per 15-30 minuti.",
+    "Mescola ricotta e l'uovo rimasto, unisci scorza e succo del limone, il pecorino grattugiato, sale e pepe.",
+    "Dividi l'impasto in quattro e stendilo sottile, quasi trasparente, tenendo coperti i pezzi che non usi.",
+    "Distribuisci il ripieno a cucchiaini, lasciando spazio intorno. Copri con un'altra sfoglia o ripiega la stessa e premi bene per far uscire l'aria. Se non si attacca, inumidisci il bordo.",
+    "Taglia i ravioli e sigilla i bordi con una forchetta.",
+    "Cuocili in acqua bollente salata per 1-2 minuti: sono pronti quando salgono a galla."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "Chopped leftover lobster legs, lobster tail, or minced crab (optional)",
+     "reason": "ripieno di mare, facoltativo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "mfed3",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/ravioli.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "c993a07eb565982706622ed295ba05bc9befca9df0feefb805bd4c644f96b05e"
    },
    "verified": true
   },
@@ -12185,6 +16854,148 @@
    "verified": true
   },
   {
+   "id": "shrimp-creole",
+   "title": "Gamberi alla creola con mandorle e uvetta",
+   "cuisine": "americana",
+   "kind": "secondo",
+   "servings": 8,
+   "prepMinutes": 120,
+   "cookMinutes": 90,
+   "restMinutes": 0,
+   "totalMinutes": 210,
+   "difficulty": "impegnativa",
+   "diet": "fish",
+   "flags": [],
+   "allergens": [
+    "crostacei",
+    "guscio",
+    "sedano"
+   ],
+   "possibleAllergens": [
+    "arachidi",
+    "glutine",
+    "senape",
+    "solfiti"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "gamberi",
+     "amount": 907.2,
+     "sourceText": "2 lb cleaned and shelled shrimp",
+     "note": null
+    },
+    {
+     "ingredientId": "riso-comune",
+     "amount": null,
+     "sourceText": "cooked white rice",
+     "note": null
+    },
+    {
+     "ingredientId": "peperoni",
+     "amount": 288.0,
+     "sourceText": "2 cups green bell pepper",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 200.0,
+     "sourceText": "1 5-inch yellow or white onion",
+     "note": "una cipolla grande"
+    },
+    {
+     "ingredientId": "sedano",
+     "amount": 201.6,
+     "sourceText": "2 cups of celery",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": 60.0,
+     "sourceText": "1/4 cup of olive or cooking oil",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-chili-pomodoro",
+     "amount": 264.0,
+     "sourceText": "1 cup chili sauce",
+     "note": null
+    },
+    {
+     "ingredientId": "uvetta",
+     "amount": 144.0,
+     "sourceText": "1 cup of seedless golden raisins",
+     "note": null
+    },
+    {
+     "ingredientId": "mandorle",
+     "amount": 144.0,
+     "sourceText": "1 cup of slivered almonds",
+     "note": null
+    },
+    {
+     "ingredientId": "polpa-pomodoro",
+     "amount": 1233.23,
+     "sourceText": "3x 14.5 oz cans of diced tomato",
+     "note": null
+    },
+    {
+     "ingredientId": "pepe-nero",
+     "amount": 2.5,
+     "sourceText": "1 tsp pepper",
+     "note": null
+    },
+    {
+     "ingredientId": "timo",
+     "amount": 1.25,
+     "sourceText": "1 tsp thyme",
+     "note": null
+    },
+    {
+     "ingredientId": "sale",
+     "amount": 6.0,
+     "sourceText": "1 tsp salt",
+     "note": null
+    },
+    {
+     "ingredientId": "curry",
+     "amount": 4.2,
+     "sourceText": "2 tsp curry powder",
+     "note": null
+    },
+    {
+     "ingredientId": "prezzemolo",
+     "amount": 24.0,
+     "sourceText": "1/2 cup parsley",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Soffriggi le verdure crude nell'olio.",
+    "Aggiungi tutti gli altri ingredienti, tranne i gamberi e il riso.",
+    "Cuoci a fuoco dolce per un'ora.",
+    "Unisci i gamberi e cuoci per 5 minuti.",
+    "Servi con il riso lessato. È ancora più buono il giorno dopo."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "3 tbsp spicy sauce (optional)",
+     "reason": "facoltativa"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "Mitchell Marquez",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/shrimp-creole.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "6fb05b54a0f4937b8c26e60682a02103ce9a90bc717da068eed8ebff7f14a963"
+   },
+   "verified": true
+  },
+  {
    "id": "shrimp-fettuccine-alfredo",
    "title": "Fettuccine Alfredo con gamberi",
    "cuisine": "italoamericana",
@@ -12399,6 +17210,115 @@
    "verified": true
   },
   {
+   "id": "smoked-salmon-quiche",
+   "title": "Quiche al salmone affumicato",
+   "cuisine": "francese",
+   "kind": "piatto_unico",
+   "servings": 6,
+   "prepMinutes": 60,
+   "cookMinutes": 30,
+   "restMinutes": 0,
+   "totalMinutes": 90,
+   "difficulty": "media",
+   "diet": "fish",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "latte",
+    "pesce",
+    "uova"
+   ],
+   "possibleAllergens": [],
+   "ingredients": [
+    {
+     "ingredientId": "farina-00",
+     "amount": 222.6,
+     "sourceText": "1 3/4 cups Flour",
+     "note": null
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 263.0,
+     "sourceText": "1 cup + 2 1/2 Tbsp Butter",
+     "note": "una tazza e due cucchiai e mezzo"
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 78.0,
+     "sourceText": "1/2 cup Onion",
+     "note": null
+    },
+    {
+     "ingredientId": "salmone-affumicato",
+     "amount": 396.9,
+     "sourceText": "14 ounces Smoked Salmon",
+     "note": null
+    },
+    {
+     "ingredientId": "erba-cipollina",
+     "amount": 2.0,
+     "sourceText": "2 tsp Fresh Chives",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 5.0,
+     "sourceText": "1 clove Garlic",
+     "note": null
+    },
+    {
+     "ingredientId": "basilico",
+     "amount": 1.0,
+     "sourceText": "2 tsp Fresh Basil",
+     "note": null
+    },
+    {
+     "ingredientId": "uova",
+     "amount": 5.0,
+     "sourceText": "5 whole Eggs",
+     "note": null
+    },
+    {
+     "ingredientId": "latte-intero",
+     "amount": 240.0,
+     "sourceText": "1 cup Milk",
+     "note": null
+    },
+    {
+     "ingredientId": "panna",
+     "amount": 240.0,
+     "sourceText": "1 cup Whipping Cream",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Mescola farina e burro, tenendone due cucchiai e mezzo da parte, e aggiungi poco alla volta acqua fredda.",
+    "Forma una palla, avvolgila e lasciala in frigorifero per un'ora.",
+    "Fai appassire la cipolla nel burro rimasto. Unisci salmone, erba cipollina, aglio e basilico e lascia raffreddare.",
+    "Scalda il forno a 200 °C. Stendi l'impasto in uno stampo da 25 cm, bucherellalo e precuocilo.",
+    "Distribuisci il salmone nel guscio di pasta. Sbatti le uova con latte e panna, pepa e versa nello stampo.",
+    "Cuoci a 165 °C per circa 30 minuti, finché è gonfia e dorata."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "Up to 1/3 cup Water, chilled",
+     "reason": "acqua di rubinetto"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "joel-maxuel",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/smoked-salmon-quiche.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "7d892aab489803f2995b87d3f104149e18d8af2e825fbe331095c11aa81cc0f5"
+   },
+   "verified": true
+  },
+  {
    "id": "spaghetti-all-amatriciana",
    "title": "Spaghetti all'amatriciana",
    "cuisine": "italiana",
@@ -12595,6 +17515,155 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "1011327c67b72fe56d9e4ed3227a0eaffa089854b0a086b814adda797b6402d7"
+   },
+   "verified": true
+  },
+  {
+   "id": "spaghetti-and-meatballs",
+   "title": "Spaghetti con polpette al sugo",
+   "cuisine": "italoamericana",
+   "kind": "piatto_unico",
+   "servings": 6,
+   "prepMinutes": 20,
+   "cookMinutes": 40,
+   "restMinutes": 0,
+   "totalMinutes": 60,
+   "difficulty": "media",
+   "diet": "meat",
+   "flags": [
+    "caglio_animale"
+   ],
+   "allergens": [
+    "glutine",
+    "latte",
+    "uova"
+   ],
+   "possibleAllergens": [
+    "sesamo",
+    "soia",
+    "solfiti"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "cipolla",
+     "amount": 75.0,
+     "sourceText": "1/2 chopped sweet yellow onion",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 15.0,
+     "sourceText": "3 cloves chopped garlic",
+     "note": null
+    },
+    {
+     "ingredientId": "carote",
+     "amount": 129.6,
+     "sourceText": "1 cup finely chopped carrots",
+     "note": null
+    },
+    {
+     "ingredientId": "funghi",
+     "amount": 108.0,
+     "sourceText": "1 cup chopped cremini brown mushrooms; 1/2 cup finely chopped cremini brown mushrooms",
+     "note": null
+    },
+    {
+     "ingredientId": "pomodori-pelati",
+     "amount": 1588.0,
+     "sourceText": "2 cans (28 oz.) Italian plum tomatoes",
+     "note": "due lattine da 28 once"
+    },
+    {
+     "ingredientId": "prezzemolo",
+     "amount": 18.0,
+     "sourceText": "1/4 cup chopped fresh Italian parsley; 2 tbsp. finely chopped Italian parsley",
+     "note": null
+    },
+    {
+     "ingredientId": "basilico",
+     "amount": 9.0,
+     "sourceText": "1/4 cup chopped fresh basil; 2 tbsp. finely chopped basil",
+     "note": null
+    },
+    {
+     "ingredientId": "concentrato-pomodoro",
+     "amount": 49.5,
+     "sourceText": "3 tbsp. tomato paste",
+     "note": null
+    },
+    {
+     "ingredientId": "parmigiano",
+     "amount": 50.0,
+     "sourceText": "1/4 cup grated Parmesan-Romano cheese blend",
+     "note": "un quarto di tazza nel sugo e uno nelle polpette. La fonte usa un misto di parmigiano e pecorino"
+    },
+    {
+     "ingredientId": "macinato-manzo",
+     "amount": 453.6,
+     "sourceText": "1 lb. ground beef",
+     "note": null
+    },
+    {
+     "ingredientId": "salsiccia",
+     "amount": 226.8,
+     "sourceText": "1/2 lb. fresh bulk Italian style pork sausage",
+     "note": null
+    },
+    {
+     "ingredientId": "uova",
+     "amount": 2.0,
+     "sourceText": "2 large eggs",
+     "note": null
+    },
+    {
+     "ingredientId": "pangrattato",
+     "amount": 81.0,
+     "sourceText": "3/4 cup unseasoned breadcrumbs",
+     "note": null
+    },
+    {
+     "ingredientId": "spaghetti",
+     "amount": 680.4,
+     "sourceText": "1 1/2 lb. dry spaghetti",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": null,
+     "sourceText": "Heat olive oil",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Scalda un po' d'olio in una pentola a fuoco medio-alto e cuoci la cipolla per 2 minuti. Unisci l'aglio per 30 secondi.",
+    "Aggiungi carote e una tazza di funghi e cuoci per 2 minuti, poi il concentrato e cuoci ancora un minuto.",
+    "Unisci i pelati e gran parte di basilico e prezzemolo. Schiaccia i pomodori finché il sugo si addensa, circa 5 minuti, poi abbassa la fiamma.",
+    "Mescola con le mani manzo, salsiccia, erbe e funghi rimasti, uova, pangrattato, metà del parmigiano, sale e pepe, senza lavorare troppo.",
+    "Forma polpettine da 2-3 cm e rosolale nell'olio per 2-3 minuti, senza cuocerle del tutto.",
+    "Unisci al sugo il resto del parmigiano e le polpette. Cuoci a fuoco dolce per 30-45 minuti e intanto lessa la pasta.",
+    "Se serve, allunga il sugo con un po' di acqua di cottura. Servi la pasta con sugo e polpette."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "1/4 cup red wine (optional)",
+     "reason": "facoltativo"
+    },
+    {
+     "sourceText": "Red wine (optional)",
+     "reason": "facoltativo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "closedgl",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/spaghetti-and-meatballs.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "d63b83cbc7ad971977630b4ffbc69fde7ef6ffa79242b2cb260613f6cf9aae73"
    },
    "verified": true
   },
@@ -13034,6 +18103,94 @@
    "verified": true
   },
   {
+   "id": "sticky-porkchops",
+   "title": "Braciole di maiale glassate a soia e miele",
+   "cuisine": "cinese",
+   "kind": "secondo",
+   "servings": 4,
+   "prepMinutes": 180,
+   "cookMinutes": 10,
+   "restMinutes": 0,
+   "totalMinutes": 190,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [],
+   "allergens": [
+    "glutine",
+    "soia"
+   ],
+   "possibleAllergens": [
+    "sedano",
+    "senape",
+    "sesamo"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "maiale-braciole",
+     "amount": 720.0,
+     "sourceText": "4 Pork chops",
+     "note": null
+    },
+    {
+     "ingredientId": "miele",
+     "amount": 50.0,
+     "sourceText": "2 heaped tbsp Set honey",
+     "note": "due cucchiai colmi"
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 15.0,
+     "sourceText": "3 Garlic cloves",
+     "note": null
+    },
+    {
+     "ingredientId": "salsa-soia",
+     "amount": null,
+     "sourceText": "Soy sauce",
+     "note": null
+    },
+    {
+     "ingredientId": "zenzero",
+     "amount": 15.0,
+     "sourceText": "Ginger (thumb sized piece)",
+     "note": "un pezzo grande come un pollice"
+    },
+    {
+     "ingredientId": "spezie-cinque",
+     "amount": 6.75,
+     "sourceText": "1 tbsp Chinese Five Spice",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": null,
+     "sourceText": "Heat some olive oil in a pan",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Versa in un piatto fondo salsa di soia fino a circa metà dello spessore delle braciole.",
+    "Sciogli il miele nella salsa di soia, poi unisci aglio, zenzero e cinque spezie.",
+    "Metti le braciole nella marinata e girale. Copri e lascia in frigorifero per un'ora e mezza.",
+    "Gira le braciole e lasciale in frigorifero per un'altra ora e mezza.",
+    "Scalda un po' d'olio in padella a fuoco medio e cuoci le braciole per 10-15 minuti, finché sono cotte al centro.",
+    "Lascia riposare un paio di minuti prima di tagliarle."
+   ],
+   "avoided": [],
+   "omitted": [],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "jake-keast",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/sticky-porkchops.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "c8c89ddd47c4cec5db1b42aa3a0d89432f2368586224433c8b3829580ccec6f2"
+   },
+   "verified": true
+  },
+  {
    "id": "stoemp",
    "title": "Stoemp belga con carote e bacon",
    "cuisine": "belga",
@@ -13108,6 +18265,123 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "288e636e39ac7d03e3d9a46617a31a4b383ad3295a035b1d9b09e896ec9af104"
+   },
+   "verified": true
+  },
+  {
+   "id": "stoofvlees",
+   "title": "Stufato belga alla birra",
+   "cuisine": "belga",
+   "kind": "secondo",
+   "servings": 4,
+   "prepMinutes": 30,
+   "cookMinutes": 240,
+   "restMinutes": 0,
+   "totalMinutes": 270,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [
+    "alcol"
+   ],
+   "allergens": [
+    "glutine",
+    "latte",
+    "senape",
+    "solfiti"
+   ],
+   "possibleAllergens": [
+    "sesamo",
+    "soia",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "cipolla",
+     "amount": 400.0,
+     "sourceText": "2 Large onions",
+     "note": "due cipolle grandi"
+    },
+    {
+     "ingredientId": "burro",
+     "amount": 28.0,
+     "sourceText": "1 tablespoon butter; melt your second spoon of butter",
+     "note": "un cucchiaio per le cipolle e uno per la carne"
+    },
+    {
+     "ingredientId": "manzo-spezzatino",
+     "amount": 1000.0,
+     "sourceText": "1kg chuck roast",
+     "note": null
+    },
+    {
+     "ingredientId": "birra-scura",
+     "amount": 660.0,
+     "sourceText": "2 33cl bottles of brown beer",
+     "note": "due bottiglie da 33 cl"
+    },
+    {
+     "ingredientId": "alloro",
+     "amount": 0.6,
+     "sourceText": "2 bayleaves",
+     "note": null
+    },
+    {
+     "ingredientId": "timo",
+     "amount": 1.0,
+     "sourceText": "2 twigs of thyme",
+     "note": "due rametti"
+    },
+    {
+     "ingredientId": "chiodi-garofano",
+     "amount": 0.1,
+     "sourceText": "1 clove (spice)",
+     "note": null
+    },
+    {
+     "ingredientId": "aceto-vino-rosso",
+     "amount": 10.0,
+     "sourceText": "2 teaspoons of vinegar",
+     "note": null
+    },
+    {
+     "ingredientId": "pane-cassetta",
+     "amount": 30.0,
+     "sourceText": "1 slice of bread",
+     "note": null
+    },
+    {
+     "ingredientId": "senape",
+     "amount": null,
+     "sourceText": "mustard",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Sbuccia le cipolle e tagliale a pezzi non troppo piccoli.",
+    "Sciogli un cucchiaio di burro in una casseruola a fuoco basso e cuoci le cipolle finché sono trasparenti.",
+    "Sciogli l'altro burro in una padella a fuoco medio-alto e rosola la carne poca alla volta, con sale e pepe.",
+    "Passa la carne nella casseruola. Versa la birra nella padella, stacca il fondo di cottura e uniscila alle cipolle.",
+    "Aggiungi alloro, timo e chiodo di garofano.",
+    "Spalma il pane con la senape su entrambi i lati e mettilo nel sugo.",
+    "Cuoci a fuoco basso mescolando ogni 10-15 minuti. Quando il sugo è della densità giusta, copri. Controlla la carne dopo circa 2 ore: è pronta quando si taglia con un cucchiaio.",
+    "Alla fine unisci l'aceto e mescola piano. Si serve con patate fritte e insalata."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "2 tablespoons of belgian apple/pear syrup (optional",
+     "reason": "facoltativo"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "yiusa",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/stoofvlees.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "e50d2c5d89781ca9cbada5c24516acc2e500a34e90bb8333434f20fe125de7f6"
    },
    "verified": true
   },
@@ -13762,6 +19036,252 @@
    "verified": true
   },
   {
+   "id": "tomato-and-grilled-paprika-soup",
+   "title": "Vellutata di pomodori e peperoni arrostiti",
+   "cuisine": "olandese",
+   "kind": "zuppa",
+   "servings": 12,
+   "prepMinutes": null,
+   "cookMinutes": 30,
+   "restMinutes": 0,
+   "totalMinutes": 30,
+   "difficulty": "media",
+   "diet": "vegetarian",
+   "flags": [],
+   "allergens": [
+    "latte"
+   ],
+   "possibleAllergens": [
+    "glutine",
+    "sedano",
+    "senape",
+    "soia",
+    "uova"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "pomodori",
+     "amount": 1200.0,
+     "sourceText": "10 tomatoes",
+     "note": null
+    },
+    {
+     "ingredientId": "peperoni",
+     "amount": 360.0,
+     "sourceText": "2 red bell peppers",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 300.0,
+     "sourceText": "2 onions",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 5.0,
+     "sourceText": "1 clove of garlic",
+     "note": null
+    },
+    {
+     "ingredientId": "brodo-vegetale",
+     "amount": 1000.0,
+     "sourceText": "1L stock or broth",
+     "note": null
+    },
+    {
+     "ingredientId": "cayenna",
+     "amount": 1.5,
+     "sourceText": "3/4t Cayenne pepper",
+     "note": "tre quarti di cucchiaino"
+    },
+    {
+     "ingredientId": "paprika",
+     "amount": 2.3,
+     "sourceText": "1t paprika powder",
+     "note": "un cucchiaino"
+    },
+    {
+     "ingredientId": "erbe-bruschetta",
+     "amount": 4.5,
+     "sourceText": "3t bruschetta herbs",
+     "note": "tre cucchiaini"
+    },
+    {
+     "ingredientId": "origano",
+     "amount": 1.0,
+     "sourceText": "1t oregano",
+     "note": "un cucchiaino"
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": 30.0,
+     "sourceText": "2T olive oil",
+     "note": "due cucchiai"
+    },
+    {
+     "ingredientId": "panna",
+     "amount": 30.0,
+     "sourceText": "2T heavy cream",
+     "note": "due cucchiai"
+    }
+   ],
+   "steps": [
+    "Dividi i peperoni a metà, togli i semi e grigliali in forno o sulla piastra. Elimina la pelle.",
+    "Spella i pomodori e tagliali in quattro.",
+    "Soffriggi cipolla e aglio schiacciato nell'olio in una pentola capiente.",
+    "Unisci brodo, pomodori e peperoni e frulla con un mixer a immersione.",
+    "Aggiungi le spezie e la panna e scalda bene. Si può preparare la sera prima e si conserva in congelatore per una o due settimane."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "1t giner syrup",
+     "reason": "un cucchiaino di sciroppo di zenzero, poco reperibile in Italia"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "thijs-wester",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/tomato-and-grilled-paprika-soup.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "dff2eb151227d33640052da09c52197eb8e4881d949d22a0f51495b715a9d858"
+   },
+   "verified": true
+  },
+  {
+   "id": "tuhu",
+   "title": "Tuh'u, stufato d'agnello e barbabietola dell'antica Babilonia",
+   "cuisine": "mediorientale",
+   "kind": "secondo",
+   "servings": 3,
+   "prepMinutes": 30,
+   "cookMinutes": 90,
+   "restMinutes": 0,
+   "totalMinutes": 120,
+   "difficulty": "impegnativa",
+   "diet": "meat",
+   "flags": [
+    "alcol"
+   ],
+   "allergens": [
+    "glutine"
+   ],
+   "possibleAllergens": [],
+   "ingredients": [
+    {
+     "ingredientId": "agnello-polpa",
+     "amount": 450.0,
+     "sourceText": "450 g of lamb leg meat",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-evo",
+     "amount": 60.0,
+     "sourceText": "4 tbsp of sesame oil, olive oil, or rendered fat",
+     "note": null
+    },
+    {
+     "ingredientId": "birra-frumento",
+     "amount": 350.0,
+     "sourceText": "350 mL of sour-tasting beer",
+     "note": null
+    },
+    {
+     "ingredientId": "cipolla",
+     "amount": 200.0,
+     "sourceText": "1 large onion",
+     "note": "cipolla grande"
+    },
+    {
+     "ingredientId": "rucola",
+     "amount": 43.2,
+     "sourceText": "2 cups of arugula",
+     "note": null
+    },
+    {
+     "ingredientId": "coriandolo",
+     "amount": 18.0,
+     "sourceText": "3/4 cup of cilantro",
+     "note": null
+    },
+    {
+     "ingredientId": "cumino",
+     "amount": 4.2,
+     "sourceText": "2 tsp of cumin seeds",
+     "note": null
+    },
+    {
+     "ingredientId": "barbabietola",
+     "amount": 400.0,
+     "sourceText": "2 large beetroots",
+     "note": "due barbabietole grandi"
+    },
+    {
+     "ingredientId": "porro",
+     "amount": 200.0,
+     "sourceText": "1 leek",
+     "note": null
+    },
+    {
+     "ingredientId": "aglio",
+     "amount": 45.0,
+     "sourceText": "3-9 cloves of garlic",
+     "note": null
+    },
+    {
+     "ingredientId": "scalogno",
+     "amount": 30.0,
+     "sourceText": "1 Persian shallot",
+     "note": null
+    },
+    {
+     "ingredientId": "coriandolo-polvere",
+     "amount": null,
+     "sourceText": "Coriander seeds for garnish",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Scalda l'olio in una pentola capiente a fuoco alto e rosola l'agnello per alcuni minuti.",
+    "Unisci la cipolla e cuoci per 5 minuti, poi le barbabietole a pezzi per altri 5 minuti.",
+    "Aggiungi sale, 350 ml d'acqua, la birra, rucola, coriandolo, scalogno e cumino e porta a bollore.",
+    "Mescola aglio e porro tritati e uniscili alla pentola.",
+    "Abbassa la fiamma e cuoci per 60 minuti, finché carne e barbabietole sono tenere.",
+    "Servi in una ciotola con un pizzico di coriandolo macinato. La ricetta viene da tavolette babilonesi del 1740 avanti Cristo circa."
+   ],
+   "avoided": [
+    {
+     "allergen": "sesamo",
+     "reason": "la fonte lascia scegliere tra olio di sesamo e di oliva: qui si usa quello di oliva"
+    }
+   ],
+   "omitted": [
+    {
+     "sourceText": "350 mL of prepared water",
+     "reason": "acqua di rubinetto"
+    },
+    {
+     "sourceText": "1 Egyptian leek",
+     "reason": "traduzione incerta secondo la fonte, non reperibile"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "holsterbau",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/tuhu.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "bad520acb0b0dac4339e0f39c80c9d72e8c3d0617624981bc46045b7855fda05"
+   },
+   "verified": true
+  },
+  {
    "id": "tuna-salad",
    "title": "Insalata di tonno",
    "cuisine": "americana",
@@ -14270,6 +19790,68 @@
     "licenseUrl": "https://unlicense.org",
     "retrievedOn": "2026-12-27",
     "sha256": "929b50c0faf1a8c733ec8cf9c9ca96dfeab6c930bd5b35013960bbb0aba163c7"
+   },
+   "verified": true
+  },
+  {
+   "id": "venezuelan-arepa",
+   "title": "Arepas venezuelane",
+   "cuisine": "venezuelana",
+   "kind": "colazione",
+   "servings": 3,
+   "prepMinutes": 10,
+   "cookMinutes": 5,
+   "restMinutes": 0,
+   "totalMinutes": 15,
+   "difficulty": "facile",
+   "diet": "vegan",
+   "flags": [],
+   "allergens": [],
+   "possibleAllergens": [
+    "glutine"
+   ],
+   "ingredients": [
+    {
+     "ingredientId": "farina-mais-precotta",
+     "amount": 288.0,
+     "sourceText": "2 cups of precooked corn flour",
+     "note": null
+    },
+    {
+     "ingredientId": "olio-semi",
+     "amount": null,
+     "sourceText": "Preheat a pan with oil",
+     "note": null
+    }
+   ],
+   "steps": [
+    "Mescola 600 ml d'acqua, la farina di mais e un po' di sale in una ciotola ampia.",
+    "Impasta con le mani finché non ci sono grumi e il composto è liscio e sodo.",
+    "Scalda una padella con un filo d'olio a fuoco basso.",
+    "Forma palline grandi come il palmo della mano e appiattiscile in dischi.",
+    "Cuocile per circa 2 minuti e mezzo per lato.",
+    "Tagliale a metà e farciscile come preferisci."
+   ],
+   "avoided": [],
+   "omitted": [
+    {
+     "sourceText": "2 1/2 cups of water",
+     "reason": "acqua di rubinetto"
+    },
+    {
+     "sourceText": "delicatessen to taste",
+     "reason": "ripieno a piacere: la fonte suggerisce prosciutto, formaggio, fagioli o uova"
+    }
+   ],
+   "source": {
+    "id": "public-domain-recipes",
+    "name": "Public Domain Recipes",
+    "author": "Leliel",
+    "url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/venezuelan-arepa.md",
+    "license": "Unlicense (pubblico dominio)",
+    "licenseUrl": "https://unlicense.org",
+    "retrievedOn": "2026-12-27",
+    "sha256": "9a6948a5fe9c9264bff5e1db7b20e91082e23fe52fbc752a8e05e4b639279abb"
    },
    "verified": true
   },

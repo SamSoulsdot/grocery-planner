@@ -43,6 +43,7 @@ class PlanViewModel(repository: GroceryRepository, dispatcher: CoroutineDispatch
 
     fun apply(alternative: BudgetAlternative) = edit("Fatto. Lista e costi aggiornati") { it.apply(alternative) }
 
+    fun place(slot: Slot, recipeId: String) = edit("Ricetta nel piano. Lista e costi aggiornati") { it.swap(slot, recipeId) }
     fun lock(slot: Slot) = edit { it.toggleLock(slot) }
     fun done(slot: Slot) = edit { it.toggleDone(slot) }
     fun servings(slot: Slot, servings: Int) = edit { it.servings(slot, servings) }

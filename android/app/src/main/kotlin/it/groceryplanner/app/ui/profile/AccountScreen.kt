@@ -14,14 +14,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,12 +39,14 @@ import it.groceryplanner.app.R
 import it.groceryplanner.app.sync.AccountManager
 import it.groceryplanner.app.sync.AccountState
 import it.groceryplanner.app.ui.appViewModel
+import it.groceryplanner.app.ui.components.Button
 import it.groceryplanner.app.ui.components.ListRow
 import it.groceryplanner.app.ui.components.Loading
 import it.groceryplanner.app.ui.components.Notice
 import it.groceryplanner.app.ui.components.NoticeTone
+import it.groceryplanner.app.ui.components.OutlinedButton
 import it.groceryplanner.app.ui.components.Screen
-import it.groceryplanner.app.ui.components.Shelf
+import it.groceryplanner.app.ui.components.TextButton
 import it.groceryplanner.cloud.CloudException
 import it.groceryplanner.cloud.SignUpResult
 import java.io.IOException
@@ -242,7 +241,7 @@ private fun SignedIn(viewModel: AccountViewModel, state: AccountState.SignedIn, 
             style = MaterialTheme.typography.bodyLarge,
         )
     }
-    Shelf {
+    Column {
         if (!state.otherOwner) ListRow("Sincronizza ora", icon = R.drawable.ic_sync, onClick = viewModel::sync)
         ListRow("Esporta i miei dati", detail = "Un file con tutto quello che è salvato online", icon = R.drawable.ic_share, onClick = { export.launch("grocery-planner.json") })
         ListRow("Esci", icon = R.drawable.ic_close, onClick = { signingOut = true })

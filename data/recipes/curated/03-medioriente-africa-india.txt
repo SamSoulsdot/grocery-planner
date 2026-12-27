@@ -363,3 +363,90 @@ s: Scalda due cucchiaini di olio in una casseruola a fuoco medio. Rosola metà d
 s: Aggiungi l'olio rimasto, aglio, cipolla e zenzero e cuoci per 5 minuti mescolando. Unisci cayenna, cumino e curcuma per 1 minuto.
 s: Versa brodo, pomodori, concentrato e zucchero e rimetti il pollo. Porta a bollore e sobbolli per 5 minuti.
 s: Incorpora lo yogurt e cuoci per altri 2 minuti.
+
+@ chicken-tikka-masala
+t: Pollo tikka masala a cottura lenta
+c: indiana
+k: secondo
+i: passata | 1 can (29 ounces) tomato puree
+i: yogurt-bianco | 1-1/2 cups plain yogurt | =370 | una tazza e mezza
+i: cipolla | 1/2 large onion | =100 | mezza cipolla grande
+i: olio-evo | 2 tablespoons olive oil
+i: zenzero | 4-1/2 teaspoons minced fresh gingerroot | =9 | quattro cucchiaini e mezzo
+i: aglio | 4 garlic cloves
+i: garam-masala | 1 tablespoon garam masala
+i: sale | 2-1/2 teaspoons salt | =15 | due cucchiaini e mezzo
+i: cumino | 1-1/2 teaspoons ground cumin | =3 | un cucchiaino e mezzo
+i: paprika | 1 teaspoon paprika
+i: pepe-nero | 3/4 teaspoon pepper
+i: cayenna | 1/2 teaspoon cayenne pepper
+i: cannella | 1/4 teaspoon ground cinnamon
+i: petto-pollo | 2-1/2 pounds boneless skinless chicken breasts | =1134 | due libbre e mezza
+i: peperoncino-fresco | 1 jalapeno pepper
+i: alloro | 1 bay leaf
+i: amido-mais | 1 tablespoon cornstarch
+i: panna | 1 cup heavy whipping cream
+i: riso-basmati | Hot cooked basmati rice
+o: Chopped fresh cilantro, optional | facoltativo
+s: In una pentola a cottura lenta (slow cooker) da 5 litri mescola passata, yogurt, cipolla tritata, olio, zenzero, aglio e tutte le spezie.
+s: Aggiungi il pollo a cubi, il peperoncino diviso a metà senza semi e l'alloro.
+s: Copri e cuoci a temperatura bassa per 4 ore, finché il pollo è tenero. Togli peperoncino e alloro.
+s: Mescola amido di mais e panna e unisci poco alla volta alla salsa. Copri e cuoci a temperatura alta per 15-20 minuti, finché si addensa.
+s: Servi con riso basmati.
+
+@ lamb-biriyani
+t: Biryani di agnello
+c: indiana
+k: piatto_unico
+i: cardamomo | 4-5 pods of Cardamom
+i: alloro | 2-3 Bay leaves
+i: cannella | 3-4 Cinnamon Sticks
+i: chiodi-garofano | 8 Cloves
+i: riso-basmati | 400gm Basmati Rice | =400 | 400 grammi
+i: agnello-polpa | 600gm Mutton / Lamb (Boneless) | =600 | 600 grammi
+i: cipolla-rossa | 2 Onions (Preferably Red)
+i: pomodori | 2 Tomatoes
+i: aglio | 10 Garlic pearls
+i: zenzero | 5cm piece of Ginger | =25 | un pezzo di 5 cm
+i: garam-masala | 1/2 Tbsp of Garam Masala
+i: paprika-affumicata | 1 Tbsp of Chilli Powder or Hungarian Smoked Paprika
+i: limone | Juice of 1/2 Lemon
+i: curcuma | Dash of Tumeric Powder
+i: curry | Dash of Curry Powder
+i: coriandolo | 1 Sprig of Mint / Coriander (Garnish) | =5 | un rametto
+i: olio-semi | 30 ml of neutral oil
+o: 1 Green chilli (Optional) | facoltativo
+s: Sciacqua il riso finché l'acqua è limpida e lascialo a bagno almeno 30 minuti.
+s: Taglia i pomodori a dadini e le cipolle a fettine. Riduci in pasta aglio e zenzero.
+s: In una pentola capiente scalda l'olio e tosta le spezie intere per 30 secondi.
+s: Cuoci le cipolle per circa 3 minuti, poi unisci pomodori, aglio e zenzero per altri 3 minuti.
+s: Aggiungi l'agnello, mezzo litro d'acqua e il sale. Alza la fiamma, unisci curcuma, curry e paprika e cuoci per 40-50 minuti, aggiungendo acqua se serve.
+s: Porta l'acqua a circa il doppio del peso del riso e riporta a bollore. Unisci riso, garam masala e succo di limone.
+s: Quando circa l'80% dell'acqua è evaporato, abbassa la fiamma al minimo e regola sale e spezie.
+s: Copri e cuoci per altri 10 minuti. Completa con il coriandolo.
+
+@ tuhu
+t: Tuh'u, stufato d'agnello e barbabietola dell'antica Babilonia
+c: mediorientale
+k: secondo
+i: agnello-polpa | 450 g of lamb leg meat
+i: olio-evo | 4 tbsp of sesame oil, olive oil, or rendered fat
+i: birra-frumento | 350 mL of sour-tasting beer
+i: cipolla | 1 large onion | =200 | cipolla grande
+i: rucola | 2 cups of arugula
+i: coriandolo | 3/4 cup of cilantro
+i: cumino | 2 tsp of cumin seeds
+i: barbabietola | 2 large beetroots | =400 | due barbabietole grandi
+i: porro | 1 leek
+i: aglio | 3-9 cloves of garlic
+i: scalogno | 1 Persian shallot
+i: coriandolo-polvere | Coriander seeds for garnish
+o: 350 mL of prepared water | acqua di rubinetto
+o: 1 Egyptian leek | traduzione incerta secondo la fonte, non reperibile
+a: sesamo | la fonte lascia scegliere tra olio di sesamo e di oliva: qui si usa quello di oliva
+s: Scalda l'olio in una pentola capiente a fuoco alto e rosola l'agnello per alcuni minuti.
+s: Unisci la cipolla e cuoci per 5 minuti, poi le barbabietole a pezzi per altri 5 minuti.
+s: Aggiungi sale, 350 ml d'acqua, la birra, rucola, coriandolo, scalogno e cumino e porta a bollore.
+s: Mescola aglio e porro tritati e uniscili alla pentola.
+s: Abbassa la fiamma e cuoci per 60 minuti, finché carne e barbabietole sono tenere.
+s: Servi in una ciotola con un pizzico di coriandolo macinato. La ricetta viene da tavolette babilonesi del 1740 avanti Cristo circa.

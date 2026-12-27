@@ -25,8 +25,8 @@ ALLERGENS = (
     "sedano", "senape", "sesamo", "solfiti", "lupini", "molluschi",
 )
 DIET_ORDER = ("vegan", "vegetarian", "fish", "meat")
-RENNET = {"parmigiano", "pecorino-romano", "gruyere", "appenzeller", "emmental"}
-ALCOHOL = {"vino-bianco", "vino-rosso", "sake"}
+RENNET = {"parmigiano", "pecorino-romano", "gruyere", "appenzeller", "emmental", "pesto"}
+ALCOHOL = {"vino-bianco", "vino-rosso", "sake", "vino-shaoxing", "birra-scura", "birra-frumento"}
 CORE_DEPARTMENTS = {"Carne", "Pesce"}
 KINDS = {"primo", "secondo", "piatto_unico", "zuppa", "contorno", "colazione"}
 
@@ -42,9 +42,13 @@ class Draft:
     cuisine: str = ""
     kind: str = ""
     rest: tuple[int, str] | None = None
+    # Minuti di cottura ricavati dai passaggi, quando il tempo dichiarato li contraddice.
+    cooking: tuple[int, list[str]] | None = None
     ingredients: list[tuple[str, str, str | None, str | None]] = field(default_factory=list)
     omitted: list[tuple[str, str]] = field(default_factory=list)
     avoided: dict[str, str] = field(default_factory=dict)
+    # Righe dell'elenco che non sono ingredienti, per esempio un consiglio dell'autore.
+    remarks: list[str] = field(default_factory=list)
     steps: list[str] = field(default_factory=list)
 
 
@@ -98,12 +102,16 @@ def parse_curated(path: Path) -> list[Draft]:
             draft.kind = body
         elif tag == "r":
             draft.rest = (int(parts[0]), parts[1])
+        elif tag == "m":
+            draft.cooking = (int(parts[0]), parts[1:])
         elif tag == "i":
             draft.ingredients.append(tuple([*parts, None, None][:4]))
         elif tag == "o":
             draft.omitted.append((parts[0], parts[1]))
         elif tag == "a":
             draft.avoided[parts[0]] = parts[1]
+        elif tag == "n":
+            draft.remarks.append(body)
         elif tag == "s":
             draft.steps.append(body)
         else:
@@ -130,8 +138,19 @@ def metadata(text: str, label: str) -> str | None:
     return match[1].strip() if match else None
 
 
+def split_fragments(text: str) -> list[str]:
+    """Un ingrediente può comparire in più righe della fonte: ``prima riga ++ seconda riga``."""
+    return [part.strip() for part in text.split(" ++ ")]
+
+
 def resolve_amount(item: tuple, ingredient: dict, forms: dict) -> tuple[float | None, str | None]:
     ident, fragment, override, note = item
+    pieces = split_fragments(fragment)
+    if len(pieces) > 1 and not override:
+        parts = [resolve_amount((ident, piece, None, None), ingredient, forms) for piece in pieces]
+        if any(amount is None for amount, _ in parts):
+            raise CatalogError(f"{ident}: una delle righe sommate non ha dose")
+        return sum(amount for amount, _ in parts), note or parts[0][1]
     if override == "tt":
         return None, note
     if override and override.startswith("="):
@@ -175,14 +194,21 @@ def build_recipe(draft: Draft, source_id: str, source: dict, ingredients: dict, 
     if not servings or (prep is None and cook is None):
         raise CatalogError("porzioni o tempi non dichiarati dalla fonte")
 
-    fragments = [i[1] for i in draft.ingredients] + [o[0] for o in draft.omitted]
+    fragments = [part for i in draft.ingredients for part in split_fragments(i[1])]
+    fragments += [part for o in draft.omitted for part in split_fragments(o[0])] + draft.remarks
+    quoted = list(fragments)
     if draft.rest:
-        fragments.append(draft.rest[1])
-    for fragment in fragments:
+        quoted.append(draft.rest[1])
+    if draft.cooking:
+        if not draft.cooking[1]:
+            raise CatalogError("tempo di cottura corretto senza citare la fonte")
+        cook = draft.cooking[0]
+        quoted += draft.cooking[1]
+    for fragment in quoted:
         if normalise(fragment.replace("*", "")) not in text:
             raise CatalogError(f"testo non presente nella fonte: '{fragment}'")
     for line in ingredient_lines(raw):
-        if line.lower().startswith(("for the ", "pot of water", "the following options")):
+        if line.endswith(":") or line.lower().startswith(("for the ", "pot of water", "the following options")):
             continue
         if not any(normalise(f.replace("*", "")) in line for f in fragments):
             raise CatalogError(f"riga della fonte non coperta: '{line}'")
@@ -199,7 +225,7 @@ def build_recipe(draft: Draft, source_id: str, source: dict, ingredients: dict, 
         rows.append({
             "ingredientId": base,
             "amount": round(amount, 2) if amount is not None else None,
-            "sourceText": normalise(item[1]), "note": note,
+            "sourceText": normalise("; ".join(split_fragments(item[1]))), "note": note,
         })
         contains |= set(ingredient["allergens"])
         possible |= set(ingredient["possibleAllergens"])
@@ -209,7 +235,7 @@ def build_recipe(draft: Draft, source_id: str, source: dict, ingredients: dict, 
         if base in ALCOHOL:
             flags.add("alcol")
     declared = contains | possible
-    left_out = [normalise(f.replace("*", "")) for f, _ in draft.omitted]
+    left_out = [normalise(part.replace("*", "")) for f, _ in draft.omitted for part in split_fragments(f)]
     kept_lines = [ln for ln in ingredient_lines(raw) if not any(f in ln for f in left_out)]
     in_source = uncovered("\n".join(kept_lines), declared | set(draft.avoided), italian=False)
     in_steps = uncovered("\n".join(draft.steps), declared, italian=True)
@@ -226,7 +252,7 @@ def build_recipe(draft: Draft, source_id: str, source: dict, ingredients: dict, 
         "allergens": sorted(contains), "possibleAllergens": sorted(possible - contains),
         "ingredients": rows, "steps": draft.steps,
         "avoided": [{"allergen": a, "reason": r} for a, r in draft.avoided.items()],
-        "omitted": [{"sourceText": normalise(f), "reason": r} for f, r in draft.omitted],
+        "omitted": [{"sourceText": normalise("; ".join(split_fragments(f))), "reason": r} for f, r in draft.omitted],
         "source": {
             "id": source_id, "name": source["name"],
             "author": author[1].strip() if author else None,

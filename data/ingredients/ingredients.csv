@@ -104,7 +104,7 @@ garam-masala;Garam masala;Spezie;g;vegan;;senape,sedano,glutine;;0.45;40;70;stim
 cannella;Cannella in polvere;Spezie;g;vegan;;;3;0.52;35;60;stima;0
 noce-moscata;Noce moscata;Spezie;g;vegan;;;;0.47;25;90;stima;0
 cardamomo;Cardamomo;Spezie;g;vegan;;;0.3;0.4;25;120;stima;0
-chiodi-garofano;Chiodi di garofano macinati;Spezie;g;vegan;;;;0.42;25;110;stima;0
+chiodi-garofano;Chiodi di garofano;Spezie;g;vegan;;;0.1;0.42;25;110;stima;0
 coriandolo-polvere;Coriandolo macinato;Spezie;g;vegan;;;;0.36;30;65;stima;0
 fieno-greco;Foglie di fieno greco;Spezie;g;vegan;;;;0.15;25;120;stima;0
 sommacco;Sommacco;Spezie;g;vegan;;;;0.5;40;80;stima;0
@@ -239,3 +239,40 @@ salvia;Salvia fresca;Ortofrutta;g;vegan;;;;;20;60;stima;7
 piselli-surgelati;Piselli surgelati;Surgelati;g;vegan;;;;0.6;450;4;stima;0
 mais-surgelato;Mais surgelato;Surgelati;g;vegan;;;;0.65;450;4.6;stima;0
 spezie-cinque;Miscela cinque spezie cinesi;Spezie;g;vegan;;sedano,senape,sesamo;;0.45;40;80;stima;0
+mozzarella;Mozzarella;Formaggi;g;vegetarian;latte;;;0.47;125,250;9;stima;7
+ricotta;Ricotta;Formaggi;g;vegetarian;latte;;;1.03;250;6;stima;5
+edam;Edam;Formaggi;g;vegetarian;latte;;;0.45;200;11;stima;20
+sugo-arrabbiata;Sugo pronto all'arrabbiata;Dispensa;g;vegan;;sedano,latte,glutine;400;1.05;400;4.5;stima;0
+macinato-maiale;Macinato di maiale;Carne;g;meat;;;;;sfuso;9.5;stima;1
+costine-maiale;Costine di maiale;Carne;g;meat;;;;;sfuso;8.5;stima;3
+pancetta-fresca;Pancetta fresca di maiale;Carne;g;meat;;;;;sfuso;9;stima;3
+maiale-spalla;Coppa o spalla di maiale a fette;Carne;g;meat;;;120;;sfuso;9;stima;3
+filetto-maiale;Filetto di maiale;Carne;g;meat;;;;;sfuso;14;stima;3
+agnello-polpa;Polpa di agnello;Carne;g;meat;;;;;sfuso;20;stima;3
+ossa-manzo;Ossa di manzo per brodo;Carne;g;meat;;;300;;sfuso;3;stima;2
+wurstel;Würstel;Salumi;g;meat;;latte,soia,senape,sedano,glutine,uova;;;250;8;stima;20
+pate-fegato;Paté di fegato;Salumi;g;meat;;latte,glutine,uova,soia,guscio;;1;125;14;stima;20
+pane-fresco;Pane fresco (pagnotta, baguette o ciabatta);Pane;g;vegan;glutine;latte,soia,sesamo,uova;;;sfuso;4;stima;2
+tortilla-mais;Tortilla di mais;Pane;g;vegan;;glutine;25;;200;11;stima;30
+cracker;Cracker salati;Dispensa;g;vegan;glutine;latte,sesamo,soia,uova;3;;500;5;stima;0
+funghi-scatola;Funghi in scatola (sgocciolati);Dispensa;g;vegan;;solfiti;;0.6;230;8;stima;0
+fagioli-neri-secchi;Fagioli neri secchi;Dispensa;g;vegan;;glutine;;0.8;400;5;stima;0
+quinoa;Quinoa;Dispensa;g;vegan;;glutine;;0.72;400;9;stima;0
+pesto;Pesto alla genovese;Dispensa;g;vegetarian;latte,guscio;arachidi,uova,soia;;1;190;14;stima;0
+aceto-balsamico;Aceto balsamico di Modena;Dispensa;ml;vegan;solfiti;;;;250,500;8;stima;0
+salsa-chili-pomodoro;Salsa chili di pomodoro;Dispensa;g;vegan;;sedano,senape,solfiti;;1.1;340;9;stima;0
+lievito-birra;Lievito di birra fresco;Frigo;g;vegan;;;;;25;10;stima;15
+noodles-istantanei;Noodles istantanei;Etnico;g;vegetarian;glutine;uova,soia,latte,sesamo,sedano,senape,crostacei,pesce,molluschi,arachidi;75;;75;12;stima;0
+noodles-riso;Noodles di riso;Etnico;g;vegan;;glutine;;;250;6;stima;0
+farina-mais-precotta;Farina di mais precotta per arepas;Etnico;g;vegan;;glutine;;0.6;1000;3.5;stima;0
+doubanjiang;Pasta di fave piccante (doubanjiang);Etnico;g;vegan;soia,glutine;sesamo;;1.15;230;14;stima;0
+fagioli-neri-fermentati;Fagioli neri fermentati (douchi);Etnico;g;vegan;soia;glutine;;0.6;180;14;stima;0
+vino-shaoxing;Vino di riso Shaoxing;Etnico;ml;vegan;glutine;solfiti;;;500;9;stima;0
+pimento;Pepe della Giamaica (pimento);Spezie;g;vegan;;;;0.4;30;90;stima;0
+anice-stellato;Anice stellato;Spezie;g;vegan;;;1.5;;20;100;stima;0
+pepe-sichuan;Pepe di Sichuan;Spezie;g;vegan;;;;0.35;25;160;stima;0
+erbe-bruschetta;Miscela di erbe per bruschetta;Spezie;g;vegan;;sedano,glutine;;0.3;40;60;stima;0
+birra-scura;Birra scura;Bevande;ml;vegan;glutine;;330;;330;5;stima;0
+birra-frumento;Birra di frumento;Bevande;ml;vegan;glutine;;;;500;4;stima;0
+avocado;Avocado;Ortofrutta;g;vegan;;;200;;sfuso;7;stima;5
+spinaci-surgelati;Spinaci surgelati;Surgelati;g;vegan;;;;;450,1000;3.5;stima;0

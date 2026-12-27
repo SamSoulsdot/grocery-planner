@@ -10,6 +10,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -32,10 +34,12 @@ import it.groceryplanner.core.UserData
 import it.groceryplanner.core.Workspace
 import it.groceryplanner.core.model.Allergen
 import it.groceryplanner.core.model.ChainId
+import it.groceryplanner.core.model.CuisineFamily
 import it.groceryplanner.core.model.MealType
 import it.groceryplanner.core.model.Pantry
 import it.groceryplanner.core.model.Profile
 import it.groceryplanner.core.model.Slot
+import it.groceryplanner.core.search.search
 import java.io.File
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -77,6 +81,9 @@ class AppFlowTest {
 
     private fun waitFor(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
 
+    /** L'elenco della schermata: scorre in verticale, a differenza delle file di filtri. */
+    private fun isLazyList() = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and hasScrollToNodeAction()
+
     /** Fa avanzare anche il thread principale, dove salvano i ViewModel. */
     private fun until(condition: () -> Boolean) = compose.waitUntil(10_000) {
         compose.waitForIdle()
@@ -101,7 +108,13 @@ class AppFlowTest {
         compose.onNodeWithText("Budget settimanale").performTextReplacement("85,50")
         compose.onNodeWithText("CAP").performTextInput("20121")
         compose.onNodeWithText("Lidl").performScrollTo().performClick()
+        compose.onNodeWithText("Coop").performScrollTo().performClick()
+        compose.onNodeWithText("Quale è il principale?").assertExists()
         shot("02-spesa")
+        compose.onNodeWithText("Continua").performClick()
+        compose.onNodeWithText("Italiana", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("Mediterranea", substring = true).performScrollTo().performClick()
+        shot("19-gusti")
         compose.onNodeWithText("Continua").performClick()
         compose.onNodeWithText("Arachidi").performScrollTo().performClick()
         shot("03-cibo")
@@ -110,7 +123,8 @@ class AppFlowTest {
         waitFor("Restano")
         shot("04-home")
         val profile = space.user.profile!!
-        assertEquals(listOf(3, 8550L, "20121", ChainId.LIDL), listOf(profile.people, profile.weeklyBudgetCents, profile.cap, profile.preferredChain))
+        assertEquals(listOf(3, 8550L, "20121", listOf(ChainId.LIDL, ChainId.COOP)), listOf(profile.people, profile.weeklyBudgetCents, profile.cap, profile.chains))
+        assertEquals(setOf(CuisineFamily.ITALIAN, CuisineFamily.MEDITERRANEAN), profile.cuisines)
         assertEquals(setOf(Allergen.PEANUTS), profile.avoidAllergens)
         assertEquals(14, space.plan!!.meals.size)
     }
@@ -154,19 +168,20 @@ class AppFlowTest {
         waitFor("Nel carrello 1")
         compose.onNodeWithContentDescription("Nel carrello: ${line.ingredient.name}").assertIsOn()
         val packed = space.list.departments.first().second.last { !it.checked && it.basket.purchases.size == 1 }
-        compose.onAllNodesWithText(packed.ingredient.name).onFirst().performScrollTo().performClick()
+        compose.onNode(isLazyList()).performScrollToNode(hasText(packed.ingredient.name))
+        compose.onAllNodesWithText(packed.ingredient.name).onFirst().performClick()
         waitFor("Quanto l'hai pagato")
         shot("09-prodotto")
         compose.onNodeWithText("Quanto l'hai pagato").performTextInput("2,40")
         compose.onNodeWithText("Metti nel carrello").performScrollTo().performClick()
         until { space.list.checkedCount == 2 && space.records.isNotEmpty() }
         assertEquals(240L, space.list.lines.first { it.id == packed.id }.paidCents)
-        compose.onNodeWithText("Aggiungi").performClick()
+        compose.onNodeWithText("Aggiungi un prodotto").performClick()
         compose.onNodeWithText("Prodotto").performTextInput("Detersivo piatti")
         shot("17-altro-prodotto")
         compose.onNodeWithText("Metti in lista").performClick()
         until { space.list.custom.isNotEmpty() }
-        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText("Detersivo piatti"))
+        compose.onNode(isLazyList()).performScrollToNode(hasText("Detersivo piatti"))
         compose.onNodeWithText("Detersivo piatti").assertIsDisplayed()
     }
 
@@ -179,9 +194,47 @@ class AppFlowTest {
         waitFor("Non ho abbastanza prezzi verificati")
         shot("10-supermercati")
         compose.onNodeWithText("Coop").performScrollTo().performClick()
-        waitFor("Fai la spesa qui")
-        compose.onNodeWithText("Fai la spesa qui").performScrollTo().performClick()
+        waitFor("Fai questa spesa qui")
+        compose.onNodeWithText("Fai questa spesa qui").performScrollTo().performClick()
         until { space.list.chain == ChainId.COOP }
+    }
+
+    @Test
+    fun `la ricerca capisce la domanda e apre una ricetta da mettere nel piano`() {
+        prepared()
+        launch()
+        waitFor("Restano")
+        compose.onNodeWithText("Cerca un piatto o un ingrediente").performClick()
+        waitFor("ricette adatte a te")
+        shot("20-ricerca-vuota")
+        compose.onNode(hasSetTextAction()).performTextInput("ceci veloce")
+        waitFor("al massimo 30 minuti")
+        shot("21-ricerca")
+        val match = space.search("ceci veloce").recipes.first { it.allowed && !it.planned }.recipe
+        compose.onNode(isLazyList()).performScrollToNode(hasText(match.title))
+        compose.onNodeWithText(match.title).performClick()
+        waitFor("Metti nel piano")
+        compose.onNodeWithText("Metti nel piano").performClick()
+        waitFor("Quando la cucini?")
+        shot("22-quando")
+        compose.onAllNodesWithText("Al posto di", substring = true).onFirst().performClick()
+        until { space.plan!!.meals.any { it.recipeId == match.id } }
+    }
+
+    @Test
+    fun `nella lista si filtra e si sceglie il negozio di un prodotto`() {
+        prepared(Profile(cap = "20121", preferredChain = ChainId.LIDL, otherChains = setOf(ChainId.COOP)))
+        launch()
+        waitFor("Restano")
+        tab("Lista")
+        waitFor("Nel carrello 0")
+        val line = space.list.departments.first().second.first()
+        compose.onNodeWithText(line.ingredient.name).performClick()
+        waitFor("Dove lo compri")
+        compose.onNodeWithText("Coop").performScrollTo().performClick()
+        until { space.list.stores.size == 2 }
+        shot("23-dove")
+        assertEquals(ChainId.COOP, space.list.lines.first { it.id == line.id }.chain)
     }
 
     @Test
@@ -191,9 +244,9 @@ class AppFlowTest {
         waitFor("Restano")
         shot("11-home-scura")
         tab("Profilo")
-        waitFor("Preferenze")
+        waitFor("Dieta, allergie, esclusioni")
         shot("12-profilo-scuro")
-        compose.onNodeWithText("Preferenze").performClick()
+        compose.onNodeWithText("Dieta, allergie, esclusioni").performClick()
         compose.onNodeWithText("Glutine").performScrollTo().performClick()
         compose.onNodeWithText("Salva").performClick()
         until { space.user.profile!!.avoidAllergens == setOf(Allergen.GLUTEN) }
@@ -243,7 +296,8 @@ class AppFlowTest {
         waitFor("Restano")
         val meal = space.nextMeal(app.time())!!
         val recipe = space.catalog.recipes.getValue(meal.recipeId!!)
-        compose.onNodeWithText(recipe.title).performScrollTo().performClick()
+        compose.onNodeWithText(recipe.title).assertIsDisplayed()
+        compose.onNodeWithText("Apri la ricetta").performClick()
         waitFor("Ingredienti per 2")
         compose.onNodeWithText("Allergeni").assertIsDisplayed()
         shot("14-ricetta")
@@ -262,6 +316,6 @@ class AppFlowTest {
         waitFor("Nel carrello 0")
         shot("16-lista-caratteri-grandi")
         assertTrue(compose.onAllNodes(isToggleable()).fetchSemanticsNodes().isNotEmpty())
-        compose.onNodeWithText("Aggiungi").assertIsDisplayed()
+        compose.onNodeWithText("Aggiungi un prodotto").assertIsDisplayed()
     }
 }

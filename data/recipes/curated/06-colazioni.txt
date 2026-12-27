@@ -245,3 +245,37 @@ s: Gira le salsicce e prosegui la cottura fino a mezz'ora in tutto.
 s: Strapazza le uova nella padella a fuoco medio. Quando si rapprendono spostale di lato e aggiungi pomodoro e funghi.
 s: Scalda i fagioli in un pentolino finché sobbollono.
 s: Tosta il pane e servi tutto nel piatto.
+
+@ eggs-benedict
+t: Uova alla Benedict
+c: americana
+k: colazione
+i: uova | 3 egg yolks ++ 4 eggs
+i: limone~succo | 1 tablespoon lemon juice
+i: burro | 1/2 cup unsalted butter
+i: aceto-vino-bianco | 1 tablespoon white vinegar
+i: pane-cassetta | 2 english muffins or toast | =120 | quattro fette di pane tostato
+i: prosciutto-cotto | 4 slices of Canadian bacon or ham
+o: Cayenne pepper or hot sauce, to taste (optional) | facoltativo
+o: Butter, for spreading on muffins (optional) | facoltativo
+o: Chives, finely chopped (optional) | facoltativa
+s: Frulla i tuorli di tre uova con il succo di limone. Versa piano il burro fuso continuando a frullare, finché la salsa è densa. Se serve, allungala con poca acqua tiepida.
+s: Porta a leggero bollore una pentola con almeno 10 cm d'acqua e aggiungi l'aceto.
+s: Rompi le altre uova una alla volta in una ciotolina e falle scivolare nell'acqua. Cuoci per 3-4 minuti e scolale su carta da cucina.
+s: Tosta il pane e scalda il prosciutto in padella finché è leggermente dorato.
+s: Metti una fetta di prosciutto su ogni toast, poi un uovo e la salsa.
+
+@ venezuelan-arepa
+t: Arepas venezuelane
+c: venezuelana
+k: colazione
+i: farina-mais-precotta | 2 cups of precooked corn flour
+i: olio-semi | Preheat a pan with oil
+o: 2 1/2 cups of water | acqua di rubinetto
+o: delicatessen to taste | ripieno a piacere: la fonte suggerisce prosciutto, formaggio, fagioli o uova
+s: Mescola 600 ml d'acqua, la farina di mais e un po' di sale in una ciotola ampia.
+s: Impasta con le mani finché non ci sono grumi e il composto è liscio e sodo.
+s: Scalda una padella con un filo d'olio a fuoco basso.
+s: Forma palline grandi come il palmo della mano e appiattiscile in dischi.
+s: Cuocile per circa 2 minuti e mezzo per lato.
+s: Tagliale a metà e farciscile come preferisci.

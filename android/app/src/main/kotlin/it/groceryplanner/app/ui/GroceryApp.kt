@@ -1,12 +1,21 @@
 package it.groceryplanner.app.ui
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -15,9 +24,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -45,8 +58,11 @@ import it.groceryplanner.app.ui.profile.EditProfileScreen
 import it.groceryplanner.app.ui.profile.PantryScreen
 import it.groceryplanner.app.ui.profile.PricesScreen
 import it.groceryplanner.app.ui.profile.ProfileScreen
+import it.groceryplanner.app.ui.profile.ProfileSection
 import it.groceryplanner.app.ui.profile.SourcesScreen
+import it.groceryplanner.app.ui.search.SearchScreen
 import it.groceryplanner.app.ui.stores.StoresScreen
+import it.groceryplanner.app.ui.theme.LocalGlaze
 import it.groceryplanner.core.model.MealType
 import it.groceryplanner.core.model.Slot
 import kotlin.reflect.KClass
@@ -57,7 +73,10 @@ import kotlinx.serialization.Serializable
 @Serializable data object ListRoute
 @Serializable data object StoresRoute
 @Serializable data object ProfileRoute
-@Serializable data object EditProfileRoute
+@Serializable data object SearchRoute
+
+/** Una parte sola delle preferenze: si arriva subito a quello che si vuole cambiare. */
+@Serializable data class EditProfileRoute(val section: ProfileSection)
 @Serializable data object PantryRoute
 @Serializable data object PricesRoute
 @Serializable data object AccountRoute
@@ -111,15 +130,19 @@ private fun Main(snackbar: SnackbarHostState) {
         val back: () -> Unit = { navigation.popBackStack() }
         NavHost(navigation, HomeRoute, Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable<HomeRoute> {
-                HomeScreen(openPlan = { navigation.openTab(PlanRoute) }, openList = { navigation.openTab(ListRoute) }, openRecipe = { navigation.navigate(it) })
+                HomeScreen(
+                    openPlan = { navigation.openTab(PlanRoute) }, openList = { navigation.openTab(ListRoute) }, openRecipe = { navigation.navigate(it) },
+                    openSwap = { navigation.navigate(SwapRoute(it)) }, openSearch = { navigation.navigate(SearchRoute) },
+                )
             }
             composable<PlanRoute> { PlanScreen(openRecipe = { navigation.navigate(it) }, openSwap = { navigation.navigate(SwapRoute(it)) }) }
             composable<ListRoute> { ListScreen(openPlan = { navigation.openTab(PlanRoute) }) }
-            composable<StoresRoute> { StoresScreen(openProfile = { navigation.navigate(EditProfileRoute) }, openSources = { navigation.navigate(SourcesRoute) }) }
+            composable<StoresRoute> { StoresScreen(openProfile = { navigation.navigate(EditProfileRoute(ProfileSection.MONEY)) }, openSources = { navigation.navigate(SourcesRoute) }) }
             composable<ProfileRoute> { ProfileScreen(open = { navigation.navigate(it) }) }
             composable<SwapRoute> { SwapScreen(it.toRoute<SwapRoute>().slot, back, { navigation.navigate(it) }) }
             composable<RecipeRoute> { RecipeScreen(it.toRoute(), back) }
-            composable<EditProfileRoute> { EditProfileScreen(back) }
+            composable<SearchRoute> { SearchScreen(back, { navigation.navigate(it) }, openList = { navigation.openTab(ListRoute) }) }
+            composable<EditProfileRoute> { EditProfileScreen(it.toRoute<EditProfileRoute>().section, back) }
             composable<PantryRoute> { PantryScreen(back) }
             composable<PricesRoute> { PricesScreen(back) }
             composable<AccountRoute> { AccountScreen(back) }
@@ -145,16 +168,25 @@ private fun Tabs(navigation: NavController, destination: NavDestination?) {
     val tabWidth = with(density) { LocalWindowInfo.current.containerSize.width.toDp() } / Tab.entries.size
     // Le etichette crescono con i caratteri di sistema finché "Supermercati" sta nella sua colonna.
     val labels = Density(density.density, density.fontScale.coerceAtMost((tabWidth / LONGEST_TAB).coerceAtLeast(1f)))
-    NavigationBar {
-        for (tab in Tab.entries) NavigationBarItem(
-            selected = destination?.hasRoute(tab.type) == true,
-            onClick = { navigation.openTab(tab.route) },
-            icon = { Glyph(tab.icon, null) },
-            label = {
+    val scheme = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth().background(scheme.surface).navigationBarsPadding().selectableGroup()) {
+        for (tab in Tab.entries) {
+            val selected = destination?.hasRoute(tab.type) == true
+            val ink = if (selected) scheme.primary else scheme.onSurfaceVariant
+            Column(
+                Modifier.weight(1f).selectable(selected, role = Role.Tab) { navigation.openTab(tab.route) }.padding(bottom = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                // La sezione aperta ha un filo di limone sopra l'icona.
+                Box(Modifier.width(34.dp).height(4.dp).background(if (selected) LocalGlaze.current.lemon else Color.Transparent, RoundedCornerShape(bottomStart = 3.dp, bottomEnd = 3.dp)))
+                Glyph(tab.icon, null, Modifier.padding(top = 7.dp, bottom = 2.dp), ink)
                 CompositionLocalProvider(LocalDensity provides labels) {
-                    Text(tab.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
+                    Text(
+                        tab.label, style = MaterialTheme.typography.labelSmall, fontWeight = if (selected) FontWeight.Bold else null,
+                        color = ink, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible,
+                    )
                 }
-            },
-        )
+            }
+        }
     }
 }

@@ -260,3 +260,156 @@ a: soia | la fonte ammette edamame o piselli: si usano i piselli
 s: Cuoci le linguine in abbondante acqua salata per circa 10 minuti. Negli ultimi 3 minuti aggiungi asparagi, fagiolini e taccole, nell'ultimo minuto i piselli. Scola bene.
 s: Intanto sciogli il burro in una casseruola e cuoci cipolla e aglio per 3 minuti. Unisci la farina, poi versa il latte poco alla volta e mescola finché bolle e si addensa, circa 5 minuti.
 s: Aggiungi pasta e verdure e scalda. Unisci salmone e menta, condisci con il succo di limone e mescola.
+
+@ cheddar-crusted-chicken
+t: Petto di pollo in crosta di cheddar e panko
+c: americana
+k: secondo
+i: petto-pollo | 2 Chicken Breasts
+i: maionese | 2 Tbsp Mayonnaise
+i: panko | 1/4 cup Panko Breadcrumbs
+i: cheddar | 1/4 cup Cheddar Cheese
+i: paprika-affumicata | 1 Tbsp Smoked Paprika-Garlic Blend | =3.5 | metà della miscela di paprika affumicata e aglio
+i: aglio-polvere | Smoked Paprika-Garlic Blend | =5 | metà della miscela di paprika affumicata e aglio
+s: Mescola panko, cheddar grattugiato, paprika e aglio in un piatto. Scalda il forno a 220 °C.
+s: Asciuga il pollo, incidilo per il lungo senza separarlo e aprilo a libro. Condisci con sale e pepe.
+s: Spalma un lato con la maionese e premilo nella panatura.
+s: Disponi il pollo su carta forno con la panatura verso l'alto e cuoci a metà forno per 18-20 minuti, finché è cotto al centro.
+
+@ crunchy-coated-chicken-breasts
+t: Petto di pollo in crosta di cracker e parmigiano
+c: americana
+k: secondo
+i: petto-pollo | 5 boneless, skinless chicken breasts, about 6 ounces each | =850 | cinque petti da 6 once
+i: cracker | 55 Saltine crackers
+i: parmigiano | 1/2 cup grated Parmesan cheese
+i: timo | 1 tsp dried thyme
+i: olio-evo | 4 tbsp olive oil
+i: senape-digione | Dijon mustard
+s: Scalda il forno a 200 °C e rivesti una teglia.
+s: Sbriciola i cracker in una ciotola con timo, parmigiano, sale e pepe. Condisci con l'olio e mescola bene.
+s: Elimina il grasso dai petti di pollo e battili fino a uno spessore uniforme.
+s: Sala e pepa il pollo, spalma di senape un lato e premilo nelle briciole. Spalma l'altro lato e coprilo con altre briciole.
+s: Cuoci per circa 18 minuti, finché il pollo è cotto del tutto.
+
+@ easy-chicken-and-rice-casserole
+t: Riso al forno con pollo e verdure
+c: americana
+k: piatto_unico
+i: cipolla | 1/2 cup Onion
+i: sedano | 1/2 cup Celery
+i: burro | 2 Tbsp Butter
+i: petto-pollo | 2 cups Chicken, cooked and chopped | =370 | due tazze di pollo cotto, da circa 370 g a crudo
+i: riso-comune | 2/3 cup Long Grain White Rice
+i: funghi-scatola | 1 can (10 oz) Mushrooms with liquid
+i: piselli-surgelati | 1 cup Frozen Peas and Carrots | =70 | mezza tazza di piselli
+i: carote | Frozen Peas and Carrots | =65 | mezza tazza di carote a dadini
+i: timo | 1 tsp Dried Thyme and Rosemary
+o: 1 3/4 cups Hot water | acqua di rubinetto
+s: Se non hai pollo già cotto, lessalo o cuocilo in padella e taglialo a pezzi.
+s: Cuoci cipolla e sedano nel burro finché sono morbidi.
+s: Unisci tutti gli altri ingredienti e 420 ml di acqua calda.
+s: Versa in una pirofila con coperchio e cuoci in forno a 175 °C per circa 30 minuti, finché il riso è cotto.
+
+@ ham-and-lentil-soup
+t: Zuppa di lenticchie e prosciutto a cottura lenta
+c: americana
+k: zuppa
+i: lenticchie | 2 cup Lentils
+i: prosciutto-cotto | 1/2 lb Ham
+i: cipolla | 1 Onion
+i: alloro | 1 Bay leaf
+i: sedano | 2 ribs Celery
+i: aglio | 1 clove Garlic
+s: Riunisci tutti gli ingredienti con circa 2 litri d'acqua in una pentola a cottura lenta (slow cooker).
+s: Copri e cuoci a temperatura bassa per 8-10 ore.
+s: Regola il condimento e servi.
+
+@ frijol-con-puerco
+t: Fagioli neri con maiale dello Yucatán
+c: messicana
+k: piatto_unico
+m: 135 | for 45 minutes | hour and a half
+i: fagioli-neri-secchi | 1 kg of black beans
+i: maiale-lonza | 2 kg of pork loin or ribs
+i: cipolla | 1 white onion
+i: coriandolo | 15 branches of coriander ++ 1 cup of chopped cilantro | =54 | un mazzetto da 15 rametti e una tazza tritata
+i: ravanelli | 8 to 10 radishes | =150 | dieci ravanelli
+i: avocado | 1 Mexican avocado
+i: limone | 4 lemons
+i: tortilla-mais | Mexican tortillas
+o: Yucatan style tomato sauce | facoltativa
+s: Metti i fagioli in una pentola capiente con 6 litri d'acqua.
+s: Porta a bollore a fuoco medio e cuoci con il coperchio semiaperto per 45 minuti.
+s: Unisci il maiale a pezzi di 5 cm, la cipolla a metà, i rametti di coriandolo legati e il sale.
+s: Cuoci per un'altra ora e mezza, finché la carne è cotta e tenera. Se il brodo si asciuga, aggiungi acqua bollente.
+s: Servi con ravanelli a fettine, coriandolo tritato, avocado a cubetti, spicchi di limone e tortillas.
+
+@ pate-chinois
+t: Pâté chinois, sformato di manzo, mais e patate
+c: canadese
+k: piatto_unico
+i: patate | 1 1/2 lb of potatoes
+i: burro | 2 tbsp of butter ++ 1 tbsp of butter
+i: latte-intero | 1/2 cup milk
+i: erbe-provenza | 1 tsp of herbs de Provence or dried parsley ++ 1 tbsp of herbs de Provence
+i: noce-moscata | Pinch of nutmeg
+i: paprika | Paprika
+i: macinato-manzo | 1 lb of ground beef
+i: cipolla | 1 onion
+i: salsa-soia | 1 tbsp of soya sauce
+i: salsa-worcester | 1 tsp of Worcestershire sauce
+i: mais-scatola | 1 small can (around 14oz) of whole kernel corn ++ 1 small can (around 14oz) of cream style corn | =570 | due lattine, peso sgocciolato. La crema di mais è poco reperibile in Italia: frulla metà del mais
+o: (optional) 1/2 cup of strong cheddar cheese, grated | facoltativo
+s: Scalda il forno a 190 °C. Lessa le patate a pezzi per 20-30 minuti e scolale.
+s: Schiacciale con due cucchiai di burro, il latte, un cucchiaino di erbe e la noce moscata. Regola di sale e pepe.
+s: Rosola la cipolla nel burro rimasto e cuoci la carne finché è dorata. Unisci il resto delle erbe, salsa Worcester e salsa di soia e cuoci altri 2 minuti.
+s: Frulla metà del mais. In una pirofila fai uno strato di carne, uno di mais intero, uno di mais frullato e copri con il purè.
+s: Cospargi di paprika e cuoci in forno per 20-30 minuti.
+
+@ pesto-chicken-quinoa-bowls
+t: Quinoa al pesto con pollo e pomodorini
+c: internazionale
+k: piatto_unico
+i: quinoa | 1 1/2 cups raw quinoa
+i: petto-pollo | 1 lb chicken breasts
+i: olio-evo | 2 tbsp olive oil
+i: limone~succo | 1 tbsp lemon juice
+i: origano | 1 tsp Italian seasoning (or dried oregano)
+i: aglio-polvere | 1 tsp garlic powder
+i: pomodorini | 2 cups cherry tomatoes
+i: zucchine | 1 medium zucchini
+i: pesto | 1/4 cup pesto
+o: 1/2 tsp red pepper flakes (optional) | facoltativo
+o: Fresh basil and grated parmesan, to serve (optional) | facoltativi
+s: Lessa la quinoa in acqua salata per circa 15 minuti e scolala bene.
+s: Mescola olio, succo di limone, origano, aglio, sale e pepe. Aggiungi il pollo e rigiralo.
+s: Cuoci il pollo in padella a fuoco medio-alto per 5-6 minuti per lato, finché al centro arriva a 74 °C. Lascialo riposare 5 minuti e affettalo.
+s: Passa pomodorini e zucchina nella marinata rimasta e cuocili nella stessa padella per 3-4 minuti.
+s: Mescola il pesto alla quinoa e servi con pollo e verdure. Si conserva 4 giorni in frigorifero.
+
+@ shrimp-creole
+t: Gamberi alla creola con mandorle e uvetta
+c: americana
+k: secondo
+i: gamberi | 2 lb cleaned and shelled shrimp
+i: riso-comune | cooked white rice
+i: peperoni | 2 cups green bell pepper
+i: cipolla | 1 5-inch yellow or white onion | =200 | una cipolla grande
+i: sedano | 2 cups of celery
+i: olio-evo | 1/4 cup of olive or cooking oil
+i: salsa-chili-pomodoro | 1 cup chili sauce
+i: uvetta | 1 cup of seedless golden raisins
+i: mandorle | 1 cup of slivered almonds
+i: polpa-pomodoro | 3x 14.5 oz cans of diced tomato
+i: pepe-nero | 1 tsp pepper
+i: timo | 1 tsp thyme
+i: sale | 1 tsp salt
+i: curry | 2 tsp curry powder
+i: prezzemolo | 1/2 cup parsley
+o: 3 tbsp spicy sauce (optional) | facoltativa
+s: Soffriggi le verdure crude nell'olio.
+s: Aggiungi tutti gli altri ingredienti, tranne i gamberi e il riso.
+s: Cuoci a fuoco dolce per un'ora.
+s: Unisci i gamberi e cuoci per 5 minuti.
+s: Servi con il riso lessato. È ancora più buono il giorno dopo.

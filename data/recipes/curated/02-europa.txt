@@ -537,3 +537,294 @@ s: Aggiungi il cavolo nero una manciata alla volta, mescolando finché appassisc
 s: Unisci fagioli, brodo e pepe nero.
 s: Porta a bollore, poi sobbolli per 6-8 minuti schiacciando parte dei fagioli.
 s: Togli dal fuoco e completa con succo di limone e parmigiano.
+
+@ baked-rice
+t: Riso al forno alla valenciana
+c: spagnola
+k: piatto_unico
+i: riso-bomba | 400 g of bomba rice
+i: ceci-scatola | 150 g of cooked chickpeas
+i: costine-maiale | 500 g of pork ribs
+i: pancetta-fresca | 200 g of pork belly
+i: patate | 1 medium potato
+i: pomodori | 1 large tomato | =150 | un pomodoro grande
+i: aglio | 1 whole garlic head | =50 | una testa intera
+i: polpa-pomodoro | 100 g of crushed tomatoes
+i: olio-evo | 50 ml of extra virgin olive oil
+i: brodo-manzo | 800 ml of hot broth
+i: paprika | 1 teaspoon of sweet paprika
+i: zafferano | A few saffron threads
+o: 2 blood sausages (morcillas de cebolla) | la morcilla con cipolla è poco reperibile in Italia. Se la trovi, scottala nell'olio e mettila sopra il riso
+o: Salt to taste | sale a piacere
+s: Scalda il forno a 220 °C, sopra e sotto.
+s: Sbuccia la patata e tagliala a fette di 1 cm.
+s: In una casseruola adatta al forno scalda l'olio a fuoco medio-alto. Rosola costine e pancetta finché sono dorate e croccanti e tienile da parte.
+s: Nello stesso olio friggi le fette di patata finché sono dorate e tienile da parte.
+s: Unisci la paprika all'olio mescolando in fretta, poi la polpa di pomodoro e cuoci finché l'olio si separa.
+s: Aggiungi ceci e riso e mescola per un paio di minuti.
+s: Rimetti costine, pancetta e patate, disponi al centro la testa d'aglio intera e sopra le fette di pomodoro.
+s: Versa il brodo caldo fino a coprire, unisci lo zafferano e regola di sale.
+s: Cuoci in forno per 20-25 minuti, finché il riso ha assorbito tutto il brodo. Copri con un panno e lascia riposare 5 minuti.
+
+@ cheesy-ham-and-potato-bake
+t: Patate gratinate con prosciutto e cheddar
+c: finlandese
+k: piatto_unico
+i: patate | 1 kg ( 2.2lb) of potatoes
+i: prosciutto-cotto | 300g ( 0.7 lb) of smoked ham | =300 | la fonte usa prosciutto affumicato: va bene un cotto affumicato
+i: cipolla | 1 onion chopped
+i: cheddar | 200g ( 0.5 lb) grated cheddar
+i: panna | 2 dl ( 1 cup) cream
+i: burro | a bit of butter or oil
+i: cayenna | cayenne pepper (optional)
+i: timo | thyme (optional)
+s: Fai appassire la cipolla in padella con un po' di burro.
+s: Lava le patate e tagliale a fette di meno di 1 cm. Taglia il prosciutto a strisce.
+s: Disponi le patate in una pirofila e copri con cipolla e prosciutto.
+s: Versa la panna in modo uniforme, sala e pepa. Se vuoi, aggiungi un po' di cayenna e timo.
+s: Copri con il cheddar grattugiato.
+s: Cuoci in forno a 200 °C per un'ora e mezza, coprendo con un foglio di alluminio quando il formaggio ha preso colore.
+
+@ cheesy-pasta-bake
+t: Pasta gratinata al cheddar
+c: britannica
+k: primo
+i: pasta-corta | 300-400g Pasta
+i: burro | 50g Butter
+i: farina-00 | 100g Flour
+i: latte-intero | 200ml Milk
+i: cheddar | 400g Cheddar Cheese
+o: 6 Rashers of bacon (optional) | facoltativo
+s: Grattugia il formaggio e metti a cuocere la pasta.
+s: Sciogli il burro in un pentolino, unisci la farina e mescola fino a ottenere una pasta che si stacca dai bordi. La quantità di farina può variare.
+s: Versa il latte poco alla volta, mescolando per evitare grumi, e cuoci a fuoco basso finché la salsa è densa e non sa più di farina.
+s: Aggiungi circa l'80% del formaggio e mescola finché è sciolto.
+s: Scola la pasta, mettila in una pirofila e mescolala con la salsa.
+s: Copri con il formaggio rimasto e cuoci in forno a 200 °C per circa 30 minuti.
+
+@ chicken-in-red-wine-vinegar-sauce
+t: Pollo in salsa all'aceto e crème fraîche
+c: francese
+k: secondo
+i: olio-evo | 3 tablespoons/ 44 milliliters extra-virgin olive oil
+i: burro | 1 tablespoon/ 14 grams unsalted butter
+i: pollo-intero | 1 whole chicken
+i: scalogno | 4 shallots
+i: aceto-vino-rosso | 1 cup/720 milliliters red wine vinegar | =240 | la fonte scrive "1 cup/720 ml", ma una tazza è 240 ml: vale la tazza
+i: creme-fraiche | 1 cup/240 milliliters crème fraîche | =240 | una tazza
+o: Finely chopped parsley (optional) | facoltativo
+s: Strofina i pezzi di pollo con sale e pepe.
+s: Scalda olio e burro in una padella larga e alta a fuoco medio-alto e aggiungi il pollo con la pelle verso il basso.
+s: Rosola da entrambi i lati finché la pelle è dorata e il pollo è cotto, circa 12-15 minuti. Tienilo in caldo coperto.
+s: Elimina metà del grasso e rosola nell'altra metà gli scalogni tritati.
+s: Versa piano l'aceto e fai ridurre quasi a sciroppo. Unisci la crème fraîche e cuoci per circa 5 minuti.
+s: Rimetti il pollo in padella, avvolgilo nella salsa e scaldalo bene.
+
+@ french-onion-soup
+t: Zuppa di cipolle gratinata
+c: francese
+k: zuppa
+i: cipolla | 6-7 Onions
+i: burro | 1 stick of butter | =113 | un panetto americano
+i: olio-evo | 1/2 cup Olive oil
+i: pane-fresco | 1 Baguette Loaf | =250 | una baguette
+i: brodo-pollo | 1 Can of Chicken Broth | =430 | una lattina da 14,5 once
+i: aglio | 3 Garlic cloves
+i: zucchero-canna | 1/4 cup brown sugar
+i: aceto-balsamico | Balsamic vinegar, to taste
+i: salsa-worcester | Worcestershire Sauce, to taste
+i: salsa-soia | Soy Sauce, to taste
+i: brodo-manzo | 64oz Beef Broth | =1890 | 64 once di liquido
+i: alloro | 2-3 Bay Leaves
+i: gruyere | Melty cheese, preferably guereye or swiss
+o: Salt, to taste | sale a piacere
+s: Fai appassire le cipolle a spicchi sottili in una casseruola coperta a fuoco medio-basso, con sale, burro e parte dell'olio, per circa 2 ore, mescolando ogni tanto.
+s: Quando sono morbide e ridotte, scolale, raccogli il liquido e spennellalo sulle fette di pane.
+s: Rimetti le cipolle a fuoco medio-alto senza coperchio e sfumale poco alla volta con il brodo di pollo. Unisci l'aglio tritato, lo zucchero, aceto balsamico, salsa Worcester e salsa di soia, aspettando ogni volta che il fondo si asciughi.
+s: Quando le cipolle sono ben caramellate, versa il brodo di manzo e l'alloro, copri e porta a leggero bollore.
+s: Tosta il pane in forno a 200 °C, coprilo di formaggio e passalo sotto il grill finché fonde. Servilo nella zuppa.
+
+@ irish-potato-casserole
+t: Sformato irlandese di patate e cheddar
+c: irlandese
+k: contorno
+i: patate | 2 cups Potatoes
+i: burro | 1/2 cup Butter
+i: uova | 2 whole Eggs
+i: cipolla | 1 tsp Onion
+i: sale | 1 tsp Salt
+i: paprika | 1/4 tsp Paprika
+i: latte-intero | 1/2 cup Milk
+i: cheddar | 1/2 cup Sharp Cheddar Cheese
+s: Scalda il forno a 175 °C e imburra una pirofila da un litro e mezzo.
+s: Mescola bene le patate grattugiate con burro fuso, uova sbattute, cipolla, sale e paprika.
+s: Versa il composto nella pirofila e bagnalo con il latte.
+s: Cuoci per 40 minuti. Cospargi di cheddar e rimetti in forno finché è sciolto e leggermente dorato.
+
+@ korv-stroganoff
+t: Stroganoff svedese di würstel
+c: svedese
+k: secondo
+i: wurstel | 1/2 kg Swedish falukorv | =500 | la falukorv svedese è una salsiccia cotta e affumicata: in Italia la più simile è il würstel
+i: cipolla | 1 yellow onion
+i: olio-evo | 1 tbsp olive oil
+i: concentrato-pomodoro | 4 tbsp tomato purée
+i: panna | 2 1/2 dl cream
+i: latte-intero | 1 dl milk
+i: salsa-soia | 1 tbsp soy sauce
+i: senape-digione | 1 tbsp Dijon mustard
+s: Taglia i würstel a bastoncini e trita la cipolla.
+s: Cuocili nell'olio per circa dieci minuti. Unisci il concentrato di pomodoro e cuoci ancora un minuto.
+s: Aggiungi panna, latte, salsa di soia e senape e lascia sobbollire almeno cinque minuti.
+s: Completa con abbondante pepe e, se serve, sale. Si serve con riso bollito.
+
+@ pastitsio
+t: Pastitsio, pasta al forno greca
+c: greca
+k: piatto_unico
+i: pasta-corta | 600g penne rigate
+i: cipolla | 1 large onion | =200 | cipolla grande
+i: macinato-manzo | 700g lean ground beef
+i: pimento | .5 TB ground allspice | =3 | mezzo cucchiaio
+i: cannella | .5 TB ground cinnamon | =4 | mezzo cucchiaio
+i: chiodi-garofano | .25 TSP ground clove (optional) | =0.5 | un quarto di cucchiaino
+i: concentrato-pomodoro | 340g tomato paste
+i: burro | 226g butter
+i: farina-00 | 226g flour
+i: latte-intero | 1L cold milk
+i: brodo-pollo | 237ml chicken stock
+i: noce-moscata | freshly grated nutmeg (optional)
+i: olio-evo | onion in a bit of oil
+o: salted water | acqua di cottura
+o: grated cheese (optional) | facoltativo
+s: Scalda il forno a 190 °C. Cuoci la pasta in acqua salata, scolala e tienila da parte.
+s: Fai appassire la cipolla in poco olio, unisci la carne e rosolala sgranandola. Elimina il grasso in eccesso, aggiungi le spezie e mescola per 30 secondi.
+s: Diluisci il concentrato con acqua fino a ottenere una salsa densa, uniscilo alla carne e cuoci per 2-3 minuti.
+s: Sciogli il burro, unisci la farina e mescola per 2-3 minuti. Versa piano il latte, poi il brodo, e cuoci finché la salsa si addensa. Condisci con noce moscata, sale e pepe.
+s: In una pirofila stendi un velo di salsa bianca, metà della pasta, tutta la carne, il resto della pasta e il resto della salsa.
+s: Cuoci coperto per 45 minuti, scoprendo negli ultimi 5-10. Lascia riposare 15 minuti.
+
+@ portuguese-creamy-cod
+t: Merluzzo alla panna con patate
+c: portoghese
+k: piatto_unico
+i: merluzzo | 2 cod fillets ( 250 grams)
+i: latte-intero | 400ml of milk
+i: cipolla | half an onion | =75 | mezza cipolla
+i: farina-00 | 1/2 tablespoons of flour
+i: patate | 500 g of potatoes
+i: panna | 150 ml fresh cream
+i: mozzarella | grated cheese (mozzarella works fine)
+i: noce-moscata | ground nutmeg
+i: olio-evo | some olive oil
+s: Porta a bollore il latte, immergi i filetti di merluzzo e cuoci per 10-15 minuti.
+s: Affetta la cipolla e falla dorare in padella con un po' di olio.
+s: Scola il pesce tenendo il latte e sfaldalo.
+s: Unisci il pesce alla cipolla per un paio di minuti, poi aggiungi il latte di cottura e la farina. Cuoci a fuoco basso per 5-10 minuti finché si addensa.
+s: Taglia le patate a dadini e rosolale nell'olio per 5-10 minuti a fuoco basso.
+s: Ungi una pirofila e mescola pesce e patate con noce moscata, sale e pepe.
+s: Versa sopra la panna, cospargi di mozzarella e cuoci in forno per circa 20 minuti, finché è dorato. La fonte non indica la temperatura.
+
+@ quiche
+t: Quiche con prosciutto e formaggio
+c: francese
+k: piatto_unico
+i: farina-00 | 200g Flour
+i: burro | 100g Butter or Margarine
+i: prosciutto-cotto | 200g of Ham
+i: uova | 4 Eggs
+i: panna | 1/4 Cream | =250 | un quarto di litro
+i: edam | 125g grinded Edamer Cheese
+o: 5 Tablespoons of Water | acqua di rubinetto
+o: For the Baking Tin: More Butter and Flour | burro e farina per lo stampo
+s: Setaccia la farina, unisci il burro a pezzetti e cinque cucchiai d'acqua e impasta fino a ottenere un composto omogeneo.
+s: Avvolgi l'impasto e lascialo riposare in frigorifero per due ore.
+s: Scalda il forno a 200 °C e imburra e infarina uno stampo da 26 cm.
+s: Stendi l'impasto a circa 4 mm, fodera lo stampo alzando i bordi e bucherella il fondo.
+s: Distribuisci il prosciutto a pezzi.
+s: Separa i tuorli dagli albumi. Sbatti i tuorli con la panna, unisci il formaggio grattugiato, sale e pepe, poi gli albumi montati a neve.
+s: Versa il composto sul prosciutto e livella. Cuoci a metà forno per 30 minuti e lascia riposare qualche minuto.
+
+@ smoked-salmon-quiche
+t: Quiche al salmone affumicato
+c: francese
+k: piatto_unico
+i: farina-00 | 1 3/4 cups Flour
+i: burro | 1 cup + 2 1/2 Tbsp Butter | =263 | una tazza e due cucchiai e mezzo
+i: cipolla | 1/2 cup Onion
+i: salmone-affumicato | 14 ounces Smoked Salmon
+i: erba-cipollina | 2 tsp Fresh Chives
+i: aglio | 1 clove Garlic
+i: basilico | 2 tsp Fresh Basil
+i: uova | 5 whole Eggs
+i: latte-intero | 1 cup Milk
+i: panna | 1 cup Whipping Cream
+o: Up to 1/3 cup Water, chilled | acqua di rubinetto
+s: Mescola farina e burro, tenendone due cucchiai e mezzo da parte, e aggiungi poco alla volta acqua fredda.
+s: Forma una palla, avvolgila e lasciala in frigorifero per un'ora.
+s: Fai appassire la cipolla nel burro rimasto. Unisci salmone, erba cipollina, aglio e basilico e lascia raffreddare.
+s: Scalda il forno a 200 °C. Stendi l'impasto in uno stampo da 25 cm, bucherellalo e precuocilo.
+s: Distribuisci il salmone nel guscio di pasta. Sbatti le uova con latte e panna, pepa e versa nello stampo.
+s: Cuoci a 165 °C per circa 30 minuti, finché è gonfia e dorata.
+
+@ stoofvlees
+t: Stufato belga alla birra
+c: belga
+k: secondo
+i: cipolla | 2 Large onions | =400 | due cipolle grandi
+i: burro | 1 tablespoon butter ++ melt your second spoon of butter | =28 | un cucchiaio per le cipolle e uno per la carne
+i: manzo-spezzatino | 1kg chuck roast
+i: birra-scura | 2 33cl bottles of brown beer | =660 | due bottiglie da 33 cl
+i: alloro | 2 bayleaves
+i: timo | 2 twigs of thyme | =1 | due rametti
+i: chiodi-garofano | 1 clove (spice)
+i: aceto-vino-rosso | 2 teaspoons of vinegar
+i: pane-cassetta | 1 slice of bread
+i: senape | mustard
+o: 2 tablespoons of belgian apple/pear syrup (optional | facoltativo
+s: Sbuccia le cipolle e tagliale a pezzi non troppo piccoli.
+s: Sciogli un cucchiaio di burro in una casseruola a fuoco basso e cuoci le cipolle finché sono trasparenti.
+s: Sciogli l'altro burro in una padella a fuoco medio-alto e rosola la carne poca alla volta, con sale e pepe.
+s: Passa la carne nella casseruola. Versa la birra nella padella, stacca il fondo di cottura e uniscila alle cipolle.
+s: Aggiungi alloro, timo e chiodo di garofano.
+s: Spalma il pane con la senape su entrambi i lati e mettilo nel sugo.
+s: Cuoci a fuoco basso mescolando ogni 10-15 minuti. Quando il sugo è della densità giusta, copri. Controlla la carne dopo circa 2 ore: è pronta quando si taglia con un cucchiaio.
+s: Alla fine unisci l'aceto e mescola piano. Si serve con patate fritte e insalata.
+
+@ marinated-pork-steaks
+t: Fettine di maiale marinate a miele, soia e lime
+c: internazionale
+k: secondo
+i: olio-evo | 6 tablespoons olive oil
+i: salsa-soia | 1/4 cup soy sauce
+i: miele | 1/4 cup of honey
+i: lime | Juice from 1 lime
+i: aglio | 3 peeled cloves garlic
+i: maiale-spalla | 4 1/4 inch thick boneless pork shoulder steaks | =480 | quattro fettine sottili da circa 120 g
+s: Mescola olio, salsa di soia, miele e succo di lime. Aggiungi pepe e aglio schiacciato.
+s: Copri le fettine con la marinata e lasciale per circa 30 minuti.
+s: Scalda bene griglia o padella. Cuoci la carne girandola ogni 2 minuti, per circa 10 minuti in tutto, finché è cotta al centro.
+s: Negli ultimi minuti versa la marinata rimasta e falla bollire.
+s: Lascia riposare 10 minuti prima di servire.
+
+@ tomato-and-grilled-paprika-soup
+t: Vellutata di pomodori e peperoni arrostiti
+c: olandese
+k: zuppa
+i: pomodori | 10 tomatoes
+i: peperoni | 2 red bell peppers
+i: cipolla | 2 onions
+i: aglio | 1 clove of garlic
+i: brodo-vegetale | 1L stock or broth
+i: cayenna | 3/4t Cayenne pepper | =1.5 | tre quarti di cucchiaino
+i: paprika | 1t paprika powder | =2.3 | un cucchiaino
+i: erbe-bruschetta | 3t bruschetta herbs | =4.5 | tre cucchiaini
+i: origano | 1t oregano | =1 | un cucchiaino
+i: olio-evo | 2T olive oil | =30 | due cucchiai
+i: panna | 2T heavy cream | =30 | due cucchiai
+o: 1t giner syrup | un cucchiaino di sciroppo di zenzero, poco reperibile in Italia
+s: Dividi i peperoni a metà, togli i semi e grigliali in forno o sulla piastra. Elimina la pelle.
+s: Spella i pomodori e tagliali in quattro.
+s: Soffriggi cipolla e aglio schiacciato nell'olio in una pentola capiente.
+s: Unisci brodo, pomodori e peperoni e frulla con un mixer a immersione.
+s: Aggiungi le spezie e la panna e scalda bene. Si può preparare la sera prima e si conserva in congelatore per una o due settimane.

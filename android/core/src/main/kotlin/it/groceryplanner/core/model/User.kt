@@ -43,7 +43,10 @@ enum class DietPreference(val label: String, val max: Diet) {
 @Serializable
 data class Profile(
     val cap: String? = null,
+    /** Il supermercato principale: i costi del piano si calcolano qui. */
     val preferredChain: ChainId? = null,
+    /** Altri supermercati dove l'utente va volentieri. */
+    val otherChains: Set<ChainId> = emptySet(),
     val people: Int = 2,
     val weeklyBudgetCents: Long = 7000,
     val planDays: Int = 7,
@@ -53,6 +56,9 @@ data class Profile(
     val avoidAllergens: Set<Allergen> = emptySet(),
     val dislikedIngredients: Set<String> = emptySet(),
     val avoidAlcohol: Boolean = false,
+    /** Vuoto: tutte le cucine. */
+    val cuisines: Set<CuisineFamily> = emptySet(),
+    val goals: Set<NutritionGoal> = emptySet(),
     /** Costo di spostamento scelto dall'utente, usato solo per valutare un secondo negozio. */
     val travelCentsPerKm: Int = 25,
 ) {
@@ -62,6 +68,21 @@ data class Profile(
             2 -> listOf(MealType.LUNCH, MealType.DINNER)
             else -> MealType.entries
         }
+
+    /** Tutti i supermercati scelti, il principale per primo. */
+    val chains: List<ChainId> get() = listOfNotNull(preferredChain) + (otherChains - setOfNotNull(preferredChain)).sorted()
+
+    /** Aggiunge o toglie un supermercato. Il primo scelto è il principale; se si toglie, passa al successivo. */
+    fun toggleChain(chain: ChainId): Profile = when {
+        chain == preferredChain -> withChains(chains - chain)
+        chain in otherChains -> copy(otherChains = otherChains - chain)
+        else -> withChains(chains + chain)
+    }
+
+    /** [chain] diventa il principale; quello di prima resta fra i supermercati scelti. */
+    fun withMainChain(chain: ChainId): Profile = withChains(listOf(chain) + (chains - chain))
+
+    private fun withChains(all: List<ChainId>) = copy(preferredChain = all.firstOrNull(), otherChains = all.drop(1).toSet())
 
     fun problems(): List<String> = buildList {
         if (cap != null && !CAP.matches(cap)) add("Il CAP deve avere 5 cifre")
@@ -129,7 +150,12 @@ data class MealPlan(
     val meals: List<PlannedMeal>,
     val seed: Int = 0,
     val catalogVersion: String,
+    /** Ricette proposte di recente, dalla più nuova: il piano successivo cerca di non riproporle. */
+    val recent: List<String> = emptyList(),
 ) {
+    /** Memoria da passare al prossimo piano: queste ricette e poi quelle già ricordate. */
+    fun remembered(): List<String> = (meals.mapNotNull { it.recipeId } + recent).distinct().take(MEMORY)
+
     fun meal(slot: Slot): PlannedMeal? = meals.firstOrNull { it.slot == slot }
 
     fun date(slot: Slot): LocalDate = startDate.plusDays(slot.day.toLong())
@@ -138,4 +164,9 @@ data class MealPlan(
         copy(meals = meals.map { if (it.slot == slot) change(it) else it })
 
     val endDate: LocalDate get() = startDate.plusDays(days - 1L)
+
+    companion object {
+        /** Circa quattro settimane con pranzo e cena. */
+        const val MEMORY = 60
+    }
 }

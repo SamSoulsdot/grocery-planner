@@ -273,3 +273,178 @@ s: Intanto sbuccia la zucchina e tagliala a mezzelune.
 s: Sciogli il burro in una padella ampia a fuoco medio-alto e cuoci la zucchina per 5-10 minuti, finché è dorata. Sala e pepa.
 s: Spostala da un lato, sala i filetti e cuocili circa 4 minuti per lato.
 s: Servi con il riso, lessato a parte, e la zuppa di miso.
+
+@ ginataang-kalabasa
+t: Zucca al latte di cocco
+c: filippina
+k: secondo
+i: zucca | One medium sized squash | =1000 | una zucca media
+i: latte-cocco | Two cans of coconut milk | =800 | due lattine da 400 ml
+i: cipolla | One onion | =150 | una cipolla
+i: aglio | A few cloves of garlic | =15 | circa tre spicchi
+i: olio-semi | oiled stock pot
+s: Elimina i semi della zucca, sbucciala e tagliala a cubi grandi.
+s: Soffriggi cipolla e aglio tritati in una pentola unta finché sono trasparenti.
+s: Unisci il latte di cocco e la zucca e cuoci a fuoco dolce finché è morbida.
+s: Schiaccia circa metà della zucca e lascia il resto a cubi.
+s: Togli dal fuoco. Nelle Filippine si serve sul riso.
+
+@ instant-tom-yam-kung-noodle-soup
+t: Noodles in brodo al cocco, funghi e uova
+c: thailandese
+k: zuppa
+i: noodles-istantanei | 2 packages of vegetable- or tom yam-quick noodles | =150 | due confezioni da circa 75 g
+i: latte-cocco | 1 can coconut milk
+i: funghi | 10 small or 5 big mushrooms | =130 | dieci funghi piccoli
+i: uova | 2 eggs
+i: lattuga | A few salad leaves | =30 | qualche foglia
+i: lime | 1 lime
+i: coriandolo | Coriander
+s: Porta a bollore il latte di cocco con un po' d'acqua e le spezie dei noodles. Se lo vuoi meno cremoso, aggiungi altra acqua.
+s: Taglia funghi e coriandolo e dividi il lime in quattro.
+s: Quando bolle unisci i funghi e rompi le uova direttamente nella pentola, senza più mescolare. Aspetta un minuto.
+s: Aggiungi noodles e foglie di insalata.
+s: Dopo 3-5 minuti è pronto. Servi in ciotole con succo di lime e coriandolo.
+
+@ kalderetang-manok
+t: Kaldereta, spezzatino filippino di pollo
+c: filippina
+k: secondo
+i: cosce-pollo | 1 lb of chicken
+i: patate | 2 chopped potatoes
+i: carote | 2 chopped carrots
+i: cipolla | 1 chopped onion
+i: aglio | 2 chopped cloves of garlic
+i: passata | Tomato sauce
+i: peperoni | Chopped bell pepper
+i: piselli-surgelati | Dried peas
+i: pate-fegato | Liver spread
+i: salsa-pesce | Fish sauce
+i: cheddar | Grated cheese
+i: olio-evo | in a pan of olive oil
+o: 1 chopped tomato (optional) | facoltativo
+o: 3 cups of water | acqua di rubinetto
+s: Soffriggi cipolla e aglio nell'olio.
+s: Unisci il pollo e rosolalo, poi condisci con sale e pepe.
+s: Aggiungi la salsa di pesce e tre tazze d'acqua, fai bollire qualche minuto e unisci la passata.
+s: Aggiungi patate, carote e paté di fegato. Mescola e cuoci finché il sugo si addensa e le verdure sono tenere.
+s: Unisci piselli, peperone e formaggio grattugiato e cuoci ancora un minuto, finché il formaggio è sciolto. Il pollo deve essere cotto del tutto.
+
+@ mapo-tofu
+t: Mapo tofu con maiale
+c: cinese
+k: secondo
+i: macinato-maiale | 450 g (1 lb) ground pork
+i: salsa-soia | 1 tbsp soy sauce
+i: vino-shaoxing | 1 tbsp Shaoxing cooking wine
+i: amido-mais | 1 tsp cornstarch
+i: pepe-nero | 1 tsp white pepper powder | =2.5 | la fonte usa pepe bianco
+i: doubanjiang | 2 tbsp spicy doubanjiang
+i: fagioli-neri-fermentati | 1 tsp dou-chi
+i: cipollotto | 2-3 chopped scallions
+i: aglio | 2-4 minced garlic cloves
+i: zenzero | 2 inch minced ginger | =20 | un pezzo di 5 cm
+i: brodo-pollo | 400 ml chicken broth
+i: tofu | 340 g (1 package) soft tofu | =340 | la fonte usa tofu morbido
+i: pepe-sichuan | 1 tbsp Sichuan peppercorns
+i: olio-semi | cooking oil
+s: Condisci il macinato con vino, salsa di soia, amido, pepe e un goccio d'olio.
+s: Scalda l'olio nel wok e rosola la carne sgranandola.
+s: Aggiungi il doubanjiang e cuoci per circa un minuto.
+s: Unisci zenzero, aglio, parte bianca dei cipollotti e fagioli neri fermentati e cuoci finché profumano.
+s: Versa il brodo e porta a bollore.
+s: Aggiungi il tofu a cubetti, abbassa la fiamma e cuoci per circa 15 minuti.
+s: All'ultimo unisci il pepe di Sichuan pestato e il verde dei cipollotti. Si serve con riso al vapore.
+
+@ okonomiyaki
+t: Okonomiyaki, frittella giapponese di cavolo
+c: giapponese
+k: piatto_unico
+i: farina-00 | 125g flour
+i: uova | 1 egg
+i: bacon | Thinly sliced meat, any kind can do, sliced pork, beef, even bacon | =50 | la fonte non indica la dose: circa due o tre fette
+i: cavolo-cappuccio | 2-4 leaves cabbage
+i: maionese | Mayonnaise in squirt bottle
+o: 125ml water | acqua di rubinetto
+o: Dashi powder or any desired seasonings | a piacere
+o: Pinch salt to taste | sale a piacere
+o: Tonkatsu sauce | condimento a piacere
+o: Sriacha in squirt bottle | condimento a piacere
+o: Katsuobushi (Dried bonito flakes) | condimento a piacere
+o: Nori (Dried roasted seaweed) | condimento a piacere
+s: Taglia il cavolo a strisce sottili.
+s: Sbatti 125 ml d'acqua con l'uovo, poi incorpora farina e un pizzico di sale.
+s: Unisci il cavolo alla pastella mescolando il meno possibile.
+s: Rosola il bacon in una padella ben calda, giralo e versaci subito sopra la pastella.
+s: Cuoci per 2-3 minuti, gira la frittella e cuoci altri 2-3 minuti.
+s: Servi con il lato della carne verso l'alto e una griglia di maionese.
+
+@ panang-style-beef-curry
+t: Curry panang di manzo e arachidi
+c: thailandese
+k: piatto_unico
+m: 26 | cook until rice is tender and absorbed, about 12-14 minutes | until no pink remains (4-5 mins) | until softened (2-3 mins) | until fragrant (1 min) | until curry thickens slightly (2-3 mins)
+i: macinato-manzo | 1/2 lb Ground Beef
+i: latte-cocco | 1 can (400mL) Coconut Milk
+i: peperoncino-fresco | 1 Red Chili Pepper
+i: pasta-curry-rosso | 1/2 cup Red Curry Paste
+i: burro-arachidi | 4 tsp Peanut Butter
+i: riso-jasmine | 3/4 cup Jasmine Rice
+i: coriandolo | 2 Tbsp Cilantro
+i: peperoni | 1 Sweet Bell Pepper
+i: cipolla | 1/2 Onion (2 oz)
+i: aglio | 1 Tbsp Garlic Puree
+i: arachidi | 1 oz Peanuts
+i: salsa-soia | 1/2 Tbsp Soy Sauce
+i: pasta-curry-massaman | 2 Tbsp Mild Curry Paste | =33 | una pasta di curry delicata, come la massaman
+i: olio-semi | a tablespoon of oil | =15 | un cucchiaio
+s: Lessa il riso coperto a fuoco basso per 12-14 minuti e tienilo in caldo.
+s: Intanto taglia il peperone a pezzi, trita coriandolo e peperoncino. Senza semi è meno piccante.
+s: Scalda l'olio in una padella a fuoco medio-alto e rosola la carne con l'aglio per 4-5 minuti.
+s: Unisci peperone e cipolla e cuoci per 2-3 minuti. Aggiungi le due paste di curry, salsa di soia, burro di arachidi e peperoncino e mescola per un minuto.
+s: Versa il latte di cocco e cuoci per 2-3 minuti, finché si addensa.
+s: Mescola metà del coriandolo al riso. Servi il curry sul riso con arachidi tritate e il coriandolo rimasto.
+
+@ pho-soup
+t: Pho di manzo
+c: vietnamita
+k: zuppa
+i: aglio | Garlic (4-8 large cloves) | =40 | otto spicchi
+i: cipollotto | Spring Onions
+i: cardamomo | Cardamom Seeds (10 or so)
+i: anice-stellato | Star Anise (4-5)
+i: zenzero | Ginger
+i: cannella | Cinnamon Sticks (3-5 sticks) | =15 | cinque stecche
+i: manzo-spezzatino | Diced Beef (300g)
+i: ossa-manzo | Beef Bones with marrow (3x) | =900 | tre ossa con midollo
+i: dado-pollo | Beef bouillon cubes (1-3) | =30 | tre dadi. La fonte usa quelli di manzo
+i: coriandolo | Coriander (to taste)
+i: lime | 1 Lime (to taste)
+i: salsa-pesce | Fish/Oyster Sauce
+i: miele | Honey or Brown Sugar
+i: noodles-riso | Rice noodles
+a: molluschi | la fonte lascia scegliere tra salsa di pesce e di ostriche: qui si usa quella di pesce
+s: Tosta in forno aglio, cardamomo, cannella, anice stellato e zenzero finché sono ben coloriti.
+s: Fai bollire le ossa ed elimina la schiuma. Unisci le spezie, se puoi in un filtro da tè.
+s: Aggiungi i dadi, il manzo a pezzi, salsa di pesce e miele. Copri e cuoci a fuoco dolce per un paio d'ore.
+s: Cuoci i noodles di riso per pochi minuti, al dente.
+s: Togli le spezie dal brodo.
+s: Metti i noodles in una ciotola, versa brodo e carne e completa con coriandolo, cipollotto e lime.
+
+@ sticky-porkchops
+t: Braciole di maiale glassate a soia e miele
+c: cinese
+k: secondo
+i: maiale-braciole | 4 Pork chops
+i: miele | 2 heaped tbsp Set honey | =50 | due cucchiai colmi
+i: aglio | 3 Garlic cloves
+i: salsa-soia | Soy sauce
+i: zenzero | Ginger (thumb sized piece) | =15 | un pezzo grande come un pollice
+i: spezie-cinque | 1 tbsp Chinese Five Spice
+i: olio-evo | Heat some olive oil in a pan
+s: Versa in un piatto fondo salsa di soia fino a circa metà dello spessore delle braciole.
+s: Sciogli il miele nella salsa di soia, poi unisci aglio, zenzero e cinque spezie.
+s: Metti le braciole nella marinata e girale. Copri e lascia in frigorifero per un'ora e mezza.
+s: Gira le braciole e lasciale in frigorifero per un'altra ora e mezza.
+s: Scalda un po' d'olio in padella a fuoco medio e cuoci le braciole per 10-15 minuti, finché sono cotte al centro.
+s: Lascia riposare un paio di minuti prima di tagliarle.

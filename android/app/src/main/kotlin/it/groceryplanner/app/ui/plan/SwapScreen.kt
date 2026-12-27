@@ -1,38 +1,38 @@
 package it.groceryplanner.app.ui.plan
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import it.groceryplanner.app.ui.RecipeRoute
 import it.groceryplanner.app.ui.appViewModel
-import it.groceryplanner.app.ui.components.Choices
+import it.groceryplanner.app.ui.components.Choice
+import it.groceryplanner.app.ui.components.FilterRow
 import it.groceryplanner.app.ui.components.ListRow
 import it.groceryplanner.app.ui.components.Loading
+import it.groceryplanner.app.ui.components.Muted
+import it.groceryplanner.app.ui.components.OutlinedButton
 import it.groceryplanner.app.ui.components.Screen
-import it.groceryplanner.app.ui.theme.LocalLabelColors
+import it.groceryplanner.app.ui.components.SearchField
+import it.groceryplanner.core.model.CuisineFamily
 import it.groceryplanner.core.model.Format
 import it.groceryplanner.core.model.Slot
+import it.groceryplanner.core.model.family
+import it.groceryplanner.core.search.Query
 
 private enum class Order(val label: String) { BEST("Più adatte"), CHEAP("Più economiche"), FAST("Più veloci") }
 
@@ -46,13 +46,15 @@ fun SwapScreen(
     val done by viewModel.done.collectAsStateWithLifecycle()
     var order by rememberSaveable { mutableStateOf(Order.BEST) }
     var query by rememberSaveable { mutableStateOf("") }
+    var family by rememberSaveable { mutableStateOf<CuisineFamily?>(null) }
     LaunchedEffect(done) { if (done) onBack() }
     Screen("Cambia ${slot.type.label.lowercase()}", onBack = onBack) { padding ->
         val all = options ?: return@Screen Loading()
         val meal = workspace?.plan?.meal(slot)
         val planned = workspace?.plan?.meals.orEmpty().mapNotNull { it.recipeId }.toSet()
-        val text = query.trim().lowercase()
-        val shown = all.filter { text.isEmpty() || text in it.recipe.title.lowercase() || text in it.recipe.cuisine.lowercase() }.let { list ->
+        val catalog = workspace?.catalog ?: return@Screen Loading()
+        val search = remember(query) { Query(query) }
+        val shown = all.filter { search.matches(it.recipe, catalog) && (family == null || it.recipe.family == family) }.let { list ->
             when (order) {
                 Order.BEST -> list
                 Order.CHEAP -> list.sortedBy { it.costCents }
@@ -61,34 +63,27 @@ fun SwapScreen(
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
             item {
-                OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), placeholder = { Text("Cerca per nome o cucina") }, singleLine = true)
-                Choices(Order.entries, { it == order }, { it.label }, { order = it }, Modifier.padding(top = 8.dp))
-                Text(
-                    "Il costo indica quanto cambia la spesa di tutta la settimana.", Modifier.padding(vertical = 8.dp),
-                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SearchField(query, { query = it }, "Per esempio: pollo veloce")
+                    FilterRow { for (option in Order.entries) Choice(option.label, option == order, multiple = false) { order = option } }
+                    FilterRow {
+                        Choice("Tutte le cucine", family == null, multiple = false) { family = null }
+                        for (option in all.map { it.recipe.family }.distinct().sorted()) Choice(option.label, option == family, multiple = false) { family = option }
+                    }
+                    Muted("Il costo indica quanto cambia la spesa di tutta la settimana.")
+                }
                 if (shown.isEmpty()) Text(
                     if (all.isEmpty()) "Nessun'altra ricetta rispetta le tue preferenze." else "Nessuna ricetta trovata per \"$query\".",
                     Modifier.padding(vertical = 16.dp), style = MaterialTheme.typography.bodyLarge,
                 )
             }
-            itemsIndexed(shown, key = { _, option -> option.recipe.id }) { index, option ->
-                val top = if (index == 0) 12.dp else 0.dp
-                val bottom = if (index == shown.lastIndex) 12.dp else 0.dp
+            items(shown, key = { it.recipe.id }) { option ->
+                val recipe = option.recipe
                 ListRow(
-                    option.recipe.title,
-                    Modifier.animateItem().clip(RoundedCornerShape(top, top, bottom, bottom)).background(MaterialTheme.colorScheme.surfaceContainerLowest),
-                    detail = "${Format.minutes(option.recipe.totalMinutes)}, cucina ${option.recipe.cuisine}" + if (option.recipe.id in planned) ". Già nel piano" else "",
-                    onClick = { openRecipe(RecipeRoute(option.recipe.id, meal?.servings ?: option.recipe.servings)) },
-                    trailing = {
-                        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.Center) {
-                            Text(
-                                Format.euroDelta(option.deltaCents), style = MaterialTheme.typography.titleSmall,
-                                color = if (option.deltaCents > 0) LocalLabelColors.current.over else MaterialTheme.colorScheme.primary,
-                            )
-                            TextButton({ viewModel.choose(option) }) { Text("Scegli") }
-                        }
-                    },
+                    recipe.title, Modifier.animateItem(),
+                    detail = "${Format.minutes(recipe.totalMinutes)}, cucina ${recipe.cuisine}, ${Format.euroDelta(option.deltaCents)}" + if (recipe.id in planned) ". Già nel piano" else "",
+                    onClick = { openRecipe(RecipeRoute(recipe.id, meal?.servings ?: recipe.servings)) },
+                    trailing = { OutlinedButton({ viewModel.choose(option) }) { Text("Scegli") } },
                 )
             }
         }

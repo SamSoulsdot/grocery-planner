@@ -29,27 +29,33 @@ import it.groceryplanner.app.R
 import it.groceryplanner.core.model.Allergen
 import it.groceryplanner.core.model.Catalog
 import it.groceryplanner.core.model.ChainId
+import it.groceryplanner.core.model.CuisineFamily
 import it.groceryplanner.core.model.DietPreference
 import it.groceryplanner.core.model.Format
 import it.groceryplanner.core.model.Ingredient
+import it.groceryplanner.core.model.NutritionGoal
 import it.groceryplanner.core.model.Profile
+import it.groceryplanner.core.model.RecipeKind
+import it.groceryplanner.core.model.family
 
 @Composable
-fun FieldTitle(text: String, help: String? = null) = Column(Modifier.padding(top = 20.dp, bottom = 6.dp)) {
+fun FieldTitle(text: String, help: String? = null) = Column(Modifier.padding(top = 22.dp, bottom = 6.dp), Arrangement.spacedBy(2.dp)) {
     Text(text, style = MaterialTheme.typography.titleMedium)
-    if (help != null) Text(help, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (help != null) Muted(help)
 }
+
+private fun <T> Set<T>.toggle(item: T): Set<T> = if (item in this) this - item else this + item
 
 @Composable
 fun HouseholdFields(profile: Profile, onChange: (Profile) -> Unit) = Column {
     Stepper("Persone a tavola", profile.people, Profile.PEOPLE, { onChange(profile.copy(people = it)) })
     Stepper("Giorni da organizzare", profile.planDays, Profile.DAYS, { onChange(profile.copy(planDays = it)) })
+    Stepper("Tempo massimo per ricetta", profile.maxMinutes, Profile.MINUTES, { onChange(profile.copy(maxMinutes = it)) }, step = 5, text = Format::minutes)
     FieldTitle("Pasti da organizzare ogni giorno")
     Choices(
         Profile.MEALS.toList(), { it == profile.mealsPerDay },
         { listOf("Solo cena", "Pranzo e cena", "Anche colazione")[it - 1] }, { onChange(profile.copy(mealsPerDay = it)) },
     )
-    Stepper("Tempo massimo per ricetta", profile.maxMinutes, Profile.MINUTES, { onChange(profile.copy(maxMinutes = it)) }, step = 5, text = Format::minutes)
 }
 
 @Composable
@@ -66,8 +72,30 @@ fun MoneyFields(profile: Profile, onChange: (Profile) -> Unit) = Column {
         supportingText = { Text("Serve solo a trovare i negozi vicini. Puoi lasciarlo vuoto.") },
         isError = cap.isNotEmpty() && cap.length != 5, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
     )
-    FieldTitle("Supermercato abituale")
-    Choices(ChainId.entries, { it == profile.preferredChain }, { it.label }, { onChange(profile.copy(preferredChain = it.takeIf { it != profile.preferredChain })) })
+    FieldTitle("Supermercati dove vai", "Scegline quanti vuoi. Confronto i prezzi e ti dico se conviene passare da due.")
+    Choices(ChainId.entries, { it in profile.chains }, { it.label }, { onChange(profile.toggleChain(it)) }, multiple = true)
+    if (profile.chains.size > 1) {
+        FieldTitle("Quale è il principale?", "Lì calcolo il costo del piano.")
+        Choices(profile.chains.sorted(), { it == profile.preferredChain }, { it.label }, { onChange(profile.withMainChain(it)) })
+    }
+}
+
+/** Cucine preferite e obiettivi: preferenze, non vincoli. */
+@Composable
+fun TasteFields(profile: Profile, catalog: Catalog, onChange: (Profile) -> Unit) = Column {
+    val recipes = remember(catalog) { catalog.recipes.values.filter { it.verified && it.kind != RecipeKind.BREAKFAST && it.kind != RecipeKind.SIDE } }
+    val sizes = remember(recipes) { recipes.groupingBy { it.family }.eachCount() }
+    FieldTitle("Cucine che ti piacciono", if (profile.cuisines.isEmpty()) "Senza scelte le uso tutte." else "Parto da queste e aggiungo le altre solo per non ripetere i piatti.")
+    Choices(
+        CuisineFamily.entries.filter { it in sizes }, { it in profile.cuisines }, { "${it.label} ${sizes[it]}" },
+        { onChange(profile.copy(cuisines = profile.cuisines.toggle(it))) }, multiple = true,
+    )
+    // Senza valori nutrizionali nel catalogo la scelta non avrebbe effetto: meglio non mostrarla.
+    if (recipes.any { it.nutrition != null }) {
+        FieldTitle("Che cosa vuoi mangiare di più", "Puoi combinarli. Sono stime sugli ingredienti crudi, non indicazioni mediche.")
+        Choices(NutritionGoal.entries, { it in profile.goals }, { it.label }, { onChange(profile.copy(goals = profile.goals.toggle(it))) }, multiple = true)
+        for (goal in NutritionGoal.entries.filter { it in profile.goals }) Muted("${goal.label}: ${goal.detail.replaceFirstChar(Char::lowercase)}.", Modifier.padding(top = 4.dp))
+    }
 }
 
 @Composable
@@ -77,7 +105,7 @@ fun FoodFields(profile: Profile, catalog: Catalog, onChange: (Profile) -> Unit) 
     FieldTitle("Allergie e intolleranze", "Escludiamo le ricette che contengono questi allergeni e anche quelle che potrebbero contenerli.")
     Choices(
         Allergen.entries, { it in profile.avoidAllergens }, { it.label },
-        { onChange(profile.copy(avoidAllergens = if (it in profile.avoidAllergens) profile.avoidAllergens - it else profile.avoidAllergens + it)) },
+        { onChange(profile.copy(avoidAllergens = profile.avoidAllergens.toggle(it))) }, multiple = true,
     )
     if (profile.avoidAllergens.isNotEmpty()) Notice(CHECK_LABEL, Modifier.padding(top = 8.dp), tone = NoticeTone.WARNING)
     FieldTitle("Alimenti che non vuoi")
@@ -94,9 +122,9 @@ fun SwitchRow(text: String, checked: Boolean, detail: String? = null, onChange: 
     Modifier.fillMaxWidth().toggleable(checked, role = Role.Switch, onValueChange = onChange).heightIn(min = 56.dp).padding(vertical = 8.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
 ) {
-    Column(Modifier.weight(1f)) {
-        Text(text, style = MaterialTheme.typography.bodyLarge)
-        if (detail != null) Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
+        Text(text, style = MaterialTheme.typography.titleMedium)
+        if (detail != null) Muted(detail)
     }
     Switch(checked, null)
 }
@@ -121,7 +149,7 @@ fun MoneyField(label: String, cents: Long?, onChange: (Long?) -> Unit, modifier:
 @Composable
 fun IngredientPicker(catalog: Catalog, selected: Set<String>, hint: String, onAdd: (Ingredient) -> Unit, onRemove: (Ingredient) -> Unit) = Column {
     var query by rememberSaveable { mutableStateOf("") }
-    OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), placeholder = { Text(hint) }, singleLine = true)
+    SearchField(query, { query = it }, hint)
     val matches = remember(query, selected) {
         val text = query.trim().lowercase()
         if (text.length < 2) emptyList()
@@ -142,7 +170,7 @@ fun IngredientPicker(catalog: Catalog, selected: Set<String>, hint: String, onAd
     val chosen = selected.mapNotNull(catalog.ingredients::get).sortedBy { it.name }
     if (chosen.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         for (ingredient in chosen) InputChip(
-            true, { onRemove(ingredient) }, { Text(ingredient.name) }, trailingIcon = { Glyph(R.drawable.ic_close, "Togli ${ingredient.name}") },
+            true, { onRemove(ingredient) }, { Text(ingredient.name, style = MaterialTheme.typography.labelLarge) }, shape = MaterialTheme.shapes.small, trailingIcon = { Glyph(R.drawable.ic_close, "Togli ${ingredient.name}") },
         )
     }
 }

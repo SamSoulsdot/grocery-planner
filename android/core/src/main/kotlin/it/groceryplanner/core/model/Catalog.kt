@@ -133,6 +133,8 @@ data class Recipe(
     val omitted: List<OmittedIngredient> = emptyList(),
     val source: RecipeSource,
     val verified: Boolean,
+    /** Per porzione. null se per una parte importante degli ingredienti mancano dose o valori. */
+    val nutrition: Nutrition? = null,
 ) {
     val containsAlcohol: Boolean get() = "alcol" in flags
     val mayUseAnimalRennet: Boolean get() = "caglio_animale" in flags
