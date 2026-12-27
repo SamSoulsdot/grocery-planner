@@ -85,7 +85,7 @@ fun MoneyFields(profile: Profile, onChange: (Profile) -> Unit) = Column {
 fun TasteFields(profile: Profile, catalog: Catalog, onChange: (Profile) -> Unit) = Column {
     val recipes = remember(catalog) { catalog.recipes.values.filter { it.verified && it.kind != RecipeKind.BREAKFAST && it.kind != RecipeKind.SIDE } }
     val sizes = remember(recipes) { recipes.groupingBy { it.family }.eachCount() }
-    FieldTitle("Cucine che ti piacciono", if (profile.cuisines.isEmpty()) "Senza scelte le uso tutte." else "Parto da queste e aggiungo le altre solo per non ripetere i piatti.")
+    FieldTitle("Cucine che ti piacciono", if (profile.cuisines.isEmpty()) "Senza scelte le uso tutte." else "Parto da queste e aggiungo le altre solo per non ripetere i piatti o se il budget è stretto.")
     Choices(
         CuisineFamily.entries.filter { it in sizes }, { it in profile.cuisines }, { "${it.label} ${sizes[it]}" },
         { onChange(profile.copy(cuisines = profile.cuisines.toggle(it))) }, multiple = true,
