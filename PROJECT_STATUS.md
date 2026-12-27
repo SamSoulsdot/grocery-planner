@@ -53,7 +53,10 @@ Altri controlli: Android Lint e ruff senza segnalazioni, `pip-audit` senza vulne
 | API: catalogo completo | 21 ms, 283 kB |
 | API: negozi, prodotti, prezzi, ricette | 4-7 ms |
 
-Non provati: telefoni fisici, Supabase reale, immagine Docker del backend (mai costruita).
+L'immagine Docker del backend viene costruita e avviata a ogni modifica da GitHub Actions.
+
+Non provati: telefoni fisici, registrazione e sincronizzazione sul progetto Supabase reale (il progetto risponde e firma i token in ES256,
+formato già supportato, ma non ha ancora le tabelle).
 
 ## Integrazioni
 
