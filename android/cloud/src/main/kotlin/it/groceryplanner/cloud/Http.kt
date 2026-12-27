@@ -43,10 +43,11 @@ internal fun jsonBody(value: JsonElement): RequestBody = value.toString().toRequ
 internal fun url(base: String, path: String): HttpUrl.Builder =
     (base.trimEnd('/') + path).toHttpUrlOrNull()?.newBuilder() ?: throw CloudException.NotConfigured()
 
+/** Senza rete si arrende in 10 secondi; attende di più la risposta, perché un server gratuito può doversi risvegliare. */
 fun defaultHttpClient(): OkHttpClient = OkHttpClient.Builder()
     .connectTimeout(10, TimeUnit.SECONDS)
-    .readTimeout(20, TimeUnit.SECONDS)
-    .callTimeout(40, TimeUnit.SECONDS)
+    .readTimeout(75, TimeUnit.SECONDS)
+    .callTimeout(90, TimeUnit.SECONDS)
     .build()
 
 internal class Answer(val code: Int, val headers: okhttp3.Headers, val body: String) {

@@ -47,6 +47,19 @@ class EndToEndTest {
     fun onlyWithBackend() = assumeTrue("Backend non avviato", apiUrl.isNotEmpty())
 
     @Test
+    fun `password dimenticata, cambiata con il codice`() = runTest {
+        val email = "${UUID.randomUUID()}@example.test"
+        Phone().auth.signUp(email, "Password123")
+        val phone = Phone()
+        phone.auth.resetPassword(email)
+        assertFailsWith<CloudException.Rejected> { phone.auth.changePassword(email, "000000", "NuovaPassword1") }
+        phone.auth.changePassword(email, "123456", "NuovaPassword1")
+        assertTrue(phone.api.documents().isEmpty())
+        assertFailsWith<CloudException.Rejected> { Phone().auth.signIn(email, "Password123") }
+        Phone().auth.signIn(email, "NuovaPassword1")
+    }
+
+    @Test
     fun `dalla registrazione alla spesa su due telefoni`() = runTest {
         val email = "${UUID.randomUUID()}@example.test"
         val today = LocalDate.now()

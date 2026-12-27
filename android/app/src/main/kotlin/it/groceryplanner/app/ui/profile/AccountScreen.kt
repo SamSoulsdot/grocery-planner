@@ -23,6 +23,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,6 +57,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -71,6 +73,10 @@ class AccountViewModel(private val account: AccountManager) : ViewModel() {
     private val status = MutableStateFlow(AccountUi())
     val ui: StateFlow<AccountUi> = status.asStateFlow()
 
+    /** Indirizzo a cui è stato inviato il codice per cambiare la password. */
+    private val recovering = MutableStateFlow<String?>(null)
+    val recoveringEmail: StateFlow<String?> = recovering.asStateFlow()
+
     fun signIn(email: String, password: String) = perform {
         account.signIn(email, password)
         account.syncDocuments()
@@ -79,7 +85,7 @@ class AccountViewModel(private val account: AccountManager) : ViewModel() {
 
     fun signUp(email: String, password: String) = perform {
         when (account.signUp(email, password)) {
-            SignUpResult.ConfirmEmail -> "Ti abbiamo inviato un'email: apri il link per confermare l'indirizzo, poi accedi."
+            SignUpResult.ConfirmEmail -> "Ti abbiamo inviato un'email: apri il link per confermare l'indirizzo, poi torna qui e accedi. Se dopo il link vedi una pagina vuota, va bene lo stesso."
             is SignUpResult.SignedIn -> {
                 account.syncDocuments()
                 "Account creato. I dati di questo telefono sono salvati anche online."
@@ -89,7 +95,20 @@ class AccountViewModel(private val account: AccountManager) : ViewModel() {
 
     fun resetPassword(email: String) = perform {
         account.resetPassword(email)
-        "Se l'indirizzo è registrato, riceverai un'email per scegliere una nuova password."
+        recovering.value = email.trim()
+        "Se l'indirizzo è registrato, riceverai un'email con un codice."
+    }
+
+    fun changePassword(code: String, password: String) = perform {
+        account.changePassword(checkNotNull(recovering.value), code, password)
+        recovering.value = null
+        account.syncDocuments()
+        "Password cambiata."
+    }
+
+    fun cancelRecovery() {
+        recovering.value = null
+        status.value = AccountUi()
     }
 
     fun sync() = perform {
@@ -138,9 +157,10 @@ class AccountViewModel(private val account: AccountManager) : ViewModel() {
 fun AccountScreen(onBack: () -> Unit, viewModel: AccountViewModel = appViewModel { AccountViewModel(it.account) }) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val ui by viewModel.ui.collectAsStateWithLifecycle()
+    val recovering by viewModel.recoveringEmail.collectAsStateWithLifecycle()
     Screen("Account", onBack = onBack) { padding ->
         Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(padding), Arrangement.spacedBy(12.dp)) {
-            if (ui.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (ui.busy) Waiting()
             ui.error?.let { Notice(it, tone = NoticeTone.PROBLEM) }
             ui.info?.let { Notice(it) }
             when (val current = state) {
@@ -149,7 +169,7 @@ fun AccountScreen(onBack: () -> Unit, viewModel: AccountViewModel = appViewModel
                     "Questa versione dell'app non è collegata a un server. Piano, lista e preferenze restano su questo telefono e funzionano senza connessione.",
                     style = MaterialTheme.typography.bodyLarge,
                 )
-                AccountState.SignedOut -> SignIn(viewModel, ui.busy)
+                AccountState.SignedOut -> recovering?.let { NewPassword(viewModel, it, ui.busy) } ?: SignIn(viewModel, ui.busy)
                 is AccountState.SignedIn -> SignedIn(viewModel, current, ui.busy)
             }
         }
@@ -174,6 +194,39 @@ private fun SignIn(viewModel: AccountViewModel, busy: Boolean) {
     Button({ viewModel.signIn(email, password) }, Modifier.fillMaxWidth(), enabled = ready) { Text("Accedi") }
     OutlinedButton({ viewModel.signUp(email, password) }, Modifier.fillMaxWidth(), enabled = ready) { Text("Crea un account") }
     TextButton({ viewModel.resetPassword(email) }, enabled = !busy && '@' in email) { Text("Ho dimenticato la password") }
+}
+
+/** Il server gratuito si ferma quando non serve: dopo qualche secondo spiega perché si aspetta. */
+@Composable
+private fun Waiting() {
+    var slow by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(6_000)
+        slow = true
+    }
+    LinearProgressIndicator(Modifier.fillMaxWidth())
+    if (slow) Text("Il server si sta avviando: può volerci un minuto.", style = MaterialTheme.typography.bodyMedium)
+}
+
+@Composable
+private fun NewPassword(viewModel: AccountViewModel, email: String, busy: Boolean) {
+    var code by rememberSaveable { mutableStateOf("") }
+    val secret = rememberTextFieldState()
+    val password = secret.text.toString()
+    Text("Scrivi il codice inviato a $email e scegli una nuova password.", style = MaterialTheme.typography.bodyLarge)
+    OutlinedTextField(
+        code, { code = it }, Modifier.fillMaxWidth().semantics { contentType = ContentType.SmsOtpCode }, label = { Text("Codice") }, singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+    )
+    OutlinedSecureTextField(
+        secret, Modifier.fillMaxWidth().semantics { contentType = ContentType.NewPassword }, label = { Text("Nuova password") },
+        supportingText = { Text("Almeno 8 caratteri") },
+    )
+    Button(
+        { viewModel.changePassword(code, password) }, Modifier.fillMaxWidth(),
+        enabled = !busy && code.count(Char::isDigit) >= 6 && password.length >= 8,
+    ) { Text("Cambia password e accedi") }
+    TextButton(viewModel::cancelRecovery, enabled = !busy) { Text("Torna all'accesso") }
 }
 
 @Composable

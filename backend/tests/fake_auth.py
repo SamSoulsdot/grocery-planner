@@ -54,6 +54,28 @@ async def token(request: Request, grant_type: str):
     return session(user_id, email)
 
 
+@app.post("/auth/v1/recover")
+async def recover() -> dict:
+    return {}
+
+
+@app.post("/auth/v1/verify")
+async def verify(request: Request):
+    body = await request.json()
+    if body["type"] != "recovery" or body["token"] != "123456" or body["email"] not in passwords:
+        return JSONResponse({"error_code": "otp_expired"}, 403)
+    return session(passwords[body["email"]][0], body["email"])
+
+
+@app.put("/auth/v1/user")
+async def update_user(request: Request) -> dict:
+    token = request.headers["authorization"].removeprefix("Bearer ")
+    user_id = jwt.decode(token, SECRET, algorithms=["HS256"], audience="authenticated")["sub"]
+    email = next(email for email, (known, _) in passwords.items() if known == user_id)
+    passwords[email] = (user_id, (await request.json())["password"])
+    return {"id": user_id}
+
+
 @app.post("/auth/v1/logout", status_code=204)
 async def logout() -> None:
     return None

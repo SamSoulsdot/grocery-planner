@@ -58,10 +58,39 @@ class ClientsTest {
     }
 
     @Test
+    fun `il codice ricevuto permette di cambiare password`() = runTest {
+        reply(200, token)
+        reply(200, """{"id":"u1"}""")
+        auth.changePassword("prova@example.test", " 123 456", "NuovaPassword1")
+        assertEquals("""{"type":"recovery","email":"prova@example.test","token":"123456"}""", web.takeRequest().body!!.utf8())
+        val update = web.takeRequest()
+        assertEquals("PUT", update.method)
+        assertEquals("Bearer a", update.headers["Authorization"])
+        assertEquals("""{"password":"NuovaPassword1"}""", update.body!!.utf8())
+        assertEquals("a", store.session!!.accessToken)
+    }
+
+    @Test
+    fun `senza una password nuova accettata non si accede`() = runTest {
+        reply(403, """{"error_code":"otp_expired"}""")
+        assertTrue("scaduto" in assertFailsWith<CloudException.Rejected> { auth.changePassword("a@example.test", "111111", "NuovaPassword1") }.message!!)
+        reply(200, token)
+        reply(422, """{"error_code":"weak_password"}""")
+        assertFailsWith<CloudException.Rejected> { auth.changePassword("a@example.test", "111111", "debole12") }
+        assertNull(store.session)
+        // Riscrivere la password attuale non è un errore per chi ha dimostrato di possedere l'indirizzo.
+        reply(200, token)
+        reply(422, """{"error_code":"same_password"}""")
+        auth.changePassword("a@example.test", "111111", "Password123")
+        assertEquals("u1", store.session!!.userId)
+    }
+
+    @Test
     fun `gli errori di accesso sono spiegati in italiano`() = runTest {
         for ((code, text) in listOf(
             "invalid_credentials" to "non corretti", "email_not_confirmed" to "Conferma", "user_already_exists" to "Esiste già",
             "weak_password" to "debole", "over_request_rate_limit" to "Troppi", "codice_nuovo" to "non riuscito",
+            "email_address_not_authorized" to "non può ancora", "over_email_send_rate_limit" to "ora",
         )) {
             reply(400, """{"error_code":"$code","msg":"English text"}""")
             assertTrue(text in assertFailsWith<CloudException.Rejected> { auth.signIn("a@example.test", "x") }.message!!)

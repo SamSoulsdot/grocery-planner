@@ -52,8 +52,25 @@ class AuthClient(
     suspend fun signIn(email: String, password: String): Session =
         save(post("/auth/v1/token?grant_type=password", credentials(email, password)).decode())
 
+    /** Invia per email il codice da passare a [changePassword]. */
     suspend fun resetPassword(email: String) {
         post("/auth/v1/recover", buildJsonObject { put("email", email.trim()) })
+    }
+
+    /** Verifica il codice ricevuto, imposta la nuova password e accede. Il codice vale una volta sola. */
+    suspend fun changePassword(email: String, code: String, password: String): Session {
+        val verified = post("/auth/v1/verify", buildJsonObject {
+            put("type", "recovery")
+            put("email", email.trim())
+            put("token", code.filter(Char::isDigit))
+        }).decode<TokenResponse>()
+        val token = verified.accessToken ?: throw CloudException.Unreadable(IllegalStateException("Sessione assente"))
+        try {
+            send("PUT", "/auth/v1/user", buildJsonObject { put("password", password) }, token)
+        } catch (_: SamePassword) {
+            // La password "nuova" è quella attuale: l'accesso è comunque verificato.
+        }
+        return save(verified, email.trim())
     }
 
     /** La sessione locale termina sempre, anche senza rete. */
@@ -101,12 +118,14 @@ class AuthClient(
         return session
     }
 
-    private suspend fun post(path: String, body: JsonObject, token: String? = null): Answer {
+    private suspend fun post(path: String, body: JsonObject, token: String? = null): Answer = send("POST", path, body, token)
+
+    private suspend fun send(method: String, path: String, body: JsonObject, token: String?): Answer {
         if (!config.authEnabled) throw CloudException.NotConfigured()
         val request = Request.Builder().url(url(config.authUrl, path).build())
             .header("apikey", config.publishableKey)
             .apply { token?.let { header("Authorization", "Bearer $it") } }
-            .post(jsonBody(body)).build()
+            .method(method, jsonBody(body)).build()
         val answer = http.send(request)
         if (answer.ok) return answer
         if (answer.code >= 500) throw CloudException.Unavailable(answer.code)
@@ -115,6 +134,7 @@ class AuthClient(
         } catch (_: CloudException.Unreadable) {
             ErrorResponse()
         }
+        if (error.errorCode == "same_password") throw SamePassword()
         throw CloudException.Rejected(message(answer.code, error.errorCode ?: error.error))
     }
 
@@ -125,9 +145,14 @@ class AuthClient(
         "weak_password" -> "Password troppo debole: usa almeno 8 caratteri con lettere e numeri"
         "email_address_invalid", "validation_failed" -> "Controlla l'indirizzo email"
         "signup_disabled" -> "Le nuove registrazioni non sono attive"
-        "over_email_send_rate_limit", "over_request_rate_limit" -> "Troppi tentativi. Riprova fra qualche minuto"
+        "otp_expired" -> "Codice sbagliato o scaduto. Chiedine uno nuovo"
+        "email_address_not_authorized" -> "Il servizio non può ancora inviare email a questo indirizzo"
+        "over_email_send_rate_limit" -> "Troppe email inviate. Riprova fra un'ora"
+        "over_request_rate_limit" -> "Troppi tentativi. Riprova fra qualche minuto"
         else -> if (status == 429) "Troppi tentativi. Riprova fra qualche minuto" else "Accesso non riuscito. Riprova"
     }
+
+    private class SamePassword : Exception()
 
     @Serializable
     private data class TokenResponse(

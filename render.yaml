@@ -1,0 +1,16 @@
+# Backend su Render, piano gratuito. I valori con sync: false si inseriscono nel pannello e non stanno nel repository.
+services:
+  - type: web
+    name: grocery-planner-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass # si aggiorna solo se le verifiche passano
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false

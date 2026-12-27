@@ -10,6 +10,10 @@ keystore.properties
 *.pem
 google-services.json
 
+# Supabase CLI
+supabase/.temp/
+supabase/.branches/
+
 # Python
 __pycache__/
 *.py[cod]

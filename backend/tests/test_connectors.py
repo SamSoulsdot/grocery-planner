@@ -1,6 +1,7 @@
 """Ogni connettore è verificato separatamente. I luoghi e i prodotti qui sotto sono dati di prova."""
 
 import json
+import re
 import tomllib
 from datetime import date
 
@@ -167,4 +168,10 @@ def test_promo_state(promo, start, end, state):
 
 
 def test_version_is_consistent():
-    assert tomllib.loads((ROOT / "backend/pyproject.toml").read_text())["project"]["version"] == "0.1.0"
+    declared = {
+        "backend": tomllib.loads((ROOT / "backend/pyproject.toml").read_text())["project"]["version"],
+        "api": re.search(r'version="([\d.]+)"', (ROOT / "backend/app/main.py").read_text())[1],
+        "android": re.search(r'versionName = "([\d.]+)"', (ROOT / "android/app/build.gradle.kts").read_text())[1],
+        "novità": re.search(r"^## \[([\d.]+)\]", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.MULTILINE)[1],
+    }
+    assert len(set(declared.values())) == 1, declared

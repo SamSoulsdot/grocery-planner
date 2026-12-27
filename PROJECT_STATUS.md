@@ -1,6 +1,6 @@
 # Stato del progetto
 
-Aggiornato il 27 dicembre 2026. Versione 0.1.0.
+Aggiornato il 27 dicembre 2026. Versione 0.2.0.
 
 ## In sintesi
 
@@ -29,10 +29,10 @@ Ultima esecuzione completa: 27 dicembre 2026.
 | Suite | Superati | Falliti |
 |---|---|---|
 | Motore Android (`:core`) | 69 | 0 |
-| Client e sincronizzazione (`:cloud`) | 23 | 0 |
-| App su Robolectric: dati, account, sincronizzazione (MockK), percorsi completi (`:app`) | 30 | 0 |
+| Client e sincronizzazione (`:cloud`) | 25 | 0 |
+| App su Robolectric: dati, account, sincronizzazione (MockK), percorsi completi (`:app`) | 32 | 0 |
 | Backend con PostgreSQL reale | 225 | 0 |
-| End-to-end: client Android, FastAPI e PostgreSQL reali, accesso simulato | 3 | 0 |
+| End-to-end: client Android, FastAPI e PostgreSQL reali, accesso simulato | 4 | 0 |
 
 Altri controlli: Android Lint e ruff senza segnalazioni, `pip-audit` senza vulnerabilità note, nessun segreto trovato nel repository.
 
@@ -74,7 +74,7 @@ Non provati: telefoni fisici, Supabase reale, immagine Docker del backend (mai c
 | Che cosa manca | A che cosa serve | Chi può risolvere |
 |---|---|---|
 | Autorizzazione o listini di una o più catene | Prezzi, offerte e confronto reale fra supermercati | Titolare, con un accordo |
-| Progetto Supabase | Account e sincronizzazione fra telefoni | Titolare |
+| Password del database nei pannelli di GitHub e Render | Account e sincronizzazione fra telefoni | Titolare, vedi `docs/BACKEND_SETUP.md` |
 | Chiave di firma | APK definitivo e Play Store | Titolare |
 
 ## Limiti noti
@@ -88,7 +88,7 @@ Non provati: telefoni fisici, Supabase reale, immagine Docker del backend (mai c
 
 ## Prossimi passi
 
-1. Creare il progetto Supabase e ripetere la prova end-to-end con l'accesso reale.
+1. Collegare il progetto Supabase già creato e ripetere la prova end-to-end con l'accesso reale.
 2. Provare l'APK su due o tre telefoni.
 3. Scrivere alle catene, oppure a un fornitore di dati, per un listino autorizzato.
 4. Scegliere la licenza del codice.

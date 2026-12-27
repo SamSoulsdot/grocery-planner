@@ -62,6 +62,10 @@ class AccountManager(
 
     suspend fun resetPassword(email: String) = auth.resetPassword(email)
 
+    suspend fun changePassword(email: String, code: String, password: String) {
+        auth.changePassword(email, code, password)
+    }
+
     suspend fun signOut(deleteLocalData: Boolean) = syncing.withLock {
         auth.signOut()
         preferences.forgetSync()
