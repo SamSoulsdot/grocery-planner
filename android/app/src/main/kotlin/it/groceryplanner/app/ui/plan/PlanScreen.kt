@@ -191,7 +191,7 @@ private fun Summary(space: Workspace, budget: BudgetCheck?, viewModel: PlanViewM
     )
     space.averageNutrition?.let { Muted("In media a pasto: ${it.short()}") }
     if (space.otherCuisines > 0) Muted(
-        "${count(space.otherCuisines, "piatto viene", "piatti vengono")} da altre cucine, per non ripetere le ricette o per stare nel budget.",
+        "${count(space.otherCuisines, "piatto viene", "piatti vengono")} da cucine diverse da quelle che hai scelto.",
     )
     if (space.planEnded) Notice("Questa settimana è finita.", action = "Prepara la prossima", onAction = newWeek)
     if (budget != null && !budget.fits) {

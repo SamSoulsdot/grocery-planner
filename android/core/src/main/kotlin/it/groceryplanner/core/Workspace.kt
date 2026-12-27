@@ -126,13 +126,24 @@ class Workspace(val catalog: Catalog, val user: UserData, val records: List<Pric
         }
     }
 
-    /** Salva il profilo e adatta il piano: i vincoli nuovi valgono subito, i pasti ancora adatti restano. */
-    fun withProfile(new: Profile): PlanChange {
+    /** Cucine o obiettivi diversi: i pasti del piano restano adatti, ma sono stati scelti con altri gusti. */
+    fun tastesDiffer(new: Profile): Boolean =
+        plan != null && !planEnded && (new.cuisines != profile.cuisines || new.goals != profile.goals)
+
+    /**
+     * Salva il profilo e adatta il piano: i vincoli nuovi valgono subito, i pasti ancora adatti restano.
+     * Con [refresh] sceglie di nuovo tutte le ricette non bloccate e non ancora cucinate.
+     */
+    fun withProfile(new: Profile, refresh: Boolean = false): PlanChange {
         val old = user.profile ?: return PlanChange(user.copy(profile = new))
         val saved = user.copy(profile = new)
         val plan = plan ?: return PlanChange(saved)
         val affectsPlan = old.copy(cap = new.cap, preferredChain = new.preferredChain, otherChains = new.otherChains, weeklyBudgetCents = new.weeklyBudgetCents, travelCentsPerKm = new.travelCentsPerKm) != new
         if (!affectsPlan) return PlanChange(saved)
+        if (refresh) {
+            val change = saved.workspace().newPlan(plan.startDate)
+            if (change.noRecipes == null) return change.copy(replacedMeals = plan.replacedIn(checkNotNull(change.user.plan)))
+        }
         return adapt(saved, plan, old.people)
     }
 
@@ -143,8 +154,7 @@ class Workspace(val catalog: Catalog, val user: UserData, val records: List<Pric
         val planner = saved.workspace().planner
         return when (val result = planner.adapt(plan, previousPeople)) {
             is PlanResult.Ready -> PlanChange(
-                saved.copy(plan = result.plan),
-                replacedMeals = plan.meals.count { meal -> result.plan.meal(meal.slot).let { it != null && it.recipeId != meal.recipeId } },
+                saved.copy(plan = result.plan), replacedMeals = plan.replacedIn(result.plan),
             )
             is PlanResult.NoRecipes -> {
                 // Meglio un pasto vuoto di una ricetta non sicura.
@@ -154,6 +164,8 @@ class Workspace(val catalog: Catalog, val user: UserData, val records: List<Pric
             }
         }
     }
+
+    private fun MealPlan.replacedIn(new: MealPlan): Int = meals.count { meal -> new.meal(meal.slot).let { it != null && it.recipeId != meal.recipeId } }
 
     fun swap(slot: Slot, recipeId: String): UserData = user.copy(plan = planner.swap(checkNotNull(plan), slot, recipeId))
 

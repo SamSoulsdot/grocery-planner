@@ -5,12 +5,14 @@ import it.groceryplanner.core.TestData.richProfile
 import it.groceryplanner.core.TestData.today
 import it.groceryplanner.core.model.Allergen
 import it.groceryplanner.core.model.ChainId
+import it.groceryplanner.core.model.CuisineFamily
 import it.groceryplanner.core.model.Format
 import it.groceryplanner.core.model.MealType
 import it.groceryplanner.core.model.Pantry
 import it.groceryplanner.core.model.PantryItem
 import it.groceryplanner.core.model.Profile
 import it.groceryplanner.core.model.Slot
+import it.groceryplanner.core.model.family
 import it.groceryplanner.core.plan.BudgetAlternative
 import it.groceryplanner.core.price.PriceRecord
 import it.groceryplanner.core.price.PriceStatus
@@ -176,5 +178,25 @@ class WorkspaceTest {
         for ((text, value) in cases) assertEquals(value, Format.parseNumber(text), text)
         for (text in listOf("", "-3", "abc", "1e9", "1,2,3", "NaN")) assertNull(Format.parseNumber(text), text)
         assertEquals(1999, Format.parseEuro("19,99"))
+    }
+
+    @Test
+    fun `cambiando cucina il piano resta com'è oppure si rinnova, a scelta`() {
+        val before = planned()
+        val locked = before.plan!!.meals.first { catalog.recipes.getValue(it.recipeId!!).family != CuisineFamily.ITALIAN }
+        val space = space(before.toggleLock(locked.slot))
+        val italian = richProfile.copy(cuisines = setOf(CuisineFamily.ITALIAN))
+        assertTrue(space.tastesDiffer(italian))
+        assertFalse(space.tastesDiffer(richProfile.copy(weeklyBudgetCents = 9_000)))
+
+        assertEquals(space.plan, space.withProfile(italian).user.plan)
+
+        val change = space.withProfile(italian, refresh = true)
+        val renewed = space(change.user)
+        assertEquals(italian, renewed.profile)
+        assertEquals(locked.recipeId, renewed.plan!!.meal(locked.slot)!!.recipeId)
+        assertTrue(change.replacedMeals > 7, "${change.replacedMeals} pasti cambiati")
+        assertTrue(renewed.otherCuisines < space(space.withProfile(italian).user).otherCuisines)
+        assertEquals(1, renewed.otherCuisines)
     }
 }

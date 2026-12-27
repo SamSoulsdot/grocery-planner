@@ -8,7 +8,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e l
 
 - Più supermercati: si scelgono tutti quelli in cui si va, si confrontano e si decide dove comprare ogni prodotto. Dividere la spesa viene
   proposto solo se conviene anche contando il viaggio.
-- Cucine preferite, una o più: il piano parte da quelle.
+- Cucine preferite, una o più: il piano parte da quelle. Se cambiano a settimana iniziata, l'app chiede se rinnovare anche le ricette in corso.
 - Obiettivi: dieta bilanciata, più proteine, più fibre, più vitamine, più ferro, più calcio, meno grassi saturi. Si possono combinare.
 - Valori nutrizionali per porzione, stimati dai dati USDA, per le ricette con dosi abbastanza precise.
 - 104 ricette nuove, ora 199: 60 vengono da Wikibooks in italiano, le altre da Public Domain Recipes.

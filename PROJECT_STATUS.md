@@ -32,9 +32,9 @@ Ultima esecuzione completa: 27 dicembre 2026.
 
 | Suite | Superati | Falliti |
 |---|---|---|
-| Motore Android (`:core`) | 95 | 0 |
+| Motore Android (`:core`) | 96 | 0 |
 | Client e sincronizzazione (`:cloud`) | 28 | 0 |
-| App su Robolectric: dati, account, sincronizzazione (MockK), percorsi completi (`:app`) | 36 | 0 |
+| App su Robolectric: dati, account, sincronizzazione (MockK), percorsi completi (`:app`) | 37 | 0 |
 | Catalogo, valori nutrizionali, database e API Python con PostgreSQL reale | 303 | 0 |
 | End-to-end: client dell'app, PostgREST e PostgreSQL reali, accesso simulato (GitHub Actions) | 4 | 0 |
 | Le stesse prove sul progetto Supabase reale, con account usa e getta poi eliminati | 4 | 0 |

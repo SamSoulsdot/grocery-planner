@@ -40,6 +40,7 @@ import it.groceryplanner.core.model.Pantry
 import it.groceryplanner.core.model.NutritionGoal
 import it.groceryplanner.core.model.Profile
 import it.groceryplanner.core.model.Slot
+import it.groceryplanner.core.model.family
 import it.groceryplanner.core.search.search
 import java.io.File
 import kotlin.test.assertEquals
@@ -351,5 +352,28 @@ class AppFlowTest {
         shot("16-lista-caratteri-grandi")
         assertTrue(compose.onAllNodes(isToggleable()).fetchSemanticsNodes().isNotEmpty())
         compose.onNodeWithText("Aggiungi un prodotto").assertIsDisplayed()
+    }
+
+    @Test
+    fun `cambiando cucina e obiettivi l'app chiede se rinnovare la settimana`() {
+        prepared(Profile(cap = "20121", preferredChain = ChainId.LIDL, weeklyBudgetCents = 20_000))
+        val before = space
+        launch()
+        waitFor("Restano")
+        tab("Profilo")
+        waitFor("Cucine e obiettivi")
+        compose.onNodeWithText("Cucine e obiettivi").performClick()
+        waitFor("Cucine che ti piacciono")
+        compose.onNodeWithText("Italiana", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("Più fibre").performScrollTo().performClick()
+        compose.onNodeWithText("Salva").performClick()
+        waitFor("Cambio anche questa settimana?")
+        shot("26-rinnova")
+        assertEquals(before.user, space.user)
+        compose.onNodeWithText("Cambia le ricette").performClick()
+        until { space.profile.cuisines == setOf(CuisineFamily.ITALIAN) }
+        val families = space.plan!!.meals.map { space.catalog.recipes.getValue(it.recipeId!!).family }
+        assertEquals(List(14) { CuisineFamily.ITALIAN }, families)
+        assertTrue(space.averageNutrition!!.fiber > before.averageNutrition!!.fiber)
     }
 }

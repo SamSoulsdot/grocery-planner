@@ -91,6 +91,7 @@ class ProfileViewModel(
     val account: StateFlow<AccountState?> = account.state.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val userPrices: StateFlow<List<PriceRecord>> = prices.user.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    private var saving = false
     private val finished = MutableStateFlow(false)
     val saved: StateFlow<Boolean> = finished.asStateFlow()
 
@@ -98,11 +99,13 @@ class ProfileViewModel(
         viewModelScope.launch { preferences.setTheme(choice) }
     }
 
-    fun save(profile: Profile) {
+    fun save(profile: Profile, refreshPlan: Boolean = false) {
+        if (saving) return
+        saving = true
         viewModelScope.launch {
             val change = repository.change { space ->
                 val old = space.user.profile
-                val updated = space.withProfile(profile)
+                val updated = space.withProfile(profile, refreshPlan)
                 // I supermercati nuovi valgono subito anche per la spesa in corso.
                 val user = if (old?.chains != profile.chains) updated.user.copy(shopping = updated.user.shopping.copy(chain = null, places = updated.user.shopping.places.filterValues { it in profile.chains })) else updated.user
                 user to updated
@@ -194,6 +197,7 @@ fun EditProfileScreen(section: ProfileSection, onBack: () -> Unit, viewModel: Pr
     val original = space.user.profile ?: return Loading()
     var profile by remember { mutableStateOf(original) }
     var leaving by remember { mutableStateOf(false) }
+    var askPlan by remember { mutableStateOf(false) }
     val problem = profile.problems().firstOrNull()
     val leave = { if (profile == original) onBack() else leaving = true }
     LaunchedEffect(saved) { if (saved) onBack() }
@@ -203,7 +207,7 @@ fun EditProfileScreen(section: ProfileSection, onBack: () -> Unit, viewModel: Pr
         bottom = {
             Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = MARGIN, vertical = 12.dp)) {
                 if (problem != null) Text(problem, Modifier.padding(bottom = 8.dp), color = MaterialTheme.colorScheme.error)
-                Button({ viewModel.save(profile) }, Modifier.fillMaxWidth(), enabled = problem == null && profile != original) { Text("Salva") }
+                Button({ if (space.tastesDiffer(profile)) askPlan = true else viewModel.save(profile) }, Modifier.fillMaxWidth(), enabled = problem == null && profile != original) { Text("Salva") }
             }
         },
     ) { padding ->
@@ -220,6 +224,22 @@ fun EditProfileScreen(section: ProfileSection, onBack: () -> Unit, viewModel: Pr
             }
         }
     }
+    if (askPlan) AlertDialog(
+        { askPlan = false }, title = { Text("Cambio anche questa settimana?") },
+        text = { Text("Scelgo altre ricette secondo i nuovi gusti e aggiorno la lista. I pasti bloccati e quelli già cucinati restano.") },
+        confirmButton = {
+            TextButton({
+                askPlan = false
+                viewModel.save(profile, refreshPlan = true)
+            }) { Text("Cambia le ricette") }
+        },
+        dismissButton = {
+            TextButton({
+                askPlan = false
+                viewModel.save(profile)
+            }) { Text("Solo dalla prossima") }
+        },
+    )
     if (leaving) AlertDialog(
         { leaving = false }, title = { Text("Uscire senza salvare?") }, text = { Text("Le modifiche alle preferenze andranno perse.") },
         confirmButton = { TextButton(onBack) { Text("Esci") } }, dismissButton = { TextButton({ leaving = false }) { Text("Continua a modificare") } },
