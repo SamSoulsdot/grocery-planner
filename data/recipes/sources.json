@@ -1,0 +1,12 @@
+{
+  "public-domain-recipes": {
+    "name": "Public Domain Recipes",
+    "repository": "https://github.com/ronaldl29/public-domain-recipes",
+    "commit": "cf36838fc221e70331652ca145e9c193bfaaca52",
+    "recipe_url": "https://github.com/ronaldl29/public-domain-recipes/blob/cf36838fc221e70331652ca145e9c193bfaaca52/content/{slug}.md",
+    "license": "Unlicense (pubblico dominio)",
+    "license_url": "https://unlicense.org",
+    "retrieved_on": "2026-12-27",
+    "rights": "Contenuto rilasciato dagli autori nel pubblico dominio: uso, modifica e redistribuzione liberi anche a fini commerciali."
+  }
+}

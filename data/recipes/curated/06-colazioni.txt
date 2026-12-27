@@ -1,0 +1,247 @@
+@ granola
+t: Granola con frutta secca e sciroppo d'acero
+c: internazionale
+k: colazione
+i: fiocchi-avena | 3 cups oats
+i: olio-evo | 1/2 cup olive oil
+i: sciroppo-acero | 1/2 cup maple syrup
+i: mandorle | 1 cup chopped nuts
+i: chiodi-garofano | 1 tsp ground cloves
+i: cardamomo | 1 tsp ground cardamom
+i: frutta-secca-disidratata | 1 cup dried fruit
+s: Scalda il forno a 157 °C.
+s: Mescola avena, olio, sciroppo d'acero, mandorle tritate e spezie.
+s: Rivesti due teglie grandi con carta forno.
+s: Distribuisci il composto in uno strato sottile e inforna.
+s: Cuoci per 15 minuti, mescola, scambia le teglie e cuoci per altri 15 minuti.
+s: Mescola ancora e cuoci per altri 10 minuti. Sforna e lascia raffreddare senza mescolare, così si formano i grumi.
+s: Trita la frutta disidratata e uniscila. Servi per esempio con frutta fresca.
+
+@ overnight-oats
+t: Avena notturna con banana e burro di arachidi
+c: internazionale
+k: colazione
+r: 720 | refrigerator for at least 12 hours
+i: latte-intero | 3 cups milk
+i: banana | 3 bananas
+i: yogurt-bianco | 6 tbsp plain yogurt
+i: burro-arachidi | 9 tbsp peanut butter
+i: fiocchi-avena | 3 cups oats
+o: 9 eggs (optional) | facoltative
+s: Versa il latte nel frullatore.
+s: Aggiungi le banane a pezzi e frulla.
+s: Unisci lo yogurt e frulla.
+s: Unisci il burro di arachidi e frulla.
+s: Dividi il composto in 3 contenitori e aggiungi l'avena.
+s: Mescola bene ogni contenitore, così l'avena non fa grumi.
+s: Lascia in frigorifero per almeno 12 ore.
+
+@ french-toast
+t: French toast
+c: americana
+k: colazione
+i: uova | 2 Eggs
+i: latte-intero | 1/2 Cup of milk
+i: pane-cassetta | 5 Slices of bread
+i: burro | Butter
+o: Maple Syrup (Optional) | facoltativo
+s: Imburra una padella e scaldala a fuoco medio-basso.
+s: Rompi le uova in una ciotola, versa il latte e sbatti fino a ottenere un liquido omogeneo.
+s: Immergi il pane su entrambi i lati ed elimina il liquido in eccesso.
+s: Cuoci in padella finché entrambi i lati sono dorati.
+s: Ripeti con le altre fette, aggiungendo burro se serve.
+
+@ banana-pancakes
+t: Pancake alla banana
+c: americana
+k: colazione
+i: farina-00 | 1 cup flour (2.5 dl) | =130 | 2,5 dl di farina
+i: zucchero | 1 tablespoon sugar
+i: lievito-dolci | 2 teaspoon baking powder
+i: latte-intero | 1 cup milk (2.5 dl)
+i: uova | 1 egg
+i: banana | 2 very ripe bananas
+i: burro | Add some butter
+s: Mescola farina, zucchero, lievito e un pizzico di sale in una ciotola grande.
+s: Unisci latte e uovo e sbatti finché non ci sono grumi.
+s: Aggiungi le banane schiacciate e mescola bene.
+s: Sciogli un po' di burro in una padella a fuoco medio.
+s: Versa l'impasto. Quando in superficie compaiono le bollicine, dopo 2-5 minuti, gira e termina la cottura. Ripeti.
+
+@ oaty-pancakes
+t: Pancake con fiocchi d'avena
+c: neozelandese
+k: colazione
+i: latte-intero | 3⁄4 cup milk
+i: fiocchi-avena | 3⁄4 cup rolled oats
+i: uova | 1 egg
+i: sale | 1⁄2 teaspoon salt
+i: zucchero | 2-3 tablespoon sugar
+i: farina-00 | 1⁄2 cup flour
+i: lievito-dolci | 2 teaspoon baking powder
+i: bicarbonato | 2 teaspoon baking soda
+i: burro | 25g butter
+s: Versa il latte sull'avena e aggiungi gli altri ingredienti.
+s: Mescola con una forchetta quanto basta per amalgamare.
+s: Versa l'impasto a cucchiaiate su una piastra o padella calda e unta.
+s: Gira i pancake appena si formano e scoppiano le bollicine al centro. Il secondo lato è cotto quando il centro torna su se premuto.
+s: Servi impilati con un po' di burro.
+
+@ oatmeal-pancakes
+t: Pancake di farina d'avena e miele
+c: internazionale
+k: colazione
+i: uova | 2 eggs
+i: zucchero | 40g sugar
+i: miele | 20g honey
+i: latte-intero | 60ml milk
+i: farina-avena | 120g oat flour
+i: lievito-dolci | 1 tsp baking powder
+o: Raspberry jam (optional) | facoltativa
+s: Mescola uova, zucchero, miele e latte.
+s: In un'altra ciotola mescola farina d'avena e lievito.
+s: Unisci i due composti e lascia riposare per circa 15 minuti.
+s: Scalda la padella per 5 minuti a fuoco basso. Cuoci 1-1,5 minuti, gira quando compaiono le bollicine e cuoci per altri 45-60 secondi.
+
+@ swedish-pancakes
+t: Pancake svedesi
+c: svedese
+k: colazione
+i: uova | 3 Eggs
+i: sale | 1 tsp Salt
+i: zucchero | 1 tbsp Sugar
+i: farina-00 | 1 cup Flour
+i: latte-intero | 1 - 2/3 cups Milk | =400 | una tazza e due terzi
+i: burro | 6-8 tbsp Butter
+s: Sciogli il burro a fuoco medio-basso. Sbatti le uova in una ciotola grande e unisci sale, zucchero, latte e farina.
+s: Aggiungi il burro fuso mescolando.
+s: Versa circa 120 ml di impasto sulla piastra e inclinala per distribuirlo.
+s: Quando i bordi si rassodano staccali con una spatola.
+s: Cuoci il primo lato poco più di un minuto e il secondo circa la metà del tempo. Piega e servi.
+
+@ kropsua
+t: Kropsua, pancake finlandese al forno
+c: finlandese
+k: colazione
+i: burro | one stick of butter | =113 | un panetto americano
+i: uova | 2 Large eggs
+i: zucchero | 2 Tablespoons sugar
+i: sale | 1/2 Teaspoon salt
+i: latte-intero | 2 Cups whole milk
+i: farina-00 | 1 Cup all-purpose flour
+i: noce-moscata | 1/4 Teapsoon nutmeg
+i: sciroppo-acero | Maple syrup
+o: 1 Cup (stick) unsalted butter | l'elenco dice "1 tazza (panetto)", il procedimento usa un panetto: vale il procedimento
+s: Scalda il forno a 200 °C.
+s: Mescola farina, zucchero e sale.
+s: Aggiungi latte e uova e sbatti.
+s: Metti il burro in una teglia di vetro di circa 23x33 cm e scioglilo in forno per pochi minuti senza bruciarlo.
+s: Togli la teglia con i guanti da forno e versa l'impasto sul burro caldo.
+s: Cuoci per 40 minuti, finché è gonfio e ben dorato.
+s: Cospargi con la noce moscata.
+s: Taglia a quadrati e servi subito con lo sciroppo d'acero.
+
+@ two-ingredient-pancakes
+t: Pancake di banana e uova
+c: internazionale
+k: colazione
+i: banana | 2 large banana
+i: uova | 2 egg
+o: A few pinches of oats (optional) | facoltativi
+o: Dash of vanilla, nutmeg, cinnamon, and/or cloves (optional) | facoltativi
+o: Choice of berries or other addition like chocolate chips (optional) | facoltativi
+s: Sbatti le uova.
+s: Schiaccia le banane nelle uova. L'impasto può restare un po' grumoso.
+s: Cuoci in padella a fuoco medio.
+
+@ blueberry-smoothie
+t: Frullato di mirtilli e yogurt greco
+c: internazionale
+k: colazione
+i: mirtilli | 1 cup of blueberries
+i: latte-intero | 1 cup of whole milk
+i: yogurt-greco | 1/2 cup of whole greek yogurt
+o: a dab of raw, unfiltered honey (optional) | facoltativo
+o: oats/granola (optional) | facoltativi
+o: a drop or two of vanilla (optional) | facoltativa
+s: Metti tutto nel frullatore.
+s: Frulla per circa 10 secondi.
+
+@ blueberry-muffins
+t: Muffin ai mirtilli
+c: americana
+k: colazione
+i: farina-00 | 2 cups all-purpose flour
+i: zucchero | 1 cup granulated sugar
+i: lievito-dolci | 1 tablespoon baking powder
+i: sale | 1/2 teaspoon salt
+i: burro | 1/2 cup unsalted butter
+i: latte-intero | 1 cup milk
+i: uova | 2 large eggs
+i: estratto-vaniglia | 1 teaspoon vanilla extract
+i: mirtilli | 1 1/2 cups fresh blueberries
+s: Scalda il forno a 190 °C. Rivesti o ungi uno stampo da muffin.
+s: Mescola farina, zucchero, lievito e sale.
+s: In un'altra ciotola sbatti burro fuso, latte, uova e vaniglia.
+s: Versa i liquidi sugli ingredienti secchi e mescola appena.
+s: Incorpora i mirtilli con delicatezza.
+s: Riempi gli stampini per tre quarti.
+s: Cuoci per 20-25 minuti, finché uno stecchino esce pulito.
+s: Lascia riposare qualche minuto nello stampo, poi raffredda su una gratella.
+
+@ country-crisp-cereals
+t: Cereali croccanti di avena e nocciole
+c: britannica
+k: colazione
+i: fiocchi-avena | 270 g
+i: farina-riso | 20 g - 55mL
+i: zucchero | Sugar (100 g)
+i: nocciole | Crushed Hazelnuts (20 g)
+i: olio-semi | 60 g - 75 mL | =75 | 75 ml
+o: Water (50 g) | acqua di rubinetto
+o: Chocolate (70 g) (optional) | facoltativo
+o: Vanilla Extract (1/2 tsp) (optional) | facoltativo
+s: Scalda il forno a 120 °C e rivesti una teglia con carta forno.
+s: Sciogli lo zucchero in 50 g di acqua.
+s: Mescola farina di riso, avena e nocciole in una ciotola grande.
+s: Aggiungi lo sciroppo di zucchero e l'olio e mescola ancora.
+s: Stendi il composto sulla teglia in uno strato alto al massimo 2 cm.
+s: Cuoci finché è duro, circa 2 ore.
+s: Spezza il composto per ottenere i cereali.
+
+@ breakfast-wrap
+t: Wrap della colazione con uova, salsiccia e bacon
+c: britannica
+k: colazione
+i: salsiccia | 2 sausages
+i: bacon | 2 bacon rashers
+i: uova | 1 egg
+i: piadina-wrap | 2 wraps
+i: latte-intero | milk
+o: ketchup (optional) | facoltativo
+s: Taglia le salsicce a metà e friggile finché sono cotte anche all'interno.
+s: Friggi il bacon.
+s: Sbatti l'uovo con un goccio di latte.
+s: Cuoci il composto nel microonde per un minuto, mescola e ripeti altre due volte o finché l'uovo è pronto.
+s: Farcisci ogni wrap con salsiccia, bacon e metà dell'uovo.
+
+@ full-english-breakfast
+t: Colazione inglese completa
+c: britannica
+k: colazione
+i: salsiccia | 4 raw sausages
+i: bacon | 4 slices of bacon
+i: uova | 2 eggs
+i: fagioli-salsa | 200g
+i: pane-cassetta | 2 slices of bread
+i: pomodori | 1 large tomato | =160 | pomodoro grande
+i: funghi | 120g
+s: Scalda il forno a 250 °C.
+s: Pulisci i funghi e dividi il pomodoro a metà.
+s: Sbatti le uova.
+s: Cuoci le salsicce in forno per 15 minuti.
+s: Metti il bacon in una padella fredda e cuocilo a fuoco alto finché è croccante sui due lati. Scolalo su carta da cucina.
+s: Gira le salsicce e prosegui la cottura fino a mezz'ora in tutto.
+s: Strapazza le uova nella padella a fuoco medio. Quando si rapprendono spostale di lato e aggiungi pomodoro e funghi.
+s: Scalda i fagioli in un pentolino finché sobbollono.
+s: Tosta il pane e servi tutto nel piatto.

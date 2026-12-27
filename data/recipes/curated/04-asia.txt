@@ -1,0 +1,275 @@
+@ chicken-satay
+t: Satay di pollo con salsa di arachidi
+c: thailandese
+k: secondo
+r: 60 | marinade for at least an hour
+i: petto-pollo | 2 lbs boneless chicken breast
+i: salsa-ostriche | 1.5 tbsp oyster sauce
+i: curcuma | 1 tbsp ground tumeric
+i: zucchero | 2 tbsp sugar
+i: latte-cocco | 2 tbsp coconut milk
+i: burro-arachidi | 3 tbsp peanut butter
+i: pasta-curry-massaman | 1 tbsp massaman curry paste
+o: water to thin peanut sauce | acqua di rubinetto
+s: Taglia il pollo a strisce di circa 1 cm.
+s: Mescola il pollo con salsa di ostriche, curcuma, un cucchiaio di zucchero e latte di cocco. Lascia marinare per almeno un'ora.
+s: Se vuoi, infilza la carne su spiedini di legno.
+s: Griglia il pollo finché è completamente cotto.
+s: In un pentolino mescola burro di arachidi, un cucchiaio di zucchero e pasta di curry. Allunga con acqua fino a una salsa densa.
+s: Cuoci per 1-2 minuti mescolando e servi con il pollo.
+
+@ beef-and-broccoli
+t: Manzo e broccoli saltati
+c: cinese
+k: secondo
+i: manzo-fettine | 1/2 lb Beef
+i: olio-semi | 2 Tbsp Vegetable Oil
+i: zenzero | 1 Tbsp Ginger
+i: aglio | 2 cloves Garlic
+i: carote | 1 cup Carrots
+i: taccole | Snow Peas
+i: germogli-soia | Bean Sprouts
+i: broccoli | 1 cup Broccoli Pieces
+i: brodo-manzo | 1/2 cup Beef Bouillon
+i: amido-mais | 1 Tbsp Corn starch
+i: salsa-soia | 1 Tbsp Soy Sauce
+s: Scalda l'olio con zenzero e aglio, salta il manzo finché è rosolato e spostalo ai lati della padella.
+s: Aggiungi broccoli e carote, copri e cuoci finché sono appena croccanti. Unisci taccole e germogli.
+s: Metti le verdure in una ciotola. Aggiungi alla carne brodo, sale e pepe.
+s: Mescola amido, due cucchiai di acqua e salsa di soia e versali sulla carne per addensare.
+s: Rimetti le verdure e scalda. Servi con riso.
+
+@ hoisin-tofu-and-broccoli
+t: Tofu e broccoli in salsa hoisin
+c: cinese
+k: piatto_unico
+r: 30 | refrigerate for half an hour
+i: tofu | One block of firm tofu (400g
+i: broccoli | 300 grams stemless
+i: aglio | 2-4 cloves of garlic
+i: salsa-soia | 1/2 cup light soy sauce
+i: salsa-soia-scura | 1/2 teaspoon dark soy sauce
+i: zucchero | 2 tablespoons sugar
+i: aceto-riso | 2 tablespoons rice vinegar
+i: brodo-vegetale | 1/4 cup vegetable stock
+i: salsa-hoisin | 1 tablespoon Hoisin sauce
+i: amido-mais | 1/2 tablespoon cornstarch
+i: olio-sesamo | 1/2 tablespoon sesame oil
+i: olio-semi | 2.5 tablespoon peanut oil (any oil will do)
+o: 1 cup dark soy sauce | l'elenco della fonte riporta 1 tazza, il procedimento ne usa mezzo cucchiaino: vale il procedimento
+o: 2 tablespoons Shaoxing wine or dry cherry (optional) | facoltativo
+o: water | acqua di rubinetto
+o: 50-100g ginger, diced (optional) | facoltativo
+a: arachidi | la fonte ammette qualsiasi olio: si usa olio di semi di girasole
+s: Taglia il tofu a cubi di 2 cm.
+s: Mescola 60 ml di salsa di soia, mezzo cucchiaino di soia scura, zucchero e aceto di riso.
+s: Marina il tofu in frigorifero per mezz'ora.
+s: Mescola brodo, salsa di soia rimasta, olio di sesamo, amido e salsa hoisin finché l'amido si scioglie.
+s: Dividi i broccoli in cimette, tagliale a pezzi e lavale.
+s: Porta a bollore circa 80 ml di acqua in una padella ampia, aggiungi i broccoli, copri e cuoci per 2-3 minuti. Scola e metti da parte.
+s: Scalda due cucchiai di olio nella stessa padella e dora il tofu sui due lati.
+s: Aggiungi altro olio e l'aglio e mescola per meno di un minuto.
+s: Unisci la salsa e cuoci finché si addensa, poi aggiungi i broccoli e mescola.
+
+@ tofu-and-cashew-chow-mein
+t: Chow mein con tofu e anacardi
+c: cinese
+k: piatto_unico
+i: noodles-grano | 10 oz Precooked Thick Wheat Noodles
+i: salsa-soia | 3 Tbsp Soy Sauce
+i: salsa-ostriche | 2 Tbsp Oyster Sauce
+i: olio-sesamo | 2 tsp Sesame Oil
+i: olio-semi | 2 Tbsp Peanut Oil or other suitable frying oil
+i: tofu | 6 oz Firm Tofu
+i: carote | 1 Carrot
+i: broccoli | 2 cups Small Broccoli Florets
+i: aglio | 2 cloves Garlic
+i: zenzero | 2 tsp Ginger
+i: anacardi | 1/2 cup Roasted Cashews
+s: Ammorbidisci i noodles precotti in acqua calda per 2-3 minuti e scolali.
+s: Mescola salsa di soia, salsa di ostriche, olio di sesamo e due cucchiai di acqua.
+s: Scalda un wok a fuoco alto con l'olio e salta carota e broccoli per 2 minuti.
+s: Aggiungi il tofu e salta per 4 minuti.
+s: Unisci aglio e zenzero e salta per un minuto.
+s: Aggiungi i noodles, la salsa e gli anacardi e mescola finché tutto è caldo.
+
+@ spicy-kung-pao-style-chicken
+t: Pollo piccante in stile kung pao con riso
+c: cinese
+k: piatto_unico
+i: cosce-pollo | 4 Chicken Thighs
+i: riso-basmati | 3/4 cup Basmati Rice
+i: farina-00 | 4 Tbsp All-Purpose Flour
+i: peperoni | 2 small Sweet Peppers | =260 | peperoni piccoli
+i: sedano | 3 ribs Celery
+i: aglio | 2 cloves Garlic
+i: zenzero | 1 Tbsp Ginger
+i: cipollotto | 2 whole Green Onions
+i: salsa-peperoncino-aglio | 2 Tbsp Chili Garlic Sauce
+i: salsa-soia | 2 Tbsp Soy Sauce
+i: salsa-chili-dolce | 2 Tbsp Sweet Chili Sauce
+i: arachidi | 1/4 cup Peanuts
+i: olio-semi | Oil
+s: Scalda una casseruola a fuoco medio con mezzo cucchiaio di olio, zenzero e riso per 1 minuto. Aggiungi 300 ml di acqua, porta a bollore, copri e cuoci a fuoco basso per 12-14 minuti.
+s: Affetta il sedano. Mescola salsa di soia, salsa chili dolce, circa 80 ml di acqua e metà della salsa al peperoncino. In un'altra ciotola unisci farina, sale e pepe.
+s: Tosta le arachidi in padella asciutta per 4-5 minuti e mettile da parte. Nella stessa padella salta peperoni e sedano con mezzo cucchiaio di olio per 1 minuto.
+s: Asciuga il pollo, taglialo a pezzi e infarinalo bene. Cuocilo in olio a fuoco medio per 6-8 minuti, finché è dorato e cotto.
+s: Rimetti le verdure, aggiungi aglio e salsa e cuoci per 2-3 minuti finché si addensa.
+s: Mescola al riso metà dei cipollotti. Servi con pollo, verdure, salsa, arachidi e i cipollotti rimasti.
+
+@ japanese-noodle-soup
+t: Ramen casalingo con braciola di maiale
+c: giapponese
+k: zuppa
+i: brodo-pollo | 750ml Chicken stock
+i: maiale-braciole | 4 Pork chops
+i: miele | Set honey
+i: aglio | 3 Garlic cloves
+i: salsa-soia | Soy sauce
+i: salsa-worcester | Worcestershire sauce
+i: zenzero | Ginger, sliced
+i: spezie-cinque | Chinese 5 Spice | tt | dose non indicata
+i: noodles-uovo | 375g Ramen Noodles
+o: 1 Red Chilli, sliced and deseeded (Optional | facoltativo
+o: 100g Spinach (Optional) | facoltativi
+o: 4 Tbsp Sweetcorn (Optional) | facoltativo
+o: Sesame seeds (Optional) | facoltativi
+o: 4 Boiled Eggs (Optional) | facoltative
+o: 1 Sheet of Dried Nori (Optional) | facoltativa
+o: Spring Onion, chopped (Optional) | facoltativo
+s: Per il brodo metti in una pentola 700 ml di brodo di pollo, aglio, zenzero, salsa di soia, cinque spezie e 300 ml di acqua.
+s: Porta a bollore, poi sobbolli per circa 5 minuti.
+s: Regola con un pizzico di zucchero e altra salsa di soia.
+s: Cuoci in padella le braciole finché sono ben cotte.
+s: Lessa i noodles seguendo le indicazioni della confezione.
+s: Filtra il brodo e scaldalo di nuovo.
+s: Dividi i noodles in 4 ciotole, aggiungi la carne a fette e versa il brodo.
+
+@ fish-curry
+t: Curry di pesce al cocco
+c: thailandese
+k: secondo
+i: olio-semi | 3T neutral oil | =45 | "3T": tre cucchiai
+i: cipolla | 1 onion
+i: cipolla-rossa | 1 red onion
+i: aglio | 2 cloves of garlic
+i: zenzero | 4cm ginger | =20 | un pezzo di circa 4 cm
+i: peperoncino-fresco | 1 red pepper
+i: curry | 1t curry powder | =2.1 | "1t": un cucchiaino
+i: fagiolini | 250g green beans
+i: pomodori | 4 tomatoes
+i: brodo-pesce | 200ml fish broth
+i: latte-cocco | 200ml coconut milk
+i: merluzzo | 400g fish fillet
+s: Lessa i fagiolini per 10 minuti.
+s: Taglia cipolle, pomodori, aglio e pesce.
+s: Scalda l'olio in un wok e soffriggi cipolle e aglio.
+s: Aggiungi fagiolini, pomodori, brodo e spezie e cuoci per 6 minuti.
+s: Unisci latte di cocco, pesce e peperoncino intero e cuoci per altri 6 minuti.
+
+@ eggroll-in-a-bowl
+t: Involtino primavera nel piatto
+c: cinese
+k: piatto_unico
+i: macinato-tacchino | 1 pound ground turkey
+i: cavolo-cappuccio | 1 bag coleslaw mix | =400 | una busta da circa 14 once
+i: cipolla | 1 small onion | =100 | cipolla piccola
+i: aglio | 2-3 cloves of garlic
+i: zenzero | 1 tbsp fresh ginger
+i: salsa-hoisin | 1/4 cup Hoisin sauce
+i: salsa-soia | soy sauce
+i: olio-sesamo | sesame oil
+i: olio-semi | a few tablespoons of cooking oil | =30 | due cucchiai
+s: Grattugia lo zenzero e schiacciali con aglio e sale. Trita finemente la cipolla.
+s: Scalda l'olio e un cucchiaino di olio di sesamo in un wok. Cuoci il tacchino con un po' di salsa di soia finché non è più crudo.
+s: Aggiungi la cipolla e cuoci finché è trasparente e la carne è dorata. Unisci aglio e zenzero per circa 1 minuto.
+s: Aggiungi il cavolo e altra salsa di soia e cuoci finché si ammorbidisce appena. Unisci la salsa hoisin, assaggia e servi.
+
+@ pininyahang-manok
+t: Pininyahang manok, pollo filippino all'ananas
+c: filippina
+k: secondo
+i: pollo-intero | 1 lb chicken
+i: ananas-scatola | 1 cup pineapple chunks
+i: succo-ananas | 1 cup pineapple juice
+i: carote | 2 chopped carrots
+i: peperoni | 1 red bell pepper
+i: cipolla | 1 chopped onion
+i: aglio | 3 cloves garlic
+i: salsa-pesce | 2 tbsp fish sauce
+i: olio-semi | 2 tbsp cooking oil
+o: 1 cup evaporated milk (optional | facoltativo
+s: Scalda l'olio e soffriggi cipolla e aglio.
+s: Aggiungi il pollo e rosolalo leggermente.
+s: Versa la salsa di pesce e mescola per un minuto.
+s: Aggiungi il succo di ananas e sobbolli per 15-20 minuti, finché il pollo è tenero.
+s: Unisci carote e ananas e cuoci finché le verdure si ammorbidiscono.
+s: Aggiungi il peperone, regola di sale e pepe.
+s: Cuoci per altri 3-5 minuti e servi caldo, con riso.
+
+@ guobaorou
+t: Guobaorou, maiale croccante in agrodolce
+c: cinese
+k: secondo
+r: 30 | 30 min marinating
+i: maiale-lonza | 400g pork tenderloin or loin
+i: amido-mais | 250g potato starch or cornstarch
+i: carote | 1/2 carrot
+i: concentrato-pomodoro | 2 tbsp tomato paste
+i: zucchero | 2 tbsp sugar
+i: aceto-riso | 1 tbsp vinegar
+i: olio-semi | 1L oil (to fry)
+i: sale | 1/2 tsp salt
+s: Taglia il maiale a fettine sottili di circa 2x2 cm.
+s: Mescola l'amido con acqua fino a una pastella densa. Aggiungi la carne, massaggiala e lascia marinare per 30 minuti.
+s: Scalda l'olio e friggi il maiale poco alla volta finché è dorato e croccante. Scola su carta da cucina.
+s: Taglia la carota a julienne.
+s: Mescola due cucchiai di amido con circa 240 ml di acqua fredda.
+s: In una padella profonda scalda concentrato, zucchero e un goccio di acqua a fuoco alto finché sobbolle.
+s: Unisci aceto e amido sciolto e mescola finché si addensa un po'.
+s: Aggiungi il maiale fritto e la carota e cuoci finché la salsa aderisce.
+
+@ hakka-style-meatballs
+t: Polpette in stile hakka con riso e piselli
+c: cinese
+k: piatto_unico
+i: macinato-manzo | 1/2 lb Ground Beef
+i: panko | 1/4 cup Panko Breadcrumbs
+i: salsa-soia | 2 Tbsp Soy Sauce
+i: salsa-peperoncino-aglio | 4 tsp Chili Garlic Sauce
+i: zenzero | 1/2 oz Ginger
+i: peperoni | 2 medium Green Bell Peppers
+i: cipolla | 1 small Onion | =100 | cipolla piccola
+i: riso-basmati | 3/4 cup Basmati Rice
+i: piselli-surgelati | 2 oz Green Peas
+i: coriandolo | 1/2 cup Cilantro
+i: spezie-marocchine | 1 Tbsp Moroccan Spice Blend
+i: salsa-chili-dolce | 4 Tbsp Sweet Chili Sauce
+i: olio-semi | Oil
+s: Scalda il forno a 230 °C. Porta a bollore 300 ml di acqua con un pizzico di sale, aggiungi il riso, copri e cuoci a fuoco basso per 12-14 minuti. A metà cottura unisci i piselli.
+s: Mescola carne, panko, metà zenzero, un quarto della salsa di soia e un terzo delle spezie. Forma 9 polpette e cuocile in forno per 8-10 minuti, finché sono cotte.
+s: Taglia i peperoni e trita il coriandolo. Mescola salsa chili dolce, soia rimasta, 60 ml di acqua e salsa al peperoncino.
+s: Scalda un cucchiaio di olio in padella e cuoci cipolla e peperoni per 2-3 minuti. Unisci zenzero e spezie rimasti per 30 secondi.
+s: Aggiungi polpette e salsa e cuoci per 1 minuto, finché la salsa vela la carne.
+s: Unisci metà coriandolo al riso. Servi con polpette, verdure, salsa e il resto del coriandolo.
+
+@ grilled-mackerel-with-miso-soup-and-squash
+t: Sgombro in padella con zuppa di miso e zucchina
+c: giapponese
+k: piatto_unico
+i: sgombro | 2 Norwegian Mackerel Fillets
+i: sake | 1 tbsp Sake
+i: pasta-miso | 2 tbsp Miso paste
+i: cipolla | 1/2 Onion
+i: zucchine | 1 Summer Squash
+i: burro | 1 tbsp butter
+i: riso-jasmine | 1 cup Jasmine Rice
+o: Soy Sauce (optional) | facoltativa
+s: Bagna i filetti di sgombro con il sake e lasciali riposare coperti per 30 minuti.
+s: Taglia la cipolla a fette grandi.
+s: Metti in un pentolino circa 480 ml di acqua, la cipolla e il miso e mescola finché il miso si scioglie.
+s: Porta a bollore, cuoci per 10-15 minuti e poi tieni in caldo.
+s: Intanto sbuccia la zucchina e tagliala a mezzelune.
+s: Sciogli il burro in una padella ampia a fuoco medio-alto e cuoci la zucchina per 5-10 minuti, finché è dorata. Sala e pepa.
+s: Spostala da un lato, sala i filetti e cuocili circa 4 minuti per lato.
+s: Servi con il riso, lessato a parte, e la zuppa di miso.

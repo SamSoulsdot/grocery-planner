@@ -1,0 +1,6 @@
+{
+  "limone~succo": {"ingredient": "limone", "grams_per_ml": 2.67, "nota": "1 limone da 120 g rende circa 45 ml di succo"},
+  "lime~succo": {"ingredient": "lime", "grams_per_ml": 2.7, "nota": "1 lime da 70 g rende circa 26 ml di succo"},
+  "riso-comune~cotto": {"ingredient": "riso-comune", "grams_per_ml": 0.26, "nota": "1 tazza di riso cotto corrisponde a circa 62 g di riso crudo"},
+  "riso-integrale~cotto": {"ingredient": "riso-integrale", "grams_per_ml": 0.26, "nota": "1 tazza di riso cotto corrisponde a circa 62 g di riso crudo"}
+}

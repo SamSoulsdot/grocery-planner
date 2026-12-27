@@ -1,0 +1,365 @@
+@ lebanese-lentil-soup
+t: Zuppa libanese di lenticchie, bietole e limone
+c: libanese
+k: zuppa
+i: lenticchie-rosse | 3 cups red lentils
+i: cipolla-rossa | 1 large red onion | =200 | cipolla grande
+i: patate | 2 small Yukon gold potatoes | =260 | patate piccole
+i: zucchine | 1 medium zucchini
+i: bietole | 4 cups Swiss chard
+i: coriandolo | 1 bunch of cilantro
+i: limone~succo | ¼ cup of lemon juice
+i: cumino | 1 teaspoon cumin
+i: olio-evo | In a pan, sauté onions | tt | la fonte non indica il grasso di cottura
+o: 12 cups water | acqua di rubinetto
+s: Metti le lenticchie in una pentola con circa 2,9 litri di acqua e porta a bollore a fuoco medio.
+s: In padella soffriggi la cipolla per circa 5 minuti. Aggiungi le bietole e cuoci 2-3 minuti finché appassiscono.
+s: Dopo circa 8 minuti di cottura delle lenticchie unisci cipolla, bietole, patate e zucchina a dadini.
+s: Regola di sale e pepe.
+s: Abbassa la fiamma, copri e cuoci per circa 12 minuti, finché patate e lenticchie sono cotte.
+s: Aggiungi il coriandolo e cuoci per circa 5 minuti.
+s: Prima di servire unisci succo di limone e cumino.
+
+@ tabouleh
+t: Tabulè di bulgur
+c: libanese
+k: piatto_unico
+i: bulgur | 2 cups Cracked Wheat
+i: cetriolo | 1 Cucumber
+i: pomodori | 2 small Tomatoes | =180 | pomodori piccoli
+i: cipollotto | 1 bunch Green Onions | =120 | un mazzetto da circa 6 cipollotti
+i: menta | 1/2 cup Mint
+i: prezzemolo | 2 cup Parsley
+i: aglio | 1 clove Garlic
+i: limone~succo | 1/2 cup Lemon Juice
+i: olio-evo | 3/4 cup Olive Oil
+i: pepe-nero | 1 Tbsp Pepper
+i: sale | 2 tsp Salt
+o: 2 cups Very Hot Water | acqua di rubinetto
+s: Metti a bagno il bulgur in circa 480 ml di acqua molto calda finché l'assorbe, circa 30 minuti.
+s: Scola l'acqua in eccesso e strizza.
+s: Mescola bulgur, cetriolo, pomodori, cipollotti, menta, prezzemolo e aglio.
+s: Prepara il condimento con olio, succo di limone, sale e pepe e uniscilo all'insalata.
+s: Servi freddo o a temperatura ambiente.
+
+@ shakshouka
+t: Shakshuka
+c: mediorientale
+k: colazione
+i: pomodori | 5 small tomatoes | =450 | pomodori piccoli
+i: uova | 5 eggs
+i: cipolla | 1 peeled white onion
+i: erba-cipollina | some chives
+i: cumino | cumin
+i: paprika | powdered sweet pepper
+i: olio-evo | frying pan with oil
+s: Scotta i pomodori per pelarli più facilmente, poi tagliali a cubetti.
+s: Trita la cipolla e falla appassire in padella con l'olio.
+s: Aggiungi i pomodori e insaporisci con cumino, paprika e sale.
+s: Mescola e lascia addensare.
+s: Rompi le uova nella salsa e salale.
+s: Copri e cuoci finché le uova sono rapprese.
+s: Completa con l'erba cipollina.
+
+@ menemen
+t: Menemen, uova con peperoni e pomodori
+c: turca
+k: colazione
+i: peperoni | 4 green peppers
+i: pomodori | 4 tomatoes
+i: uova | 4 eggs
+i: cipolla | 2 onions
+i: burro | butter
+o: 1 tsp of thyme (optional) | facoltativo
+o: 1 tsp of paprika (optional) | facoltativa
+s: Scotta i pomodori un paio di minuti in acqua bollente, pelali e tagliali a pezzi.
+s: Taglia a pezzetti cipolle e peperoni.
+s: Sciogli il burro in padella e cuoci cipolle e peperoni con un po' di sale finché iniziano a dorare.
+s: Aggiungi i pomodori e schiacciali con un cucchiaio.
+s: Quando sono ridotti in salsa unisci le uova e mescola bene.
+s: Copri per 2-3 minuti, così le uova si cuociono anche in superficie.
+
+@ turkish-red-lentil-soup
+t: Zuppa turca di lenticchie rosse
+c: turca
+k: zuppa
+i: lenticchie-rosse | 1 cup Red Lentils
+i: olio-evo | 5 Tbsp Olive Oil
+i: paprika | 1 Tbsp Paprika
+i: peperoncino-secco | 1/2 Tbsp Red Paper Flakes
+i: cipolla | 1 large Onion | =200 | cipolla grande
+i: carote | 1 large Carrot | =110 | carota grande
+i: concentrato-pomodoro | 4 tsp Tomato Paste
+i: cumino | 2 tsp Cumin
+i: menta-secca | 1/2 tsp Dried Mint
+i: origano | 1/2 tsp Thyme or Oregano
+i: brodo-vegetale | 4 cup Vegetable Broth
+o: 4 cup Water | acqua di rubinetto
+s: Tieni da parte metà della paprika e del peperoncino.
+s: Controlla le lenticchie, sciacquale due o tre volte e scolale.
+s: In una pentola a fuoco medio-alto soffriggi la cipolla con due cucchiai di olio e un pizzico di sale per 3 minuti. Unisci la carota e cuoci altri 3 minuti.
+s: Aggiungi il concentrato e mescola per 1 minuto. Unisci cumino, menta, origano e le spezie non tenute da parte, poi lenticchie, circa 960 ml di acqua, brodo e sale. Porta a bollore.
+s: Abbassa a fuoco medio, copri a metà e cuoci per 15-20 minuti, finché le lenticchie si disfano e la carota è morbida.
+s: Intanto scalda l'olio rimasto in un pentolino con la paprika e il peperoncino tenuti da parte. Togli dal fuoco appena iniziano le bollicine.
+s: Frulla la zuppa fino alla consistenza desiderata e assaggia.
+s: Servi nelle ciotole con l'olio alla paprika.
+
+@ turkish-style-spiced-chicken
+t: Pollo speziato alla turca con riso e patate dolci
+c: turca
+k: piatto_unico
+i: petto-pollo | 2 Chicken Breasts
+i: spezie-turche | 1 Tbsp Turkish Spice Blend
+i: mandorle | 1 oz Almonds
+i: riso-basmati | 3/4 cup Basmati Rice
+i: patata-dolce | 12 oz Sweet Potato
+i: cipolla | 2 oz Onion
+i: yogurt-greco | 100 mL Greek Yogurt
+i: prezzemolo | 2 Tbsp Parsley
+i: limone | 1 Lemon
+i: sale-aglio | 1/2 tsp Garlic Salt
+i: brodo-pollo | 1 1/2 cup Chicken Broth
+i: zucchero | 1 tsp Sugar
+i: olio-evo | half the garlic salt, and a tablespoon of oil | =45 | un cucchiaio in tre passaggi
+s: Taglia le patate dolci a pezzi di circa 1 cm. Condiscile con metà cipolla, metà sale all'aglio e un cucchiaio di olio. Cuocile in forno sulla griglia centrale per 12-22 minuti, mescolando a metà.
+s: Intanto scalda una casseruola con un cucchiaio di olio e la cipolla rimasta per 1 minuto. Aggiungi brodo e riso, porta a bollore, copri e cuoci a fuoco basso per 12-14 minuti.
+s: Tosta le mandorle in padella asciutta per 2-3 minuti e mettile da parte.
+s: Asciuga il pollo e condiscilo con la miscela di spezie, il sale all'aglio rimasto e pepe. Rosolalo con un cucchiaio di olio per 1-2 minuti per lato, poi termina in forno per 10-12 minuti, finché è cotto.
+s: Grattugia la scorza e spremi metà limone. Mescola yogurt, metà prezzemolo, zucchero, scorza e succo, sale e pepe.
+s: Sgrana il riso, unisci mandorle e prezzemolo rimasto. Servi con patate dolci, pollo a fette, salsa allo yogurt e limone.
+
+@ egyptian-lentils
+t: Lenticchie all'egiziana con riso e pasta
+c: egiziana
+k: piatto_unico
+i: lenticchie | 1 cup Lentils
+i: pasta-corta | 1 cup Elbow Macaroni
+i: peperoncino-fresco | 2 Fresh Chili
+i: lime~succo | 2 Tbsp Lime Juice
+i: riso-comune | 1 1/2 cup Regular Rice
+i: olio-evo | 3 Tbsp Oil
+i: pomodori | 2 medium Tomatoes
+i: cipolla | 1 large Onion | =200 | cipolla grande
+s: Copri le lenticchie con almeno 2,5 cm di acqua, porta a bollore, abbassa la fiamma e cuoci coperto per circa 35 minuti. Scola in una ciotola capiente.
+s: Porta a bollore circa 720 ml di acqua, unisci il riso e cuoci a fuoco basso per 20 minuti. Sgranalo e aggiungilo alle lenticchie.
+s: Lessa la pasta in circa 2 litri di acqua e uniscila.
+s: Scalda un cucchiaio di olio e salta i peperoncini tritati per 2 minuti. Aggiungi i pomodori e circa 120 ml di acqua, sobbolli per 5 minuti, unisci il succo di lime e versa sulle lenticchie.
+s: Rosola la cipolla in due cucchiai di olio finché è scura e usala per completare il piatto.
+
+@ zaatar-chicken-bulgur-bowls
+t: Bowl di pollo allo za'atar con bulgur
+c: mediorientale
+k: piatto_unico
+i: petto-pollo | 4 chicken breasts
+i: bulgur | 1 cup bulghur wheat
+i: olive-verdi | 1 oz mixed olives
+i: spinaci | 4 oz baby spinach
+i: zaatar | 2 tbsp za'atar spice blend
+i: pomodori | 2 Roma tomatoes
+i: limone | 1 lemon
+i: feta | 1/2 cup feta cheese
+i: aglio | 2 garlic cloves
+i: aceto-vino-bianco | 2 tbsp white vinegar
+i: zucchero | 1 tsp sugar
+i: olio-evo | oil
+s: Scalda il forno a 230 °C. Porta a bollore circa 360 ml di acqua con un pizzico di sale. Taglia i pomodori a pezzetti, grattugia la scorza del limone e spremilo.
+s: Aggiungi aglio e bulgur all'acqua, togli dal fuoco, copri e lascia riposare 15 minuti.
+s: Asciuga il pollo e condiscilo con za'atar, sale e pepe. Rosolalo in padella con poco olio, poi termina in forno per 10-12 minuti, finché è cotto.
+s: Sbatti aceto, zucchero, succo e scorza di limone, un cucchiaino di olio e mezzo cucchiaino di sale.
+s: Sgrana il bulgur e unisci olive, spinaci, pomodori e metà del condimento.
+s: Affetta il pollo, disponilo sul bulgur, cospargi di feta e completa con il condimento rimasto.
+
+@ tajine
+t: Tajine tunisino di uova, pollo e prezzemolo
+c: tunisina
+k: secondo
+i: petto-pollo | 1 lb chicken breasts
+i: cipolla | 1 medium onion
+i: patate | 1 large potato | =250 | patata grande
+i: prezzemolo | 1.5 cups | =60 | circa 1,5 tazze di foglie poco pressate
+i: uova | 8 large eggs
+i: emmental | 6 oz cheese
+i: olio-evo | 2 tbsp olive oil
+i: cumino | 1 tsp cumin
+i: coriandolo-polvere | 1 tsp coriander
+i: curcuma | 1 tsp turmeric
+i: sale | 1 tsp salt
+i: paprika | 1/2 tsp paprika
+i: pepe-nero | 1/2 tsp black pepper
+i: carvi | 1/4 tsp caraway
+i: timo | 1/4 tsp thyme
+i: cannella | 1/4 tsp cinnamon
+o: 1 cup water | acqua di rubinetto
+s: Mescola tutte le spezie.
+s: Soffriggi la cipolla con circa un cucchiaio di olio in una padella ampia a fuoco medio.
+s: Condisci il pollo con metà delle spezie, uniscilo e rosolalo.
+s: Aggiungi patate e circa 240 ml di acqua. Cuoci senza coperchio finché le patate sono tenere e il liquido è quasi evaporato.
+s: Unisci il prezzemolo e lascia raffreddare.
+s: Scalda il forno a 180 °C e ungi una pirofila da circa 2 litri con l'olio rimasto.
+s: Sbatti le uova, unisci il formaggio, il composto di pollo e le spezie rimaste. Versa nella pirofila.
+s: Cuoci per 30-35 minuti, finché il centro è rappreso. Servi tiepido o a temperatura ambiente.
+
+@ butter-chicken-masala
+t: Butter chicken masala
+c: indiana
+k: secondo
+r: 60 | let marinate for an hour
+i: petto-pollo | Boneless Chicken 1/2lb
+i: burro | Butter Melted 2 tbsp
+i: cipolla | Onions 2 medium-sized
+i: pomodori | Tomato 2 medium-sized
+i: olio-semi | Oil 2 tbsp
+i: limone~succo | Lemon juice 1 tbsp
+i: aglio | Garlic cloves 3
+i: zenzero | Ginger 1tbsp
+i: garam-masala | Garam Masala/Chicken Masala 1 tbsp
+i: panna | Cream 4tbsp
+i: chili-polvere | Chilli Powder 1 tbsp
+i: curcuma | Turmeric powder 1/4 tbsp
+i: fieno-greco | Crushed fenugreek leaves 1/4 tbsp
+i: coriandolo | 1 small bunch of coriander leaves | =25 | mazzetto piccolo
+a: guscio | la pasta di anacardi è l'alternativa alla panna, non usata
+s: Mescola il pollo con sale, pepe, mezzo cucchiaio di pasta di zenzero e aglio, mezzo cucchiaio di peperoncino, curcuma e succo di limone. Lascia marinare per un'ora.
+s: Cuoci il pollo in forno a temperatura media per 5-10 minuti, finché è cotto per tre quarti.
+s: Scalda il burro in padella e cuoci le cipolle finché sono trasparenti.
+s: Unisci aglio e zenzero per un minuto, poi il garam masala per pochi secondi senza bruciarlo.
+s: Aggiungi i pomodori frullati, sale e peperoncino e sobbolli per circa 5 minuti, finché la salsa si addensa.
+s: Unisci pollo, panna e fieno greco e cuoci per altri 5-10 minuti, finché il pollo è cotto.
+s: Regola di sale e completa con il coriandolo. Servi con riso o naan.
+
+@ red-lentil-dahl
+t: Dahl di lenticchie rosse
+c: indiana
+k: zuppa
+i: olio-evo | 3 Tbsp Olive Oil
+i: cipolla | 1 medium Yellow Onion
+i: zenzero | 1 Tbsp Fresh Ginger
+i: aglio | 4 Garlic Cloves
+i: curry | 2 Tbsp Yellow Curry
+i: sale | 1 tsp Sea Salt
+i: lenticchie-rosse | 1 cup dried Red Lentils
+i: pomodori | 5 Plum Tomatoes
+i: limone | juice of 1 Lemon
+i: coriandolo | 1 cup Fresh Cilantro
+i: peperoncino-secco | Dried Red Chili's or cayenne pepper, to taste
+i: cannella | 1/4 tsp Ground Cinnamon
+o: 4 - 5 cups Water | acqua di rubinetto
+s: Scalda l'olio in una pentola e soffriggi la cipolla per 5 minuti.
+s: Aggiungi aglio e zenzero e cuoci altri 5 minuti.
+s: Unisci spezie e sale e cuoci altri 5 minuti.
+s: Versa circa un litro di acqua, aggiungi pomodori e lenticchie, porta a bollore e sobbolli per 20 minuti.
+s: Unisci succo di limone e coriandolo, allunga con acqua se serve e cuoci per altri 10 minuti o finché le lenticchie sono tenere.
+
+@ pineapple-lentil-curry
+t: Curry di lenticchie, ananas e cocco
+c: indiana
+k: piatto_unico
+i: lenticchie-rosse | 1 cup dried red lentils
+i: olio-evo | 1 tbsp olive oil
+i: cipolla | 1 onion
+i: aglio | 2 cloves garlic
+i: curry | 1 tbsp curry powder
+i: polpa-pomodoro | 1 can (14oz) diced tomatoes | =400 | una lattina
+i: ananas-scatola | 1 can pineapple chunks
+i: latte-cocco | 1 can coconut milk
+i: brodo-vegetale | 2 cups vegetable broth
+i: riso-basmati | cooked rice, for serving | =420 | dose non indicata dalla fonte: 70 g di riso crudo a porzione
+s: Scalda l'olio in una pentola capiente a fuoco medio.
+s: Soffriggi cipolla e aglio per circa 5 minuti.
+s: Unisci il curry e cuoci per circa 1 minuto.
+s: Aggiungi tutti gli altri ingredienti, tranne il riso, e mescola.
+s: Porta a bollore, copri e sobbolli per 25-30 minuti, mescolando ogni tanto, finché le lenticchie sono morbide.
+s: Regola di sale e pepe e servi sul riso.
+
+@ lenten-lentil-curry
+t: Curry semplice di lenticchie verdi e vermicelli
+c: indiana
+k: zuppa
+i: lenticchie | 200 g (7 oz) green lentils
+i: capelli-angelo | 50 g (1¾ oz) vermicelli
+i: curry | 1 tsp curry powder
+i: paprika | ½ tsp paprika powder
+i: cannella | ½ tsp cinnamon powder
+i: sommacco | ½ tsp ground sumac
+i: sale | 1½-2 tsp of salt
+i: pepe-nero | ground black pepper
+s: Sciacqua bene le lenticchie e scolale.
+s: Mettile in pentola con un litro di acqua.
+s: Porta a bollore e cuoci dolcemente per 15-20 minuti, poi scola.
+s: Aggiungi gli altri ingredienti, sale e un po' di pepe.
+s: Versa mezzo litro di acqua bollente.
+s: Sobbolli per circa 10 minuti.
+
+@ fall-vegetable-and-chickpea-curry
+t: Curry autunnale di verdure e ceci
+c: thailandese
+k: piatto_unico
+i: burro | 1 Tbsp Butter
+i: cipolla | 1 Onion
+i: pasta-curry-rosso | 2 Tbsp Thai Red Curry Paste
+i: zenzero | 1 Tbsp Ginger
+i: patata-dolce | 1 large Sweet Potato | =350 | patata dolce grande
+i: zucchine | 1 small Zucchini | =150 | zucchina piccola
+i: peperoni | 1 Red Pepper
+i: ceci-scatola | 28 oz can Chickpeas | =480 | lattina da 28 once, peso sgocciolato
+i: lime | 1 Lime
+i: farina-00 | 3 Tbsp Wheat Flour
+i: latte-intero | 1 1/2 cup Milk
+i: coriandolo | 1/2 cup Fresh Coriander
+s: Sciogli il burro in una padella ampia a fuoco medio-alto e cuoci la cipolla per 2 minuti. Unisci pasta di curry e zenzero e cuoci per 1 minuto.
+s: Aggiungi patata dolce, zucchina, peperone, sale e circa 120 ml di acqua. Cuoci coperto per 10 minuti. Unisci ceci, scorza e succo del lime e cuoci per 5 minuti, finché il liquido è evaporato.
+s: Sbatti la farina nel latte e versalo poco alla volta. Porta a leggero bollore mescolando e cuoci per 5 minuti.
+s: Completa con il coriandolo e regola di sale.
+
+@ coriander-chicken
+t: Pollo al coriandolo e yogurt
+c: indiana
+k: secondo
+i: petto-pollo | 500g boneless chicken breast
+i: yogurt-bianco | 250g fat free yoghurt
+i: coriandolo | 250g coriander leaves
+i: olio-semi | 3 tbsp of either mustard oil or sunflower oil
+i: zucchero | 1 tbsp sugar
+i: zenzero | 20g ginger
+i: aglio | 9/10 cloves of garlic | =50 | 10 spicchi
+i: cipolla | 2 medium onions
+i: peperoncino-fresco | 2/3 green chillies | =30 | 3 peperoncini
+i: garam-masala | 1 tbsp Garam Masala
+i: cardamomo | 2/3 Cardamom pods | =1 | 3 bacche
+i: alloro | 1 Bayleaf
+i: cannella | 1 Cinnamom stick
+o: Mustard oil / Sunflower oil | la dose è nel procedimento della fonte
+o: Sugar | la dose è nel procedimento della fonte
+o: Ginger | la dose è nel procedimento della fonte
+o: Garlic | la dose è nel procedimento della fonte
+o: Green chillies | la dose è nel procedimento della fonte
+o: Garam masala | la dose è nel procedimento della fonte
+s: Taglia il pollo a bocconcini.
+s: Frulla coriandolo, peperoncini, yogurt, zenzero, aglio e cipolle.
+s: Mescola metà della salsa con il pollo, il garam masala e sale. Lascia marinare per circa 30 minuti.
+s: Scalda l'olio in padella, aggiungi lo zucchero e cuoci finché si scioglie.
+s: Unisci cardamomo, cannella e alloro e cuoci per circa 1 minuto, poi abbassa a fuoco medio.
+s: Aggiungi il pollo e cuoci mescolando finché l'olio si separa.
+s: Versa la salsa rimasta e cuoci finché è densa. Servi con naan o riso.
+
+@ exotic-ginger-cumin-chicken
+t: Pollo allo zenzero e cumino con yogurt
+c: indiana
+k: secondo
+i: olio-semi | 1 Tbsp Vegetable Oil
+i: petto-pollo | 2 lbs Boneless Skinless Chicken
+i: aglio | 2 tsp Garlic
+i: cipolla | 1/2 cup Onion
+i: zenzero | 1 Tbsp Ginger Root
+i: cayenna | 1/2 tsp Cayenne Pepper
+i: cumino | 1 tsp Cumin
+i: curcuma | 1 tsp Turmeric
+i: brodo-pollo | 1/2 cup Chicken Stock
+i: polpa-pomodoro | 1 can (19oz) Stewed Tomatoes | =539 | 19 once
+i: concentrato-pomodoro | 2 Tbsp Tomato Paste
+i: zucchero | 1 tsp Sugar
+i: yogurt-bianco | 3/4 cup Low Fat Plain Yogurt
+s: Scalda due cucchiaini di olio in una casseruola a fuoco medio. Rosola metà del pollo per 3 minuti e mettilo da parte. Ripeti con il resto.
+s: Aggiungi l'olio rimasto, aglio, cipolla e zenzero e cuoci per 5 minuti mescolando. Unisci cayenna, cumino e curcuma per 1 minuto.
+s: Versa brodo, pomodori, concentrato e zucchero e rimetti il pollo. Porta a bollore e sobbolli per 5 minuti.
+s: Incorpora lo yogurt e cuoci per altri 2 minuti.

@@ -1,0 +1,43 @@
+[project]
+name = "grocery-planner-backend"
+version = "0.1.0"
+description = "API e sincronizzazione dati di Grocery Planner"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.169,<1",
+  "uvicorn[standard]>=0.58,<1",
+  "psycopg[binary,pool]>=3.3,<4",
+  "pydantic>=2.14,<3",
+  "pydantic-settings>=2.16,<3",
+  "httpx>=0.29,<1",
+  "pyjwt[crypto]>=2.15,<3",
+  "sentry-sdk>=3.1,<4",
+]
+
+[project.optional-dependencies]
+dev = ["httpx2", "pytest>=9.2", "pytest-cov>=7.1", "ruff>=0.17", "zstandard>=0.26", "pip-audit"]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["postgres: richiede PostgreSQL 16 in locale"]
+filterwarnings = ["error::DeprecationWarning:app"]
+
+[tool.ruff]
+line-length = 126
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E501"]
+"app/connectors/chains/*" = ["E501"]
+"app/catalog/allergens.py" = ["E501"]

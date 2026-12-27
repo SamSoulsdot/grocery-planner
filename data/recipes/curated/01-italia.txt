@@ -1,0 +1,294 @@
+@ aglio-e-olio
+t: Spaghetti aglio, olio e peperoncino
+c: italiana
+k: primo
+i: spaghetti | 1 pound (500g) spaghetti
+i: olio-evo | 1/2 cup (110g) extra virgin olive oil | =120 | 110 g di olio corrispondono a circa 120 ml
+i: aglio | 5-6 cloves of garlic
+i: peperoncino-secco | 1/4 tsp red pepper flakes
+i: prezzemolo | bunch of fresh parsley | =40 | un mazzetto
+s: Scalda una padella capiente a fuoco medio-alto e metti a cuocere la pasta.
+s: Affetta sottilmente o trita l'aglio e trita finemente il prezzemolo.
+s: Versa olio e aglio nella padella e cuoci dolcemente finché l'aglio è leggermente dorato.
+s: Unisci il peperoncino e abbassa la fiamma, così l'olio si insaporisce.
+s: Scola la pasta conservando circa una tazza di acqua di cottura.
+s: Trasferisci la pasta in padella con un po' di acqua di cottura e salta con energia finché il condimento si lega.
+s: All'ultimo aggiungi il prezzemolo e regola di sale.
+
+@ carbonara
+t: Spaghetti alla carbonara
+c: italiana
+k: primo
+i: spaghetti | Spaghetti: 320 g
+i: uova | Eggs: 5
+i: guanciale | 150 g | =150 | guanciale, come prima scelta della fonte
+i: pecorino-romano | (Pecorino or Parmigiano) around 35g
+i: pepe-nero | a dash of black pepper
+o: Pecorino Romano or Parmigiano-Reggiano | la dose è nel procedimento della fonte
+s: Rompi le uova e metti in una ciotola solo i tuorli. Aggiungi circa 35 g di formaggio grattugiato e, se vuoi, un po' di pepe nero.
+s: Porta a bollore una pentola d'acqua, salandola meno del solito. Cuoci la pasta un minuto meno del tempo indicato.
+s: Rosola il guanciale a fuoco medio-basso finché è croccante fuori ma ancora morbido dentro.
+s: Intanto sbatti i tuorli con una forchetta fino a renderli fluidi.
+s: Scola la pasta e versala nella ciotola con le uova. Se è troppo calda aspetta un minuto per non cuocerle. Mescola di continuo, poi unisci il guanciale e il suo grasso a piacere.
+s: Impiatta e completa con altro formaggio e pepe.
+
+@ cinque-pi
+t: Pasta alle cinque P
+c: italiana
+k: primo
+i: pasta-corta | pasta: 800g
+i: panna | Cream: 4dl
+i: concentrato-pomodoro | Tomato paste 2 TS | =30 | "2 TS" interpretato come 2 cucchiai
+i: parmigiano | Parmigiano (grated)
+i: prezzemolo | Parsley
+i: pepe-nero | parsley and pepper
+s: Metti a cuocere la pasta.
+s: Mescola la panna con il concentrato di pomodoro e porta a bollore.
+s: Abbassa la fiamma e aggiungi parmigiano grattugiato a piacere.
+s: Lascia cuocere a fuoco medio-basso finché la pasta è pronta.
+s: Aggiungi prezzemolo tritato e pepe, poi condisci la pasta o servi la salsa a parte con altro parmigiano.
+
+@ pasta-alla-norma
+t: Pasta alla Norma al forno
+c: italiana
+k: primo
+i: melanzane | 3 aubergines (900g)
+i: spaghetti | 300g spaghetti
+i: olio-evo | 100ml olive oil
+i: aglio | 5 garlic cloves
+i: peperoncino-secco | 1 tsp of dried chilli flakes
+i: polpa-pomodoro | 2 x 400g tinned chopped tomatoes
+i: origano | 1 teaspoon dried oregano
+i: zucchero | 1 teaspoon caster sugar
+i: basilico | Fresh basil
+i: sale | a good pinch of salt
+i: pepe-nero | black pepper
+s: Preriscalda il forno a 220 °C ventilato.
+s: Sbuccia le melanzane a strisce alternate e tagliale a fette di 1 cm.
+s: Condiscile con 75 ml di olio, sale e pepe, disponile su teglie con carta forno e cuocile per 30-35 minuti, finché sono ben scure.
+s: Intanto scalda due cucchiai di olio in padella, soffriggi aglio e peperoncino per 1 minuto senza bruciarli. Aggiungi pomodoro, origano, zucchero, sale e pepe e cuoci a fuoco medio-basso finché la salsa si addensa.
+s: Cuoci la pasta al dente e conserva un po' di acqua di cottura.
+s: Unisci le melanzane alla salsa, aggiungi gli spaghetti e mescola, allungando con acqua di cottura se serve. Completa con basilico fresco e servi subito.
+
+@ spaghetti-all-amatriciana
+t: Spaghetti all'amatriciana
+c: italiana
+k: primo
+i: pecorino-romano | Parmesan 1.5oz (40g)
+i: peperoncino-fresco | Fresh chili pepper
+i: olio-evo | 1/4 cup (40g) | =45 | 40 g di olio corrispondono a circa 45 ml
+i: guanciale | Bacon 3.5oz (100g)
+i: vino-bianco | White wine 1/4 cup (60g) | =60 | 60 g di vino corrispondono a circa 60 ml
+i: passata | Tomato passata 10oz (300g)
+i: spaghetti | similar long pasta 12oz (350g)
+o: (optional) Extra pecorino romano or parmesan | formaggio extra facoltativo
+s: Grattugia il pecorino e tienilo da parte. Trita il peperoncino.
+s: Taglia il guanciale a listarelle e rosolalo nell'olio con il peperoncino per circa 3 minuti a fuoco medio-alto.
+s: Sfuma con il vino e alza la fiamma finché l'alcol evapora.
+s: Metti a cuocere la pasta.
+s: Abbassa a fuoco medio, unisci la passata, un po' di sale e abbondante pepe. Cuoci per circa 15 minuti.
+s: Scola la pasta, aggiungi il sugo e il pecorino, mescola bene e servi subito.
+
+@ spaghetti-alla-puttanesca
+t: Spaghetti alla puttanesca
+c: italiana
+k: primo
+i: spaghetti | 320g italian spaghetti
+i: aglio | 2 garlic cloves
+i: capperi-sale | 10g salted capers
+i: acciughe-olio | 25g anchovies in oil
+i: pomodori-pelati | 800g peeled tomatoes
+i: prezzemolo | 1 bunch of parsley
+i: olive-gaeta | 100g Gaeta olives
+i: peperoncino-secco | 2 chopped chillies
+i: sale | A pinch of salt
+i: olio-evo | Pour the oil
+s: Dissala i capperi e tritali. Snocciola e schiaccia le olive. Lava e trita il prezzemolo.
+s: Metti a cuocere la pasta al dente.
+s: In una padella ampia scalda l'olio con l'aglio sbucciato e i peperoncini tritati.
+s: Aggiungi acciughe e capperi e cuoci a fuoco medio per 5 minuti, mescolando finché le acciughe si sciolgono.
+s: Unisci i pelati e cuoci per altri 10 minuti a fuoco medio.
+s: Togli l'aglio, aggiungi olive e prezzemolo.
+s: Scola gli spaghetti direttamente in padella e saltali per mezzo minuto.
+
+@ minestrone-soup
+t: Minestrone di verdure e fagioli
+c: italiana
+k: zuppa
+i: olio-evo | 2 tbsp olive oil
+i: cipolla | 1 white onion
+i: aglio | 4 garlic cloves
+i: sedano | 2 celery ribs
+i: carote | 1 large carrot | =110 | carota grande
+i: zucchine | 1 medium zuccini
+i: origano | 1 tsp oregano
+i: basilico-secco | 1 tsp dried basil
+i: brodo-pollo | 6 cups
+i: polpa-pomodoro | 1 28oz can of diced tomatoes | =794 | 28 once
+i: passata | 2 28oz cans of crushed tomatoes | =1588 | 2 lattine da 28 once
+i: fagioli-cannellini | 1 15oz can of cannellini beans | =240 | una lattina, peso sgocciolato
+i: pasta-corta | 1/2 cup elbow pasta
+i: prezzemolo | 2 tbsp parsley leaves
+i: parmigiano | 1/3 cup parmesan cheese
+s: Scalda l'olio in pentola e cuoci la cipolla per 3-4 minuti, finché è trasparente.
+s: Aggiungi l'aglio e cuoci per 30-45 secondi.
+s: Unisci sedano e carota e cuoci per 5-6 minuti, finché si ammorbidiscono.
+s: Aggiungi zucchina, basilico, origano, sale e pepe e cuoci per 2-3 minuti.
+s: Versa brodo, polpa e passata di pomodoro. Porta a bollore, poi abbassa la fiamma.
+s: Sobbolli per 10 minuti, aggiungi pasta e fagioli e cuoci per altri 10-15 minuti.
+s: Completa con il prezzemolo e servi con il parmigiano.
+
+@ mushroom-risotto
+t: Risotto ai funghi
+c: italiana
+k: primo
+i: olio-evo | Olive oil
+i: scalogno | 1 shallot
+i: aglio | 4 cloves of garlic
+i: funghi | 300g button or crimini mushrooms
+i: riso-risotto | 400g risotto rice
+i: vino-bianco | 1/2 cup white wine
+i: brodo-vegetale | Mushroom or chicken stock | =1200 | dose non indicata dalla fonte: 3 ml di brodo per grammo di riso, regola tecnica per i risotti
+i: burro | a couple tablespoons of cold butter | =28 | due cucchiai
+i: parmigiano | Grated Pecorino or Parmesan cheese
+o: Butter | la dose è nel procedimento della fonte
+s: Trita finemente scalogno e aglio e taglia i funghi a pezzi grandi.
+s: Scalda un po' d'olio in una padella ampia a fuoco medio-alto.
+s: Soffriggi scalogno e aglio, poi aggiungi i funghi con un pizzico di sale e cuocili per circa 10 minuti, finché sono ben dorati.
+s: Unisci il riso e tostalo per circa un minuto.
+s: Sfuma con il vino bianco. Quando l'alcol è evaporato aggiungi il brodo un mestolo alla volta, mescolando, per 20-30 minuti, finché il riso è cotto ma ancora al dente.
+s: Spegni, aggiungi burro freddo e formaggio grattugiato e manteca bene. Assaggia e servi.
+
+@ cannellini-bean-salad
+t: Insalata tiepida di cannellini con rucola e crudo
+c: italiana
+k: piatto_unico
+i: fagioli-cannellini | 1 can Cannellini beans
+i: aglio | 2 tbsp minced garlic
+i: cipolla | 1/2 onion
+i: paprika-affumicata | 1 tsp smoked paprika
+i: cumino | 1/2 tsp ground cumin
+i: polpa-pomodoro | 1 15 oz can diced tomatoes | =425 | 15 once
+i: prezzemolo-secco | 1 tbsp parsley flakes
+i: prosciutto-crudo | Prosciutto
+i: rucola | Arugula
+i: olio-evo | in olive oil
+s: Soffriggi aglio e cipolla nell'olio finché la cipolla è trasparente.
+s: Aggiungi il pomodoro, le spezie, sale e pepe. Cuoci per 3 minuti.
+s: Unisci i fagioli scolati e sciacquati, regola di sale e cuoci per altri 2 minuti.
+s: Servi sulla rucola e completa con pezzetti di prosciutto crudo.
+
+@ baked-pasta-with-broccoli
+t: Pasta al forno con broccoli e scamorza
+c: italiana
+k: primo
+i: pasta-corta | 500g pasta
+i: broccoli | 500g broccoli
+i: uova | 4 eggs
+i: scamorza | 200g scamorza cheese
+i: besciamella | 400g béchamel
+o: sage (optional) | facoltativa
+o: parmesan cheese (optional) | facoltativo
+s: Porta a bollore abbondante acqua salata e cuoci la pasta.
+s: Lessa broccoli e uova per 10 minuti.
+s: Intanto taglia la scamorza a dadini e prepara una teglia.
+s: Alterna strati di besciamella, pasta, broccoli e scamorza, con sale e pepe, fino a esaurire gli ingredienti.
+s: Cuoci in forno preriscaldato a 180 °C per 15-20 minuti.
+s: Termina con 5-10 minuti di grill.
+
+@ frittata
+t: Frittata al forno con peperoni e cipolla
+c: italiana
+k: secondo
+i: uova | 4-6 Eggs
+i: cipolla | 1/2 Onion
+i: peperoni | 1 Bell Pepper
+i: panna | 2 Tbsp Heavy Cream
+i: olio-evo | saute in an oven safe pan | tt | la fonte non indica il grasso di cottura
+o: Thinly sliced meat | carne facoltativa
+o: Shredded cheese of choice | formaggio facoltativo
+s: Taglia a dadini peperone e cipolla e saltali a fuoco medio in una padella adatta al forno.
+s: Accendi il grill del forno a bassa intensità.
+s: Sbatti le uova con la panna, sale e pepe.
+s: Versa il composto nella padella e mescola in modo uniforme.
+s: Cuoci finché le uova iniziano a rassodarsi e i bordi si staccano, poi passa in forno finché la frittata è completamente soda.
+s: Sforma e lascia intiepidire.
+
+@ spicy-sausage-pasta
+t: Penne con salsiccia piccante e vino rosso
+c: italiana
+k: primo
+i: cipolla-rossa | 2 red onions
+i: olio-evo | Olive oil
+i: salsiccia-piccante | 6 spicy Italian sausages
+i: rosmarino | 1 sprig rosemary
+i: peperoncino-fresco | 1 red chilli
+i: vino-rosso | approx. 250ml
+i: polpa-pomodoro | 2 x 400g tins chopped plum tomatoes
+i: pasta-corta | 300g pasta
+i: parmigiano | 50g parmesan
+i: panna | 300ml double cream
+s: Soffriggi le cipolle rosse con un filo d'olio in una padella profonda. Unisci la carne delle salsicce senza budello, il rosmarino e il peperoncino.
+s: Alza la fiamma e sgrana la carne. Quando è rosolata versa il vino rosso e fallo ridurre della metà. Aggiungi il pomodoro e cuoci senza coperchio per circa 30 minuti. Intanto cuoci la pasta.
+s: Grattugia il parmigiano. Scola la pasta e uniscila al sugo con parmigiano, panna e un po' di condimento.
+
+@ stuffed-vegetables
+t: Verdure gratinate al forno
+c: italiana
+k: secondo
+i: pomodori | 1 medium-sized tomato
+i: peperoni | 1 sweet pepper
+i: zucchine | 1 courgette
+i: melanzane | 1 elongated aubergine
+i: pangrattato | 100-150 g grated bread
+i: parmigiano | about 50 g grated Parmigiano cheese
+i: prezzemolo | parsley (fresh is best
+i: olio-evo | extra virgin olive oil
+o: salt (optional) | facoltativo
+s: Taglia tutte le verdure a metà per il lungo e togli semi e poca polpa da pomodoro e zucchina.
+s: Disponile su una teglia con carta forno e cospargi di prezzemolo e poco sale.
+s: Copri con abbondante pangrattato e parmigiano.
+s: Irrora con olio sufficiente a inumidire tutto il pangrattato, altrimenti non si compatta e può bruciare.
+s: Cuoci per circa 45 minuti in forno preriscaldato a 170 °C.
+
+@ winter-risotto
+t: Risotto d'inverno con spinaci, funghi e noci
+c: italiana
+k: primo
+i: riso-risotto | 3/4 cup Arborio Rice
+i: spinaci | 1 cup Baby Spinach
+i: aglio | 2 Garlic Cloves
+i: brodo-vegetale | 4 1/2 cup Vegetable Broth
+i: parmigiano | 1/4 cup Parmesan Cheese
+i: pomodorini | 1/2 lb Baby Tomatoes
+i: aceto-vino-bianco | 1 Tbsp White Wine Vinegar
+i: noci | 1/4 cup Walnuts
+i: porro | 1/2 cup Leek
+i: funghi | 1 cup Mushrooms
+i: burro | 3 Tbsp Unsalted Butter
+i: olio-evo | a tablespoon of oil | =15 | un cucchiaio
+s: Porta il brodo a leggero bollore. Trita l'aglio, spezzetta gli spinaci e affetta i funghi.
+s: Scalda una padella ampia, sciogli il burro e cuoci porro e funghi con un po' di sale per 2-3 minuti. Unisci riso, aglio e aceto e mescola per 1-2 minuti.
+s: Aggiungi una tazza di brodo e mescola finché è assorbito. Prosegui una tazza alla volta finché il riso è cremoso e tenero, 28-30 minuti.
+s: Intanto condisci i pomodorini con un cucchiaio di olio, sale e pepe e arrostiscili in forno per 10-11 minuti.
+s: Con l'ultimo brodo assorbito unisci parmigiano e spinaci e mescola per 3-4 minuti. Aggiungi i pomodorini.
+s: Dividi nei piatti e completa con le noci.
+
+@ shrimp-fettuccine-alfredo
+t: Fettuccine Alfredo con gamberi
+c: italoamericana
+k: primo
+i: formaggio-spalmabile | 1 8oz cream cheese | =227 | una confezione da 8 once
+i: gamberi | 1lb uncoocked peeled shrimp
+i: latte-intero | 1/3 cup milk
+i: parmigiano | 3/4 cup grated parmesan cheese
+i: burro | 2 tblsp butter
+i: aglio-polvere | 1 tsp garlic powder
+i: fettuccine-uovo | 9oz of fettuccine noodles
+s: Grattugia il parmigiano e sguscia i gamberi se necessario.
+s: Cuoci le fettuccine in acqua bollente.
+s: In una padella ampia metti burro, aglio in polvere e gamberi e cuoci a fuoco medio finché i gamberi sono cotti.
+s: Aggiungi il formaggio spalmabile a pezzi e mescola fino a ottenere una crema.
+s: Versa il latte e porta a leggero bollore.
+s: Unisci il parmigiano, mescola finché è sciolto e togli dal fuoco.
+s: Scola la pasta e servila con la salsa.

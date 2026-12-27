@@ -1,0 +1,539 @@
+@ spanish-tortilla
+t: Tortilla spagnola di patate
+c: spagnola
+k: secondo
+i: uova | 8 free-range eggs
+i: patate | 1 kg of potatoes
+i: cipolla | 1 white onion
+i: olio-evo | Extra virgin olive oil | =250 | "abbastanza per friggere tutte le patate": 250 ml per 1 kg, gran parte si scola e si riusa
+s: Sbuccia, sciacqua e asciuga le patate, poi tagliale a fette sottili e salale.
+s: Scalda in una padella antiaderente olio sufficiente per le patate.
+s: Cuoci le patate per circa 20 minuti a fuoco basso.
+s: Intanto sbatti le uova. Affetta finemente la cipolla e rosolala piano in un'altra padella con olio finché è appena dorata.
+s: Scola cipolla e patate dall'olio e uniscile alle uova.
+s: Lascia riposare almeno 5 minuti, mescolando delicatamente ogni tanto.
+s: Togli l'olio dalla padella e cuoci il composto a fuoco medio-alto per circa 5 minuti.
+s: Gira la tortilla con un piatto grande e cuoci l'altro lato per altri 5 minuti.
+
+@ lentejas
+t: Lenticchie alla spagnola
+c: spagnola
+k: zuppa
+r: 720 | soaked overnight
+i: carote | 1 carrot
+i: peperoni | 1 green bell pepper
+i: aglio | 4 garlic cloves
+i: cipolla | 1 large onion | =200 | cipolla grande
+i: lenticchie | 1 cup dry brown lentils
+i: pomodori | 2 plum tomatoes
+i: alloro | 1 bay leaf
+i: olio-evo | 1 tbsp extra-virgin olive oil
+i: paprika | 1/2 tsp of paprika
+o: 1/4 spicy chorizo (optional) | facoltativo
+o: 2 cups water | acqua di rubinetto
+s: Scalda l'olio in una pentola capiente a fuoco medio.
+s: Aggiungi cipolla, carota e peperone e cuoci per circa 5 minuti, finché si ammorbidiscono.
+s: Unisci aglio, pomodori e alloro e cuoci per circa 4 minuti.
+s: Aggiungi le lenticchie ammollate e scolate, la paprika e l'acqua, che deve superarle di circa 2,5 cm.
+s: Porta a bollore, abbassa la fiamma e sobbolli senza coperchio per 15-20 minuti, finché le lenticchie sono appena cotte.
+
+@ zarangollo
+t: Zarangollo di Murcia
+c: spagnola
+k: secondo
+i: cipolla | 1 White onion
+i: melanzane | 1 Eggplant
+i: olio-evo | Olive oil
+i: uova | crack open an egg on top | =1 | un uovo
+o: Egg (optional) | la dose è nel procedimento della fonte
+s: Taglia la cipolla a julienne e la melanzana a pezzi piccoli.
+s: Metti in una padella ampia e un po' profonda olio sufficiente a coprire appena le verdure.
+s: Cuoci a fuoco medio mescolando finché sono tenere, caramellate e traslucide.
+s: Alza brevemente la fiamma per renderle un po' croccanti.
+s: Spegni, rompi l'uovo sopra e lascialo cuocere con il calore residuo.
+
+@ paella
+t: Paella valenciana
+c: spagnola
+k: piatto_unico
+i: riso-bomba | 500 g of bomba rice
+i: pollo-intero | 1 free-range chicken
+i: coniglio | 500 g of rabbit
+i: fagiolini | 150 g of flat green beans
+i: fagioli-bianchi-spagna | 150 g of large white beans
+i: pomodori | 2 ripe tomatoes
+i: paprika | 1 tablespoon of sweet paprika
+i: zafferano | few saffron threads
+i: olio-evo | 5 tablespoons of extra virgin olive oil
+i: sale | Salt to taste
+o: 1.5 liters of water | acqua di rubinetto
+o: (Optional) 6 artichokes, chopped | facoltativi
+o: (Optional) 500 g of cleaned snails | facoltative
+s: Scalda l'olio nella paellera a fuoco medio-alto e rosola pollo e coniglio su tutti i lati.
+s: Aggiungi fagiolini e fagioli bianchi e saltali con la carne per qualche minuto.
+s: Unisci il pomodoro grattugiato e cuoci finché si restringe e l'olio si separa.
+s: Spolvera la paprika e mescola bene senza bruciarla.
+s: Versa l'acqua calda, porta a bollore e cuoci a fuoco medio per circa 20 minuti.
+s: Distribuisci il riso in modo uniforme, aggiungi lo zafferano e regola di sale.
+s: Cuoci a fuoco alto per 10 minuti senza mescolare, poi a fuoco medio-basso per altri 8-10 minuti, finché il riso ha assorbito il brodo.
+s: Togli dal fuoco e lascia riposare coperto con un panno per 5 minuti.
+
+@ ratatouille
+t: Ratatouille
+c: francese
+k: piatto_unico
+i: pomodori | 3 1/2 lbs Tomatoes
+i: melanzane | 1 1/2 lbs Eggplant
+i: zucchine | 1 lb Zucchini
+i: peperoni | 3 Bell Peppers
+i: cipolla | 2 lbs Onions
+i: aglio | 6 cloves Garlic
+i: erbe-provenza | Herbes de Provence
+i: olio-evo | Olive Oil
+i: sale | Salt
+i: pepe-nero | Pepper
+o: 140g Tomato Paste (optional | facoltativo se i pomodori sono saporiti
+s: Togli il picciolo ai pomodori, immergili 2 minuti in acqua bollente e spellali.
+s: Trita cipolle e aglio, taglia i peperoni a striscioline.
+s: In una pentola dal fondo spesso cuoci olio, cipolle, aglio e peperoni, coperti, per 20 minuti, mescolando spesso.
+s: Aggiungi pomodori ed erbe di Provenza e cuoci per altri 15 minuti.
+s: Taglia melanzane e zucchine a rondelle e uniscile.
+s: Cuoci per circa 30 minuti. Regola di sale e pepe.
+
+@ farci-tomatoes
+t: Pomodori ripieni di carne alla francese
+c: francese
+k: secondo
+i: pomodori | 2 tomatoes per person | =960 | 2 pomodori a testa per 4 porzioni
+i: macinato-manzo | 300g of ground beef meat
+i: cipolla | 1 or 2 onions | =300 | 2 cipolle
+i: prezzemolo | parsley, origan or cumin
+i: olio-evo | Olive oil
+i: gruyere | Gruyere cheese
+i: sale | Salt and pepper
+o: Butter (optional) | facoltativo
+s: Scalda il forno a 200 °C.
+s: Taglia la calotta ai pomodori e disponili in una teglia.
+s: Svuotali con un cucchiaio e raccogli l'interno in una ciotola.
+s: Mescola l'interno con carne, cipolla, prezzemolo, olio, formaggio, sale e pepe.
+s: Riempi i pomodori e copri con le calotte.
+s: Cuoci in forno per 40 minuti.
+
+@ croque-monsieur
+t: Croque-monsieur
+c: francese
+k: piatto_unico
+i: burro | 50g Butter
+i: farina-00 | 50g Flour
+i: latte-intero | 1 Liter of milk
+i: sale | Salt
+i: pepe-nero | Ground Pepper
+i: noce-moscata | Nutmeg
+i: pane-cassetta | 12 Slices of bread
+i: senape | 2 Tbsp of Mustard
+i: prosciutto-cotto | 12 very thin slices of ham
+i: emmental | 80g grated cheese
+s: Prepara la besciamella: sciogli il burro, aggiungi farina, sale, pepe e noce moscata e mescola.
+s: Versa il latte poco alla volta, mescolando con la frusta, finché si addensa.
+s: Accendi il forno a 180 °C e rivesti la teglia.
+s: Spalma 6 fette di pane con senape e besciamella, aggiungi il prosciutto piegato, parte del formaggio e altra besciamella. Copri con le altre 6 fette, uno strato sottile di besciamella e il formaggio rimasto.
+s: Cuoci in forno per circa 10 minuti.
+s: Se vuoi, termina con 3-4 minuti di grill.
+
+@ aelplermagronen
+t: Älplermagronen, maccheroni degli alpigiani
+c: svizzera
+k: piatto_unico
+i: pancetta-cubetti | ~150g (1/3 lb) bacon cubes
+i: cipolla | 3 onions
+i: patate | 400g (15 oz) potatoes
+i: latte-intero | 1 - 2L | =1500 | valore medio dell'intervallo 1-2 litri
+i: pasta-corta | 400g (15 oz) macaroni
+i: appenzeller | ~150g (1/3 lb) medium soft cheese
+o: a jar of apple sauce | accompagnamento a parte, dose non indicata
+s: Rosola la pancetta in una pentola grande.
+s: Taglia le cipolle a mezzi anelli e falle appassire nella stessa pentola.
+s: Sbuccia le patate e tagliale a cubetti di 1 cm.
+s: Quando le cipolle sono morbide unisci le patate.
+s: Copri con latte e cuoci per circa 10 minuti.
+s: Aggiungi la pasta e il latte rimasto fino a coprire tutto.
+s: Grattugia il formaggio e uniscilo uno o due minuti prima che la pasta sia pronta. Il composto si addensa raffreddandosi.
+s: Regola di sale e servi, secondo tradizione, con composta di mele.
+
+@ roesti
+t: Rösti con uova e piselli
+c: svizzera
+k: piatto_unico
+i: patate | ~800g (~1.5lb) potatoes
+i: carote | 2 carrots
+i: piselli-surgelati | 500g (~1lb) peas or spinach
+i: uova | 4 eggs
+i: cipolla | 2 onions
+i: burro | butter
+s: Grattugia le patate, crude o cotte e fredde, in fili grossi.
+s: Trita la prima cipolla e mescolala alle patate con il condimento.
+s: Scalda il burro in una padella ampia, aggiungi il composto a fuoco vivo e mescola per qualche minuto.
+s: Abbassa a fuoco medio-alto e forma un disco di 1-1,5 cm che riempia la padella. Aggiungi fiocchetti di burro lungo il bordo.
+s: Controlla la doratura dopo 5-10 minuti.
+s: Intanto trita l'altra cipolla e le carote e cuocile al vapore in padella con i piselli e poca acqua, coperte.
+s: Gira il rösti con l'aiuto di un piatto e termina la cottura a fuoco medio-basso.
+s: Friggi le uova e servile sul rösti con le verdure.
+
+@ zurich-sytle-meat-saute
+t: Sminuzzato alla zurighese
+c: svizzera
+k: secondo
+i: manzo-fettine | 600g	Beef
+i: funghi | 250g	Mushrooms
+i: cipolla | 1	Onion
+i: farina-00 | 1 tbsp Flour
+i: vino-bianco | 200ml	White whine
+i: panna | 200ml Cream
+i: prezzemolo | 1 tbsp chopped parsley
+i: burro | Fry the meat in butter
+s: Rosola la carne nel burro a fuoco alto finché inizia a rilasciare liquido, poi mettila da parte.
+s: Fai appassire la cipolla.
+s: Aggiungi i funghi, saltali, unisci la farina e mescola bene.
+s: Versa il vino bianco e lascia bollire qualche minuto.
+s: Aggiungi la panna e cuoci finché la salsa è cremosa.
+s: Rimetti la carne e scaldala. Completa con il prezzemolo.
+
+@ schnitzel
+t: Wiener Schnitzel
+c: austriaca
+k: secondo
+i: vitello-fettine | 4 veal cutlets (1 ~ 150g) | =600 | 4 fettine da circa 150 g
+i: uova | 2 eggs
+i: limone | 1 lemon
+i: farina-00 | 100g flour
+i: pangrattato | 150g bread crumbs
+i: burro | 100g butter
+i: sale | seasoned with salt
+i: paprika | and paprika
+s: Prepara tre ciotole: farina, uova sbattute, pangrattato con sale e paprika.
+s: Asciuga la carne e battila fino a 0,5 cm di spessore.
+s: Sala e pepa le fettine e passale nella farina, nelle uova e nel pangrattato.
+s: Sciogli il burro in una padella profonda senza farlo scurire.
+s: Friggi le fettine per circa 3 minuti per lato, finché sono dorate.
+s: Servi con uno spicchio di limone.
+
+@ tiroler-groestl
+t: Gröstl tirolese
+c: austriaca
+k: piatto_unico
+i: patate | 1 kg / 2 lbs potatoes
+i: cipolla-rossa | 2 red onions
+i: maiale-lonza | 500 g / 1 lbs porkchops
+i: bacon | 400 g / 14 ounce bacon
+i: uova | 5 eggs
+i: aglio | 3 cloves of garlic
+i: prezzemolo | chopped parsley
+i: cumino | Marjoram and cumin to taste
+i: burro | Fry potato wedges in butter
+s: Lessa le patate con la buccia.
+s: Trita cipolle e aglio. Taglia a dadini carne e bacon.
+s: Taglia le patate cotte a fette spesse e friggile nel burro.
+s: Aggiungi maiale e bacon e cuoci finché sono croccanti.
+s: Unisci gli altri ingredienti, tranne le uova.
+s: Friggi le uova a parte e servile sopra.
+
+@ kaiserschmarrn
+t: Kaiserschmarrn
+c: austriaca
+k: colazione
+i: farina-00 | 200g flour
+i: zucchero | 30g sugar
+i: uova | 4 eggs
+i: latte-intero | 300ml milk
+i: burro | 40g butter
+i: sale | pinch of salt
+o: 30g raisins (optional) | facoltativa
+s: Separa tuorli e albumi.
+s: Mescola tuorli, farina, zucchero, un pizzico di sale e latte fino a eliminare i grumi.
+s: Monta gli albumi a neve ferma e incorporali.
+s: Sciogli il burro in una padella a fuoco alto, versa l'impasto e cuoci su entrambi i lati.
+s: Passa la padella nel forno preriscaldato a 180 °C ventilato per circa 10 minuti, finché è leggermente dorato.
+s: Taglia a pezzetti con una spatola e cospargi con un po' di zucchero.
+
+@ colcannon-bake
+t: Colcannon gratinato
+c: irlandese
+k: piatto_unico
+i: patate | 3 Potatoes
+i: burro | 7 Tbsp Butter
+i: panna-acida | 1/2 cup Sour Cream
+i: uova | 1 Egg
+i: latte-intero | 1 Tbsp Milk
+i: cavolo-cappuccio | 3 cup Cabbage
+i: porro | 2 Leeks
+i: cipolla | 1 small Onion | =100 | cipolla piccola
+i: dado-pollo | 2 cubes Chicken Bouillon
+i: cheddar | 1/2 cup Cheddar Cheese
+s: Lessa le patate in acqua salata per circa 20 minuti. Scolale, falle asciugare e schiacciale con 6 cucchiai di burro, panna acida, uovo e latte.
+s: Scalda il forno a 175 °C e imburra una pirofila da circa 2 litri.
+s: Sciogli il burro rimasto e cuoci cavolo, porri e cipolla per 10 minuti, finché sono teneri.
+s: Sbriciola i dadi nelle verdure, mescola e unisci tutto alle patate. Versa nella pirofila.
+s: Cuoci per 40 minuti, cospargi di cheddar e inforna altri 10 minuti finché si scioglie.
+
+@ shepherds-pie
+t: Shepherd's pie
+c: britannica
+k: piatto_unico
+i: patate | 600 grams (g) of mealy/floury potatoes
+i: cipolla | 2 onions
+i: carote | 2 carrots
+i: olio-semi | 4 tablespoons (tbsp.) of oil
+i: agnello-macinato | 800 g of minced lamb
+i: piselli-surgelati | 100 g of frozen peas
+i: concentrato-pomodoro | 2 tbsp. of tomato paste/puree
+i: brodo-manzo | 300 milliliters (ml) beef stock
+i: paprika | 1 tbsp. of sweet or smoked paprika
+i: burro | 30 g of butter
+i: latte-intero | 200 ml of milk
+i: noce-moscata | pinch of nutmeg
+s: Sbuccia le patate, tagliale a cubi e lessale in acqua salata per 20 minuti. Taglia a cubetti cipolle e carote.
+s: Rosola la carne nell'olio finché è sgranata. Aggiungi cipolle, carote e piselli, poi concentrato e brodo. Insaporisci con paprika, pepe e sale.
+s: Scola le patate e schiacciale con il burro. Unisci latte e noce moscata fino a ottenere una crema.
+s: Preriscalda il forno a 200 °C. Imburra una pirofila, versa la carne, copri con il purè e cuoci per 30-40 minuti.
+
+@ stoemp
+t: Stoemp belga con carote e bacon
+c: belga
+k: piatto_unico
+i: patate | 500g potatoes
+i: carote | 300g carrots
+i: bacon | 100g bacon
+i: burro | 50g butter
+i: panna | 100ml heavy cream
+i: noce-moscata | 1/2 teaspoon ground nutmeg
+s: Taglia il bacon a pezzetti e rosolalo finché è ben colorito.
+s: Sbuccia le patate e tagliale a pezzi. Sbuccia e affetta le carote.
+s: Lessa patate e carote in acqua salata per 20-25 minuti.
+s: Scolale e schiacciale con una forchetta, lasciando la consistenza un po' grossolana.
+s: Unisci bacon, burro, panna, noce moscata, sale e pepe.
+
+@ greek-salad
+t: Insalata greca
+c: greca
+k: piatto_unico
+i: lattuga | 2 cup assorted Lettuce
+i: pomodori | 4 whole Tomatoes
+i: cetriolo | 1 whole Cucumber
+i: peperoni | 1 Bell Pepper
+i: cipolla | 1 small Onion | =100 | cipolla piccola
+i: olive-nere | 1/2 cup pitted Black Olives
+i: feta | 3/5 cup Feta Cheese
+i: olio-evo | 6 Tbsp Olive Oil
+i: aceto-vino-rosso | 1 tsp Red Wine Vinegar
+i: aglio | 1/2 tsp Fresh Garlic
+i: origano | 1/2 tsp Oregano
+i: aneto-secco | 1/2 tsp dill weed
+i: prezzemolo | 1/4 cup Parsley
+i: limone~succo | 2 Tbsp Lemon juice
+i: sale | Salt and freshly ground Black Pepper
+s: Riunisci in una ciotola lattuga, pomodori, cetriolo, cipolla, peperone e olive.
+s: Sbatti in una ciotolina olio, aceto, aglio, erbe, spezie e succo di limone.
+s: Versa il condimento sull'insalata.
+s: Cospargi di feta e servi.
+
+@ lemon-and-oregano-chicken-traybake
+t: Pollo al forno con limone e origano
+c: mediterranea
+k: piatto_unico
+i: cosce-pollo | 8 chicken thighs
+i: patate-novelle | 500g new potato
+i: pancetta-cubetti | 100g bacon lardon
+i: scalogno | 8 shallots
+i: origano-fresco | 5 oregano sprigs
+i: olio-evo | 2 tbsp olive oil
+i: limone | 2 lemons
+i: brodo-pollo | 200ml chicken stock
+i: vino-bianco | 100ml white wine
+s: Scalda il forno a 220 °C (200 °C ventilato). Taglia le patate a fette di 0,5-1 cm, condiscile con un cucchiaio di olio e sale e cuocile in teglia per 20 minuti, finché iniziano a dorare.
+s: Condisci le sovracosce. Taglia gli scalogni in 8 parti e i limoni in quarti. Aggiungi pollo, scalogni, limoni, origano e pancetta alle patate con un cucchiaio di olio e cuoci per altri 20 minuti.
+s: Versa brodo e vino bianco sulla teglia e cuoci per gli ultimi 20 minuti.
+
+@ chicken-paprikash
+t: Paprikash di pollo
+c: ungherese
+k: secondo
+i: cosce-pollo | 8 bone-in, skin-on chicken thighs
+i: sale | salt to taste
+i: pepe-nero | pepper to taste
+i: brodo-pollo | 2 cups chicken or beef broth
+i: olio-evo | 2 tablespoons olive oil
+i: cipolla | 2 medium sized onions
+i: aglio-polvere | 1 tablespoon powdered garlic
+i: concentrato-pomodoro | 3 tablespoons tomato paste
+i: paprika | 1/4 cup Hungarian paprika
+i: panna-acida | 1 cup sour cream
+o: 1 tablespoon cayenne pepper (optional) | facoltativo
+s: Asciuga le sovracosce e condiscile con sale e pepe.
+s: Scalda un po' di olio in una padella pesante e profonda a fuoco alto.
+s: Rosola il pollo dalla parte della pelle, 5 minuti per lato, e mettilo da parte.
+s: Nel grasso rimasto cuoci le cipolle finché sono dorate.
+s: Unisci aglio in polvere e concentrato di pomodoro e mescola per 5 minuti.
+s: Aggiungi la paprika e mescola un minuto, poi versa il brodo.
+s: Abbassa la fiamma, rimetti il pollo e cuoci coperto per 45-60 minuti.
+s: Controlla che il pollo sia tenero e regola di sale. Completa con la panna acida e servi con pane.
+
+@ beef-goulash
+t: Gulasch di manzo
+c: ungherese
+k: piatto_unico
+i: manzo-spezzatino | 500g beef
+i: patate | 300-400g potatoes
+i: carote | 1 carrot
+i: cipolla | 1 medium onion
+i: concentrato-pomodoro | 12 tablespoons tomato paste
+i: aglio | 3-4 garlic cloves
+i: alloro | 3-4 bay leaves
+i: curcuma | Curcuma
+i: paprika | Paprika
+i: origano | Oregano
+i: prezzemolo | Parsley
+i: carvi | Caraway
+i: farina-00 | dust with flour
+i: olio-semi | add some oil
+o: 500ml water | acqua di rubinetto
+o: Basil (optional) | facoltativo
+o: Cilantro (optional) | facoltativo
+o: 2-3 champignon mushrooms (optional) | facoltativi
+s: Scalda una padella con un po' di olio.
+s: Taglia le patate a pezzetti, friggile a fuoco medio e salale.
+s: Trita la cipolla. Taglia il manzo a pezzi e infarinalo.
+s: Dopo circa 15 minuti unisci cipolla e manzo alle patate e cuoci altri 10-15 minuti, finché tutto è dorato.
+s: Taglia la carota e trita il prezzemolo.
+s: Aggiungi l'acqua e tutti gli altri ingredienti, con sale, pepe e spezie a piacere.
+s: Copri e stufa a fuoco basso per 60-80 minuti.
+
+@ ukrainian-borscht
+t: Borscht ucraino
+c: ucraina
+k: zuppa
+i: barbabietola | 3 red beetroots
+i: olio-evo | 4 Tbsp extra virgin olive oil
+i: brodo-pollo | 8 cups chicken broth
+i: patate | 3 yukon potatoes
+i: carote | 2 carrots
+i: sedano | 2 celery ribs
+i: cipolla | 1 onion
+i: passata | 3 Tbsp tomato sauce
+i: panna-acida | 1 cup sour cream
+o: 1 red bell pepper (optional) | facoltativo
+o: 1 can white cannelini beans with their juice (optional) | facoltativi
+o: 2 bay leaves (optional) | facoltativo
+o: 1 pressed garlic clove (optional) | facoltativo
+o: fresh dill to taste (optional) | facoltativo
+s: Sbuccia e grattugia o affetta tutte le verdure. Tieni le patate in acqua fredda fino all'uso.
+s: Scalda due cucchiai di olio in una pentola grande a fuoco medio-alto.
+s: Cuoci le barbabietole grattugiate per 10 minuti, finché si ammorbidiscono.
+s: Versa il brodo e due tazze di acqua (circa 480 ml).
+s: Aggiungi patate e carote e cuoci per 10-15 minuti, finché sono tenere.
+s: Intanto scalda altri due cucchiai di olio in padella e soffriggi cipolla e sedano per 7-8 minuti.
+s: Unisci la salsa di pomodoro, cuoci per 30 secondi e trasferisci tutto nella zuppa.
+s: Sobbolli per altri 2-3 minuti e regola di sale. Servi con una cucchiaiata di panna acida.
+
+@ mushroom-stragonov
+t: Stroganoff di funghi con pasta
+c: russa
+k: primo
+i: fettuccine-uovo | 8 oz uncooked pasta
+i: funghi | 12 oz mushrooms
+i: aglio | 2 cloves of garlic
+i: cipolla | 1 small yellow onion | =100 | cipolla piccola
+i: burro | 2 Tbsp butter
+i: farina-00 | 1 Tbsp general purpose flour
+i: brodo-vegetale | 1 Cup vegetable broth
+i: senape-digione | 1 Tsp dijon mustard
+i: paprika-affumicata | 1 Tsp Smoked paprika
+i: creme-fraiche | 4 Tbsp creme fraiche
+i: prezzemolo | 2 Tbsp parsely
+s: Cuoci la pasta al dente in acqua salata.
+s: Mescola farina, senape, paprika affumicata, sale e pepe. Aggiungi il brodo e sbatti fino a eliminare i grumi.
+s: Sciogli il burro in padella a fuoco medio e cuoci la cipolla finché è morbida.
+s: Aggiungi i funghi e cuoci finché l'acqua evapora e sono leggermente dorati, circa 7 minuti.
+s: Unisci l'aglio e cuoci per 30 secondi.
+s: Versa il composto di farina e brodo e cuoci per circa 2 minuti, finché si addensa.
+s: Incorpora la crème fraîche, poi la pasta scolata. Servi subito con il prezzemolo.
+
+@ finnish-salmon-soup
+t: Zuppa finlandese di salmone (lohikeitto)
+c: finlandese
+k: zuppa
+i: salmone | 2 pcs salmon fillet
+i: porro | 1 leek
+i: burro | 1/4 cup butter
+i: patate | 5-7 potatoes
+i: carote | 1-2 carrots
+i: panna | 1 cup heavy cream
+i: sale | salt and pepper to taste
+i: aneto | dill to garnish
+o: 4 cups water or stock | si usa acqua di rubinetto
+s: Lava, pulisci e taglia a dadini tutte le verdure.
+s: Togli la pelle al salmone e taglialo a dadini.
+s: Sciogli il burro in pentola, aggiungi il porro e cuoci a fuoco medio-alto per circa 5 minuti.
+s: Aggiungi circa un litro di acqua e le altre verdure. Porta a bollore e cuoci per 10-15 minuti, finché le patate sono pronte.
+s: Unisci salmone e panna e cuoci per altri 5-10 minuti.
+s: Regola di sale e pepe e servi con l'aneto.
+
+@ potato-leek-soup
+t: Vellutata di patate e porri
+c: francese
+k: zuppa
+i: burro | 3 tablespoons unsalted butter
+i: porro | 2 large leeks | =500 | porri grandi
+i: brodo-vegetale | 1 quart chicken or veggie stock
+i: patate | 11 ounces peeled and sliced waxy potatoes
+i: alloro | 1 bay leaf
+i: panna | ¾ cup heavy cream
+i: pepe-nero | white pepper
+o: (optional) ½ teaspoon ground nutmeg | facoltativa
+o: (optional) ½ tablespoon dill weed | facoltativo
+s: Taglia a pezzi la parte bianca e verde chiaro dei porri ed elimina il verde scuro.
+s: Sciogli il burro a fuoco medio-basso, aggiungi porri e patate e mescola finché i porri appassiscono.
+s: Unisci brodo, alloro e pepe. Alza a fuoco medio-alto e sobbolli finché le patate sono tenere.
+s: Togli dal fuoco, elimina l'alloro e frulla fino alla consistenza desiderata.
+s: Incorpora la panna e regola di sale.
+
+@ autumn-soup
+t: Vellutata d'autunno con zucca e carote
+c: internazionale
+k: zuppa
+i: zucca | 1 Medium Squash
+i: patate | 3 Potatoes
+i: carote | 4 Carrots
+i: cipolla | 1 Small Onion | =100 | cipolla piccola
+i: dado-pollo | 1 Chicken Bouillon Cube
+i: latte-intero | 2 cups Milk
+i: sale | Salt
+i: pepe-nero | Pepper
+o: 1 cup Water | acqua di rubinetto
+s: Sbuccia e taglia a pezzi zucca, patate, carote e cipolla e mettile in una pentola adatta al forno.
+s: Aggiungi il dado e una tazza di acqua (circa 240 ml) e cuoci in forno a 175 °C finché le verdure sono morbide.
+s: Se c'è troppo liquido eliminane una parte.
+s: Frulla aggiungendo il latte.
+s: Regola di sale e pepe.
+
+@ fennel-beans-and-kale-soup
+t: Zuppa di finocchi, cannellini e cavolo nero
+c: internazionale
+k: zuppa
+i: olio-evo | ½ cup olive oil
+i: finocchio | 2 small fennel bulbs | =400 | finocchi piccoli
+i: cipolla | 2 small yellow onions | =200 | cipolle piccole
+i: rosmarino | 4 teaspoons minced fresh rosemary
+i: aglio | 10 cloves of garlic
+i: peperoncino-secco | ½-1 teaspoon red-pepper flakes
+i: cavolo-nero | 10-12 oz kale
+i: fagioli-cannellini | 4 cans cannellini beans
+i: brodo-pollo | 4 cups chicken broth
+i: limone~succo | 2 tablespoons lemon juice
+i: parmigiano | 6 tablespoons grated parmesan
+s: Scalda l'olio in una pentola capiente a fuoco medio.
+s: Aggiungi finocchi, cipolle e rosmarino e cuoci per 4-6 minuti, finché sono teneri.
+s: Unisci aglio e peperoncino e cuoci per 1 minuto.
+s: Aggiungi il cavolo nero una manciata alla volta, mescolando finché appassisce.
+s: Unisci fagioli, brodo e pepe nero.
+s: Porta a bollore, poi sobbolli per 6-8 minuti schiacciando parte dei fagioli.
+s: Togli dal fuoco e completa con succo di limone e parmigiano.

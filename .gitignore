@@ -1,0 +1,36 @@
+# Segreti e configurazioni locali: mai nel repository
+.env
+.env.*
+!.env.example
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+google-services.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Android e Gradle
+.gradle/
+.kotlin/
+build/
+!data/build/
+captures/
+*.apk
+*.aab
+*.hprof
+.cxx/
+.idea/
+*.iml
+
+.DS_Store

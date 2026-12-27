@@ -1,1 +1,1 @@
-# grocery-planner
+# Grocery

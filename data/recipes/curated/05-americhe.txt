@@ -1,0 +1,262 @@
+@ fajitas
+t: Fajitas di pollo con peperoni
+c: messicana
+k: secondo
+r: 120 | refrigerate for at least 2 hours
+i: lime~succo | 1/4 cup + 1/2 tsp Lime Juice | =167 | 62 ml di succo, circa 2-3 lime
+i: olio-evo | 3 Tbsp Olive Oil
+i: aglio | 4 cloves Garlic
+i: salsa-soia | 3 tsp Soy Sauce
+i: sale | 1 tsp Salt
+i: aroma-affumicato | 1/2 tsp Liquid Smoke
+i: cayenna | 1/2 tsp Cayenne Pepper
+i: pepe-nero | 1/4 tsp Black Pepper
+i: petto-pollo | 1 lb Chicken Breasts
+i: cipolla | 1 large Spanish Onion | =200 | cipolla grande
+i: peperoni | 1/2 each Green, Red, and Yellow Bell Pepper | =270 | mezzo peperone per colore, tre mezzi in tutto
+o: 2 Tbsp Water | acqua di rubinetto
+s: Mescola 60 ml di succo di lime, due cucchiai di olio, aglio, due cucchiaini di soia, sale, fumo liquido, cayenna e pepe. Aggiungi il pollo, copri e lascia in frigorifero per almeno 2 ore.
+s: Mescola due cucchiai di acqua con soia e lime rimasti, un pizzico di sale e pepe e tieni da parte.
+s: Griglia la carne a fuoco medio-alto per 4-5 minuti per lato, finché è completamente cotta.
+s: Tagliala a strisce sottili e tienila in caldo.
+s: Cuoci cipolla e peperoni nell'olio rimasto finché sono dorati, togli dal fuoco e bagna con il liquido tenuto da parte.
+s: Mescola carne e verdure. Puoi servirle con tortillas calde.
+
+@ mexican-meat-loaf
+t: Polpettone messicano con fagioli neri e mais
+c: messicana
+k: secondo
+i: macinato-manzo | 1 lb Lean Ground Beef
+i: fagioli-neri | 1 cup Black Beans
+i: salsa-messicana | 1 cup Salsa
+i: mais-surgelato | 1/2 cup Corn
+i: pangrattato | 1/2 cup Bread Crumbs
+i: olio-semi | Cooking Spray
+s: Mescola bene tutti gli ingredienti, usando solo tre quarti della salsa.
+s: Ungi uno stampo da plumcake e versa il composto.
+s: Cuoci in forno per 50-60 minuti e lascia riposare per 15 minuti. La fonte non indica la temperatura.
+s: Completa con la salsa rimasta.
+
+@ lenten-chili
+t: Chili vegetale di fagioli rossi
+c: messicana
+k: piatto_unico
+i: cipolla | 1 large onion | =200 | cipolla grande
+i: aglio | 3 cloves garlic
+i: fagioli-rossi | 4 15oz cans of kidney beans | =960 | quattro lattine, peso sgocciolato
+i: passata | 1 29oz large can tomato sauce | =822 | 29 once
+i: polpa-pomodoro | 1 15oz can diced tomatoes | =425 | 15 once
+i: mais-scatola | 1/2 can of sweet corn
+i: riso-comune~cotto | 1 cup cooked white or brown rice
+i: cumino | 1 tsp cumin
+i: paprika-affumicata | 1 tsp smoked paprika
+i: aglio-polvere | 1 tsp garlic powder
+i: cipolla-polvere | 1 tsp onion powder
+i: chili-polvere | 1 tbsp chili powder
+i: peperoncino-secco | 1 tbsp crushed red pepper
+i: olio-evo | 2-3 tbsp olive oil
+s: Trita cipolla e aglio.
+s: Scalda l'olio in una pentola alta a fuoco medio-basso.
+s: Cuoci la cipolla mescolando per 5-10 minuti, finché inizia a dorare.
+s: Unisci l'aglio e cuoci per 1-2 minuti.
+s: Aggiungi passata, polpa di pomodoro, mais, fagioli e riso già cotto. Alza a fuoco medio.
+s: Unisci le spezie una alla volta, assaggiando.
+s: Cuoci per 20-30 minuti mescolando ogni tanto. Lascia intiepidire e servi.
+
+@ bean-salad
+t: Insalata americana di fagioli
+c: americana
+k: piatto_unico
+r: 60 | Refrigerate for at least an hour
+i: olio-evo | 1/3 cup Salad Oil
+i: aceto-mele | 1/2 cup Cider Vinegar
+i: sale | 1 tsp Salt
+i: pepe-nero | 1/2 tsp Pepper
+i: zucchero | 1/4 cup Sugar
+i: semi-sedano | 1/2 tsp Celery Seed
+i: fagiolini-scatola | 1 can Cut Green Beans
+i: ceci-scatola | 1 can Cut Waxed Beans | =240 | i fagiolini gialli ("waxed beans") sono poco reperibili: la fonte indica i ceci come alternativa
+i: fagioli-rossi | 1 can Red Kidney Beans
+i: carote | 1 Carrot
+i: cipolla | 1 small Onion | =100 | cipolla piccola
+i: peperoni | 1 Bell Pepper
+s: Sbatti in un'insalatiera olio, aceto, sale, pepe, zucchero e semi di sedano.
+s: Scola i legumi e sciacquali in acqua fredda.
+s: Trita le verdure e uniscile al condimento. Aggiungi i legumi e mescola con delicatezza.
+s: Lascia in frigorifero per almeno un'ora, mescolando ogni tanto.
+
+@ gypsy-soup
+t: Zuppa di ceci e patate dolci
+c: americana
+k: zuppa
+i: olio-evo | 3 Tbsp Olive Oil
+i: cipolla | 2 cup Chopped Onion
+i: aglio | 2 cloves Chopped Garlic
+i: patata-dolce | 2 cup Sweet Potatoes
+i: sedano | 1/2 cup Chopped Celery
+i: pomodori | 1 cup Chopped Fresh Tomatoes
+i: peperoni | 3/4 cup Chopped Sweet Peppers
+i: ceci-scatola | 1-1/2 cup Cooked Chickpeas | =245 | una tazza e mezza
+i: brodo-vegetale | 3 cup Stock or Water
+i: paprika | 2 tsp Paprika
+i: curcuma | 1 tsp Turmeric
+i: basilico-secco | 1 tsp Basil
+i: sale | 1 tsp Salt
+i: cannella | dash Cinnamon
+i: cayenna | dash Cayenne
+i: alloro | 1 Bay Leaf
+i: tamari | 1 Tbsp Tamari Soy Sauce
+s: In una pentola capiente soffriggi nell'olio cipolla, aglio, sedano e patate dolci per circa cinque minuti.
+s: Unisci spezie e brodo, tranne il tamari. Copri e sobbolli per quindici minuti.
+s: Aggiungi le altre verdure, i ceci e il tamari.
+s: Sobbolli per altri 10 minuti circa, finché le verdure sono tenere come preferisci.
+
+@ shrimp-and-grits
+t: Shrimp and grits, gamberi con crema di mais
+c: americana
+k: piatto_unico
+i: gamberi | 2 lbs Large/Jumbo Shrimp
+i: bacon | 6 Slices of Bacon
+i: grits | 1 cup Un-Cooked Grits
+i: brodo-pollo | 3 cups Chicken Broth
+i: cheddar | 2 cups Shredded Cheddar Cheese
+i: burro | 3 tbsp Butter
+i: prezzemolo | 3 tbsp Chopped Fresh Parsley
+i: spezie-creole | 1 tbsp Creole / Cajun seasoning
+i: aglio | 2 Cloves of Garlic
+i: salsa-worcester | 2 tsp Worcestershire Sauce
+i: limone~succo | 1 tbsp Lemon Juice
+s: Rosola il bacon in padella. Intanto porta a bollore il brodo in una pentola.
+s: Versa la farina di mais nel brodo, mescola, copri e cuoci secondo le indicazioni della confezione.
+s: A cottura ultimata unisci burro, sale e pepe.
+s: Aggiungi il formaggio e mescola.
+s: Togli il bacon e conserva il grasso nella padella. Aggiungi i gamberi e cuocili a fuoco medio-alto.
+s: Unisci spezie creole, succo di limone, salsa Worcester e aglio.
+s: Cuoci i gamberi finché sono bianchi su entrambi i lati, 5-7 minuti in tutto.
+s: Servi gamberi e bacon sulla crema di mais e completa con il prezzemolo.
+
+@ tuna-salad
+t: Insalata di tonno
+c: americana
+k: secondo
+i: tonno-scatola | 1 (7 oz) can white tuna | =200 | una lattina da 7 once
+i: maionese | 6 tablespoons mayonnaise
+i: relish-cetrioli | 1 tablespoons sweet pickle relish
+o: A pinch of garlic powder (optional) | facoltativo
+o: 2 tablespoons white vinegar or lemon juice (optional) | facoltativo
+o: 1 cup shredded cheese (optional) | facoltativo
+o: 1 chopped hard-boiled egg (optional) | facoltativo
+s: Mescola in una ciotola tonno sgocciolato, maionese e cetriolini.
+s: Condisci con sale e pepe a piacere.
+
+@ newfoundland-cod-chowder
+t: Zuppa di merluzzo di Terranova
+c: canadese
+k: zuppa
+i: bacon | 4 Slices Bacon
+i: cipolla | 2 Onions
+i: santoreggia | 1 tsp Savoury
+i: patate | 6 Potatoes
+i: carote | 3 Carrots
+i: merluzzo | 1 1/2 lbs Cod Fillets
+i: latte-evaporato | 1 can Evaporated Milk
+i: prezzemolo | 2 Tbsp Fresh Parsley
+i: pepe-nero | white pepper
+s: In una casseruola pesante cuoci il bacon a fuoco medio-alto per circa 10 minuti, finché è croccante. Tritalo e mettilo da parte.
+s: Tieni solo un cucchiaio di grasso. Aggiungi cipolle e santoreggia e cuoci per 5 minuti.
+s: Aggiungi patate, carote, acqua e sale. Porta a bollore, copri e sobbolli per circa 20 minuti.
+s: Taglia il merluzzo a pezzi di 2-3 cm, uniscilo alle verdure e cuoci per circa 5 minuti, finché si sfalda.
+s: Aggiungi latte e pepe bianco e scalda. Completa con bacon e prezzemolo.
+
+@ spinach-rice-casserole
+t: Sformato di riso integrale e spinaci
+c: americana
+k: piatto_unico
+i: riso-integrale~cotto | 4 cups Brown Rice, cooked
+i: spinaci | 2 lbs raw Spinach
+i: cipolla | 1 cup Onion
+i: aglio | 2 cloves Garlic
+i: burro | 3 Tbsp Butter
+i: uova | 4 Eggs
+i: latte-intero | 1 cup Milk
+i: cheddar | 1 1/2 cups Cheddar
+i: prezzemolo | 1/4 cup Parsley
+i: tamari | 2 Tbsp Tamari
+i: sale | 1/2 tsp Salt
+i: semi-girasole | 1/4 cup Sunflower Seeds
+i: noce-moscata | A few dashes each - Nutmeg
+i: cayenna | Cayenne
+i: paprika | Paprika
+s: Soffriggi cipolla e aglio con il sale nel burro. Quando sono morbidi unisci gli spinaci e cuoci per 2 minuti.
+s: Mescola con tutti gli altri ingredienti, compreso il riso già cotto, tranne semi di girasole e paprika.
+s: Versa in una pirofila imburrata e cospargi di semi di girasole e paprika.
+s: Cuoci coperto in forno a 175 °C per 35 minuti.
+
+@ honey-sriracha-chicken-thighs
+t: Sovracosce di pollo con miele e sriracha
+c: americana
+k: secondo
+i: cosce-pollo | 5-6 bone-in, skin-on chicken thighs
+i: olio-evo | 1 tablespoon olive oil
+i: miele | 1/3 cup honey
+i: sriracha | 2 tablespoons sriracha hot sauce
+i: sale | 1/2 teaspoon kosher salt
+i: pepe-nero | 1/2 teaspoon black pepper
+o: Sesame seeds as a garnish (optional) | facoltativi
+s: Scalda il forno a 175 °C.
+s: Ungi le sovracosce e condiscile con sale e pepe.
+s: Mettile in una padella fredda con la pelle verso il basso e cuoci per 15 minuti a fuoco medio-basso, senza muoverle.
+s: Mescola miele e sriracha.
+s: Gira il pollo e cuoci per altri 10 minuti.
+s: Trasferisci in teglia e copri il pollo con la salsa su entrambi i lati.
+s: Cuoci in forno per 15 minuti.
+s: Controlla la cottura: al cuore deve raggiungere 74 °C.
+s: Se vuoi, spennella con altra salsa e inforna per altri 5 minuti. Lascia riposare qualche minuto prima di servire.
+
+@ dominican-spaghetti
+t: Spaghetti alla dominicana
+c: dominicana
+k: primo
+i: spaghetti | 1 box Spaghetti | =454 | una confezione da 1 libbra
+i: cipolla | 1 Onion minced
+i: peperoni | 1 Green Pepper minced
+i: aglio | 2 Garlic cloves minced
+i: dado-pollo | 1 tbsp Chicken Bouillon Cube
+i: sazon | 1 tbsp sazón
+i: concentrato-pomodoro | 1 tbsp Tomato Paste
+i: passata | 1 cup Tomato Sauce
+i: burro | 1 tbsp Butter
+i: latte-evaporato | ¼ cup Evaporated Milk
+i: olive-verdi | 2 tbsp Green Olives
+i: zucchero | 1 tsp Sugar
+i: olio-semi | Sauté onions, peppers, and garlic until soft | tt | la fonte non indica il grasso di cottura
+o: 1 cup Starchy Pasta Water | acqua di cottura della pasta
+s: Lessa gli spaghetti e conserva una tazza di acqua di cottura.
+s: In un'altra padella soffriggi cipolla, peperone e aglio finché sono morbidi.
+s: Aggiungi condimenti e pepe nero a piacere e mescola.
+s: Unisci concentrato, passata e acqua di cottura e sobbolli per 5 minuti.
+s: Aggiungi latte evaporato, burro, zucchero e olive.
+s: Assaggia e scalda alla temperatura desiderata.
+s: Unisci gli spaghetti e mescola.
+
+@ smoked-salmon-pasta-primavera
+t: Linguine primavera con salmone affumicato
+c: americana
+k: primo
+i: linguine | 12 oz Linguine
+i: asparagi | 1/2 lb Asparagus
+i: fagiolini | 1/4 lb Green Beans
+i: taccole | 1 cup Sugar Snap Peas
+i: piselli-surgelati | 1/2 cup Frozen Edamame or Peas
+i: burro | 1 Tbsp Butter
+i: cipolla | 1 small Onion | =100 | cipolla piccola
+i: aglio | 2 cloves Garlic
+i: farina-00 | 3 Tbsp All-Purpose Flour
+i: latte-intero | 2 1/2 cup Milk
+i: salmone-affumicato | 1/3 lb Smoked Salmon
+i: menta | 1/2 cup Fresh Mint
+i: limone | 1/2 Lemon
+a: soia | la fonte ammette edamame o piselli: si usano i piselli
+s: Cuoci le linguine in abbondante acqua salata per circa 10 minuti. Negli ultimi 3 minuti aggiungi asparagi, fagiolini e taccole, nell'ultimo minuto i piselli. Scola bene.
+s: Intanto sciogli il burro in una casseruola e cuoci cipolla e aglio per 3 minuti. Unisci la farina, poi versa il latte poco alla volta e mescola finché bolle e si addensa, circa 5 minuti.
+s: Aggiungi pasta e verdure e scalda. Unisci salmone e menta, condisci con il succo di limone e mescola.

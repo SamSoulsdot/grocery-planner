@@ -1,0 +1,39 @@
+{
+  "retrieved_on": "2026-12-27",
+  "references": {
+    "stima": {
+      "kind": "editorial_estimate",
+      "source": "Stima editoriale Grocery Planner",
+      "url": null, "area": "Italia", "period": "2026-12",
+      "note": "Ordine di grandezza inserito a mano, non rilevato in un punto vendita. Va sostituito con prezzi verificati."
+    },
+    "mimit-cn-2024-07": {
+      "kind": "official_average",
+      "source": "MIMIT Osservaprezzi (elaborazione Istat), media provinciale",
+      "url": "https://osservaprezzi.mise.gov.it/prezzi/livelli/beni-e-servizi-di-largo-consumo/archivio-rilevazioni-beni-e-servizi-di-largo-consumo?ANNO=2024&MESE=7&f%5BPROVINCIA%5D=Cuneo&f%5BTIPO_RECORD_MISE%5D=altri_alim&submit=Applica",
+      "area": "Provincia di Cuneo", "period": "2024-07",
+      "note": "Letto tramite ricerca web, da riverificare sulla pagina originale."
+    },
+    "mimit-pa-2025-06": {
+      "kind": "official_average",
+      "source": "MIMIT Osservaprezzi (elaborazione Istat), media provinciale",
+      "url": "https://osservaprezzi.mise.gov.it/prezzi/livelli/beni-e-servizi-di-largo-consumo/archivio-rilevazioni-beni-e-servizi-di-largo-consumo?ANNO=2025&MESE=6&f%5BPROVINCIA%5D=Palermo&f%5BTIPO_RECORD_MISE%5D=altri_alim&submit=Applica",
+      "area": "Provincia di Palermo", "period": "2025-06",
+      "note": "Letto tramite ricerca web, da riverificare sulla pagina originale."
+    },
+    "mimit-rm-2022-09": {
+      "kind": "official_average",
+      "source": "MIMIT Osservaprezzi (elaborazione Istat), media provinciale",
+      "url": "https://osservaprezzi.mise.gov.it/prezzi/livelli/beni-e-servizi-di-largo-consumo/archivio-rilevazioni-beni-e-servizi-di-largo-consumo?ANNO=2022&MESE=9&f%5BPROVINCIA%5D=Roma&f%5BTIPO_RECORD_MISE%5D=orto&submit=Applica",
+      "area": "Provincia di Roma", "period": "2022-09",
+      "note": "Valore datato, letto tramite ricerca web. Da riverificare."
+    },
+    "mimit-2026": {
+      "kind": "official_average",
+      "source": "MIMIT Osservaprezzi (elaborazione Istat), pagina senza filtri",
+      "url": "https://osservaprezzi.mise.gov.it/prezzi/livelli/beni-e-servizi-di-largo-consumo/archivio-rilevazioni-beni-e-servizi-di-largo-consumo",
+      "area": "Provincia non indicata", "period": "2026",
+      "note": "La pagina non riportava provincia e mese nel risultato consultato. Da riverificare."
+    }
+  }
+}
