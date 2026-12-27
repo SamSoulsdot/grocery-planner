@@ -15,7 +15,7 @@ dichiarate come tali, e il confronto fra supermercati resta spesso "dati insuffi
 | 0. Fattibilità | Completato | |
 | 1. App Android | Completato | |
 | 2. Backend e database | Completato in locale | Prova su un progetto Supabase reale |
-| 3. Ricette | Completato | 95 ricette. Una revisione umana degli allergeni è consigliata prima della pubblicazione |
+| 3. Ricette | Completato | 95 ricette. Una revisione umana degli allergeni è consigliata prima di distribuire l'app |
 | 4. Pianificazione | Completato | |
 | 5. Lista della spesa | Completato | |
 | 6. Supermercati | **Parziale per limiti esterni** | I sette connettori funzionano. Prezzi scarsi, offerte assenti (vedi sotto) |
@@ -76,7 +76,6 @@ Non provati: telefoni fisici, Supabase reale, immagine Docker del backend (mai c
 | Autorizzazione o listini di una o più catene | Prezzi, offerte e confronto reale fra supermercati | Titolare, con un accordo |
 | Progetto Supabase | Account e sincronizzazione fra telefoni | Titolare |
 | Chiave di firma | APK definitivo e Play Store | Titolare |
-| Approvazione alla pubblicazione | Repository remoto `grocery-planner` | Titolare |
 
 ## Limiti noti
 
