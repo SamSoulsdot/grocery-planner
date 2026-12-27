@@ -9,4 +9,4 @@ dependencyResolutionManagement {
     repositories { mavenCentral() }
 }
 rootProject.name = "grocery-planner"
-include(":core")
+include(":core", ":cloud")
