@@ -21,7 +21,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -51,6 +50,7 @@ import it.groceryplanner.app.ui.components.Loading
 import it.groceryplanner.app.ui.components.Notice
 import it.groceryplanner.app.ui.components.PriceTag
 import it.groceryplanner.app.ui.components.Screen
+import it.groceryplanner.app.ui.components.Sheet
 import it.groceryplanner.app.ui.components.Shelf
 import it.groceryplanner.app.ui.components.Stepper
 import it.groceryplanner.app.ui.components.SwitchRow
@@ -143,11 +143,12 @@ private fun Summary(space: Workspace, budget: BudgetCheck?, viewModel: PlanViewM
         BudgetBar(space.spendCents, space.profile.weeklyBudgetCents)
         if (space.planEnded) Notice("Questa settimana è finita.", action = "Prepara la prossima", onAction = newWeek)
         if (budget != null && !budget.fits) {
-            Text("Il piano costa ${Format.euro(-budget.remainingCents)} più del budget. Puoi rientrare così:", style = MaterialTheme.typography.bodyLarge)
+            Text("Il piano costa ${Format.euro(-budget.remainingCents)} più del budget. Ecco che cosa puoi fare:", style = MaterialTheme.typography.bodyLarge)
             Shelf {
-                for (alternative in budget.alternatives) {
+                // Prima quelle che bastano davvero, poi quelle che riducono soltanto la spesa.
+                for (alternative in budget.alternatives.sortedBy { !it.solves(budget) }) {
                     val (title, detail) = alternative.describe(space)
-                    ListRow(title, detail = detail, onClick = { viewModel.apply(alternative) }, trailing = { PriceTag(alternative.costCents, false) })
+                    ListRow(title, detail = if (alternative.solves(budget)) detail else "$detail Da solo non basta.", onClick = { viewModel.apply(alternative) }, trailing = { PriceTag(alternative.costCents, false) })
                 }
             }
         }
@@ -186,8 +187,8 @@ private fun MealRow(space: Workspace, meal: PlannedMeal, onClick: () -> Unit) {
 @Composable
 private fun MealSheet(
     space: Workspace, meal: PlannedMeal, viewModel: PlanViewModel, openRecipe: (RecipeRoute) -> Unit, openSwap: (Slot) -> Unit, close: () -> Unit,
-) = ModalBottomSheet(close) {
-    val plan = space.plan ?: return@ModalBottomSheet
+) = Sheet(close) {
+    val plan = space.plan ?: return@Sheet
     val recipe = meal.recipeId?.let(space.catalog.recipes::get)
     Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 16.dp)) {
         Column(Modifier.padding(horizontal = 16.dp)) {

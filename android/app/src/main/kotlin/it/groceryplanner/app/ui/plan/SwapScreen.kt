@@ -1,12 +1,14 @@
 package it.groceryplanner.app.ui.plan
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -19,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import it.groceryplanner.app.ui.RecipeRoute
@@ -47,6 +50,7 @@ fun SwapScreen(
     Screen("Cambia ${slot.type.label.lowercase()}", onBack = onBack) { padding ->
         val all = options ?: return@Screen Loading()
         val meal = workspace?.plan?.meal(slot)
+        val planned = workspace?.plan?.meals.orEmpty().mapNotNull { it.recipeId }.toSet()
         val text = query.trim().lowercase()
         val shown = all.filter { text.isEmpty() || text in it.recipe.title.lowercase() || text in it.recipe.cuisine.lowercase() }.let { list ->
             when (order) {
@@ -68,9 +72,13 @@ fun SwapScreen(
                     Modifier.padding(vertical = 16.dp), style = MaterialTheme.typography.bodyLarge,
                 )
             }
-            items(shown, key = { it.recipe.id }) { option ->
+            itemsIndexed(shown, key = { _, option -> option.recipe.id }) { index, option ->
+                val top = if (index == 0) 12.dp else 0.dp
+                val bottom = if (index == shown.lastIndex) 12.dp else 0.dp
                 ListRow(
-                    option.recipe.title, Modifier.animateItem(), detail = "${Format.minutes(option.recipe.totalMinutes)}, cucina ${option.recipe.cuisine}",
+                    option.recipe.title,
+                    Modifier.animateItem().clip(RoundedCornerShape(top, top, bottom, bottom)).background(MaterialTheme.colorScheme.surfaceContainerLowest),
+                    detail = "${Format.minutes(option.recipe.totalMinutes)}, cucina ${option.recipe.cuisine}" + if (option.recipe.id in planned) ". Già nel piano" else "",
                     onClick = { openRecipe(RecipeRoute(option.recipe.id, meal?.servings ?: option.recipe.servings)) },
                     trailing = {
                         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.Center) {

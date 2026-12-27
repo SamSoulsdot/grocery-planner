@@ -9,13 +9,10 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isToggleable
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -36,6 +33,7 @@ import it.groceryplanner.core.Workspace
 import it.groceryplanner.core.model.Allergen
 import it.groceryplanner.core.model.ChainId
 import it.groceryplanner.core.model.MealType
+import it.groceryplanner.core.model.Pantry
 import it.groceryplanner.core.model.Profile
 import it.groceryplanner.core.model.Slot
 import java.io.File
@@ -79,6 +77,12 @@ class AppFlowTest {
 
     private fun waitFor(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
 
+    /** Fa avanzare anche il thread principale, dove salvano i ViewModel. */
+    private fun until(condition: () -> Boolean) = compose.waitUntil(10_000) {
+        compose.waitForIdle()
+        condition()
+    }
+
     private fun tab(label: String) = compose.onNode(hasText(label) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)).performClick()
 
     private fun shot(name: String) {
@@ -103,7 +107,7 @@ class AppFlowTest {
         shot("03-cibo")
         compose.onNodeWithText("Continua").performClick()
         compose.onNodeWithText("Prepara la settimana").performClick()
-        waitFor("Spesa prevista")
+        waitFor("Restano")
         shot("04-home")
         val profile = space.user.profile!!
         assertEquals(listOf(3, 8550L, "20121", ChainId.LIDL), listOf(profile.people, profile.weeklyBudgetCents, profile.cap, profile.preferredChain))
@@ -115,7 +119,7 @@ class AppFlowTest {
     fun `cambiare una cena aggiorna piano, lista e costo`() {
         prepared()
         launch()
-        waitFor("Spesa prevista")
+        waitFor("Restano")
         val before = space
         val dinner = Slot(0, MealType.DINNER)
         val title = before.catalog.recipes.getValue(before.plan!!.meal(dinner)!!.recipeId!!).title
@@ -130,7 +134,7 @@ class AppFlowTest {
         shot("07-cambia")
         compose.onAllNodesWithText("Scegli").onFirst().performClick()
         waitFor("Domani")
-        compose.waitUntil(10_000) { space.plan != before.plan }
+        until { space.plan != before.plan }
         val after = space
         assertNotEquals(before.plan!!.meal(dinner)!!.recipeId, after.plan!!.meal(dinner)!!.recipeId)
         assertEquals(after.planner.cost(after.plan!!.meals), after.spendCents)
@@ -141,7 +145,7 @@ class AppFlowTest {
     fun `spuntare, segnare un prezzo e aggiungere un articolo`() {
         prepared()
         launch()
-        waitFor("Spesa prevista")
+        waitFor("Restano")
         tab("Lista")
         waitFor("Nel carrello 0")
         shot("08-lista")
@@ -155,13 +159,13 @@ class AppFlowTest {
         shot("09-prodotto")
         compose.onNodeWithText("Quanto l'hai pagato").performTextInput("2,40")
         compose.onNodeWithText("Metti nel carrello").performScrollTo().performClick()
-        waitFor("Nel carrello 2")
-        compose.waitUntil(10_000) { space.records.isNotEmpty() }
+        until { space.list.checkedCount == 2 && space.records.isNotEmpty() }
         assertEquals(240L, space.list.lines.first { it.id == packed.id }.paidCents)
         compose.onNodeWithText("Aggiungi").performClick()
         compose.onNodeWithText("Prodotto").performTextInput("Detersivo piatti")
-        compose.onNode(hasText("Aggiungi") and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
-        compose.waitUntil(10_000) { space.list.custom.isNotEmpty() }
+        shot("17-altro-prodotto")
+        compose.onNodeWithText("Metti in lista").performClick()
+        until { space.list.custom.isNotEmpty() }
         compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText("Detersivo piatti"))
         compose.onNodeWithText("Detersivo piatti").assertIsDisplayed()
     }
@@ -170,21 +174,21 @@ class AppFlowTest {
     fun `supermercati con distanze e dati insufficienti dichiarati`() {
         prepared()
         launch()
-        waitFor("Spesa prevista")
+        waitFor("Restano")
         tab("Supermercati")
         waitFor("Non ho abbastanza prezzi verificati")
         shot("10-supermercati")
         compose.onNodeWithText("Coop").performScrollTo().performClick()
         waitFor("Fai la spesa qui")
         compose.onNodeWithText("Fai la spesa qui").performScrollTo().performClick()
-        compose.waitUntil(10_000) { space.list.chain == ChainId.COOP }
+        until { space.list.chain == ChainId.COOP }
     }
 
     @Test
     fun `aggiungere un'allergia dal profilo ripulisce il piano`() {
         prepared()
         launch(ThemeChoice.DARK)
-        waitFor("Spesa prevista")
+        waitFor("Restano")
         shot("11-home-scura")
         tab("Profilo")
         waitFor("Preferenze")
@@ -192,9 +196,32 @@ class AppFlowTest {
         compose.onNodeWithText("Preferenze").performClick()
         compose.onNodeWithText("Glutine").performScrollTo().performClick()
         compose.onNodeWithText("Salva").performClick()
-        compose.waitUntil(10_000) { space.user.profile!!.avoidAllergens == setOf(Allergen.GLUTEN) }
+        until { space.user.profile!!.avoidAllergens == setOf(Allergen.GLUTEN) }
         assertTrue(space.conflicts.isEmpty())
         assertTrue(space.list.lines.none { Allergen.GLUTEN in it.ingredient.allergens + it.ingredient.possibleAllergens })
+    }
+
+    @Test
+    fun `la dispensa toglie dalla lista quello che c'e in casa`() {
+        prepared()
+        launch()
+        waitFor("Restano")
+        val before = space
+        val oil = before.list.lines.first { it.id in Pantry.BASICS }.ingredient
+        tab("Profilo")
+        waitFor("Dispensa")
+        compose.onNodeWithText("Dispensa").performClick()
+        waitFor("Prodotti base")
+        compose.onNodeWithText(oil.name).performClick()
+        waitFor("Ne ho abbastanza")
+        until { space.list.lines.none { it.id == oil.id } }
+        assertTrue(space.spendCents < before.spendCents)
+        shot("18-dispensa")
+        compose.onNodeWithText("Ne ho abbastanza").performClick()
+        compose.onNodeWithText("Quantità in", substring = true).performTextInput("1")
+        compose.onNodeWithText("Salva").performClick()
+        until { space.pantry.find(oil.id)?.amount == 1.0 }
+        assertTrue(space.list.lines.any { it.id == oil.id })
     }
 
     @Test
@@ -203,17 +230,17 @@ class AppFlowTest {
         launch()
         waitFor("oltre il budget")
         compose.onNodeWithText("Vedi come rientrare").performScrollTo().performClick()
-        waitFor("Puoi rientrare così")
+        waitFor("Ecco che cosa puoi fare")
         shot("13-budget")
         compose.onNodeWithText("Porta il budget a", substring = true).performScrollTo().performClick()
-        compose.waitUntil(10_000) { space.remainingCents >= 0 }
+        until { space.remainingCents >= 0 }
     }
 
     @Test
     fun `la ricetta mostra dosi, allergeni e fonte`() {
         prepared()
         launch()
-        waitFor("Spesa prevista")
+        waitFor("Restano")
         val meal = space.nextMeal(app.time())!!
         val recipe = space.catalog.recipes.getValue(meal.recipeId!!)
         compose.onNodeWithText(recipe.title).performScrollTo().performClick()
@@ -222,14 +249,14 @@ class AppFlowTest {
         shot("14-ricetta")
         compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText(recipe.source.name))
         compose.onNodeWithText("Segna come cucinato").performClick()
-        compose.waitUntil(10_000) { space.plan!!.meal(meal.slot)!!.done }
+        until { space.plan!!.meal(meal.slot)!!.done }
     }
 
     @Test
     fun `con caratteri grandi le azioni restano raggiungibili`() {
         prepared()
         launch(fontScale = 1.6f)
-        waitFor("Spesa prevista")
+        waitFor("Restano")
         shot("15-home-caratteri-grandi")
         tab("Lista")
         waitFor("Nel carrello 0")

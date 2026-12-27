@@ -13,8 +13,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
@@ -63,16 +67,18 @@ fun RecipeScreen(route: RecipeRoute, onBack: () -> Unit, viewModel: PlanViewMode
             item {
                 Text(recipe.title, style = MaterialTheme.typography.headlineLarge)
                 Text(
-                    "Cucina ${recipe.cuisine}, ${recipe.kind.label.lowercase()}, ${recipe.difficulty}. ${times(recipe)}.",
+                    "Cucina ${recipe.cuisine}, ${recipe.kind.label.lowercase()}, ${if (recipe.difficulty == "media") "difficoltà media" else recipe.difficulty}. ${times(recipe)}.",
                     Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Allergens(space, recipe)
                 Heading("Ingredienti per $servings")
             }
             item {
+                var original by rememberSaveable { mutableStateOf(false) }
                 Shelf {
-                    for (row in recipe.ingredients) IngredientRow(space, row, servings.toDouble() / recipe.servings)
+                    for (row in recipe.ingredients) IngredientRow(space, row, servings.toDouble() / recipe.servings, original)
                 }
+                TextButton({ original = !original }) { Text(if (original) "Nascondi le dosi originali" else "Mostra le dosi originali") }
                 for (omitted in recipe.omitted) Text(
                     "Tolto dalla ricetta originale: ${omitted.sourceText}. ${omitted.reason}".trimEnd('.') + ".", Modifier.padding(top = 8.dp),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -129,10 +135,11 @@ private fun Allergens(space: Workspace, recipe: Recipe) = Column(Modifier.paddin
 }
 
 @Composable
-private fun IngredientRow(space: Workspace, row: RecipeIngredient, factor: Double) {
+private fun IngredientRow(space: Workspace, row: RecipeIngredient, factor: Double, original: Boolean) {
     val ingredient = space.catalog.ingredient(row.ingredientId)
     ListRow(
-        ingredient.name, detail = listOfNotNull(row.note, "Nella ricetta originale: ${row.sourceText}").joinToString(". "),
+        ingredient.name, detail = listOfNotNull(row.note?.capitalised(), if (original) "Originale: ${row.sourceText}" else null)
+            .joinToString(". ").ifEmpty { null },
         trailing = { Text(row.amount?.let { Format.amount(it * factor, ingredient) } ?: "quanto basta", style = MaterialTheme.typography.titleSmall) },
     )
 }

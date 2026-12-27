@@ -80,6 +80,21 @@ def _place(name, lat=45.0, lon=9.0, **extra):
             "bbox": [lon, lat], **extra}
 
 
+@pytest.mark.parametrize(("raw", "clean"), [
+    ("5 Via Andrea Solari", "Via Andrea Solari, 5"),
+    ("2/a Via Torraccio di Torrenova,", "Via Torraccio di Torrenova, 2/a"),
+    ("157, 159, 161 Viale Aldo Moro", "Viale Aldo Moro, 157, 159, 161"),
+    ("95/M Via Romagna", "Via Romagna, 95/M"),
+    ("Via Archimede n. 81", "Via Archimede, 81"),
+    ("Viale Liegi, 18", "Viale Liegi, 18"),
+    ("Via 25 Aprile, 3", "Via 25 Aprile, 3"),
+    ("31 Aurelia Levante", "31 Aurelia Levante"),
+    ("", ""),
+])
+def test_addresses_are_written_the_italian_way(raw, clean):
+    assert overture.italian_address(raw) == clean
+
+
 def test_overture_filters_closed_and_duplicate_places():
     places = [
         _place("Lidl"), _place("Lidl", lat=45.0005),  # a circa 55 m: stesso negozio

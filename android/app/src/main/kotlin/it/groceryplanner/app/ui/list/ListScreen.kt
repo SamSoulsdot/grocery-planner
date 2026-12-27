@@ -15,13 +15,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,6 +49,7 @@ import it.groceryplanner.app.ui.components.Loading
 import it.groceryplanner.app.ui.components.MoneyField
 import it.groceryplanner.app.ui.components.PriceTag
 import it.groceryplanner.app.ui.components.Screen
+import it.groceryplanner.app.ui.components.Sheet
 import it.groceryplanner.app.ui.components.Shelf
 import it.groceryplanner.app.ui.components.SwitchRow
 import it.groceryplanner.app.ui.count
@@ -83,7 +82,13 @@ fun ListScreen(openPlan: () -> Unit, viewModel: ListViewModel = appViewModel { L
                 context.startActivity(Intent.createChooser(send, "Condividi la lista"))
             }) { Glyph(R.drawable.ic_share, "Condividi la lista") }
         },
-        floating = { ExtendedFloatingActionButton({ Text("Aggiungi") }, { Glyph(R.drawable.ic_add, null) }, { adding = true }) },
+        floating = { 
+            // Questa variante espone il testo ai lettori di schermo.
+            ExtendedFloatingActionButton({ adding = true }) {
+                Glyph(R.drawable.ic_add, null)
+                Text("Aggiungi", Modifier.padding(start = 12.dp))
+            }
+        },
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
             item(key = "totale") { Totals(space) }
@@ -120,7 +125,7 @@ fun ListScreen(openPlan: () -> Unit, viewModel: ListViewModel = appViewModel { L
         }
     }
     list.lines.firstOrNull { it.id == selected }?.let { LineSheet(space, it, products, viewModel) { selected = null } }
-    if (adding || editing != null) CustomDialog(
+    if (adding || editing != null) CustomSheet(
         editing,
         onSave = { name, quantity, cents -> viewModel.saveCustom(editing?.id, name, quantity, cents) },
         onDelete = editing?.let { item -> { viewModel.removeCustom(item.id) } },
@@ -185,7 +190,7 @@ private fun CustomRow(item: CustomItem, checked: Boolean, onToggle: () -> Unit, 
 }
 
 @Composable
-private fun LineSheet(space: Workspace, line: ShoppingLine, products: ProductDirectory?, viewModel: ListViewModel, close: () -> Unit) = ModalBottomSheet(close) {
+private fun LineSheet(space: Workspace, line: ShoppingLine, products: ProductDirectory?, viewModel: ListViewModel, close: () -> Unit) = Sheet(close) {
     var paid by remember(line.id) { mutableStateOf<Long?>(null) }
     var remember by remember(line.id) { mutableStateOf(true) }
     var quantity by remember(line.id) { mutableStateOf("") }
@@ -262,34 +267,29 @@ private fun priceSource(space: Workspace, line: ShoppingLine): String {
     if (record != null) return "$unit, ${record.origin.label.lowercase()}, rilevato il ${Dates.full(record.observedOn)}" +
         (record.validTo?.takeIf { record.isPromo }?.let { ". Offerta valida fino al ${Dates.full(it)}" } ?: "") + "."
     val reference = line.quote.referenceId?.let(space.catalog.references::get) ?: return "$unit, stima."
-    return "Circa $unit. Stima: ${reference.source}, ${reference.area}, ${reference.period}. Non è il prezzo di un supermercato."
+    return "Circa $unit. È una stima, non il prezzo di un supermercato. Fonte: ${reference.source}, ${reference.area}, ${reference.period}."
 }
 
 @Composable
-private fun CustomDialog(item: CustomItem?, onSave: (String, String, Long?) -> Unit, onDelete: (() -> Unit)?, close: () -> Unit) {
+private fun CustomSheet(item: CustomItem?, onSave: (String, String, Long?) -> Unit, onDelete: (() -> Unit)?, close: () -> Unit) = Sheet(close) {
     var name by remember { mutableStateOf(item?.name.orEmpty()) }
     var quantity by remember { mutableStateOf(item?.quantity.orEmpty()) }
     var cents by remember { mutableStateOf(item?.cents) }
-    AlertDialog(
-        close, title = { Text(if (item == null) "Aggiungi alla lista" else "Modifica") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(name, { name = it.take(80) }, label = { Text("Prodotto") }, singleLine = true)
-                OutlinedTextField(quantity, { quantity = it.take(40) }, label = { Text("Quantità (facoltativa)") }, singleLine = true)
-                MoneyField("Prezzo (facoltativo)", cents, { cents = it })
-            }
-        },
-        confirmButton = {
-            TextButton({
-                onSave(name, quantity, cents)
-                close()
-            }, enabled = name.isNotBlank()) { Text(if (item == null) "Aggiungi" else "Salva") }
-        },
-        dismissButton = {
-            if (onDelete != null) TextButton({
-                onDelete()
-                close()
-            }) { Text("Elimina") } else TextButton(close) { Text("Annulla") }
-        },
-    )
+    Column(
+        Modifier.verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding().padding(horizontal = 16.dp).padding(bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(item?.name ?: "Un altro prodotto", style = MaterialTheme.typography.headlineSmall)
+        OutlinedTextField(name, { name = it.take(80) }, Modifier.fillMaxWidth(), label = { Text("Prodotto") }, singleLine = true)
+        OutlinedTextField(quantity, { quantity = it.take(40) }, Modifier.fillMaxWidth(), label = { Text("Quantità (facoltativa)") }, singleLine = true)
+        MoneyField("Prezzo (facoltativo)", cents, { cents = it }, Modifier.fillMaxWidth())
+        Button({
+            onSave(name, quantity, cents)
+            close()
+        }, Modifier.fillMaxWidth(), enabled = name.isNotBlank()) { Text(if (item == null) "Metti in lista" else "Salva") }
+        if (onDelete != null) TextButton({
+            onDelete()
+            close()
+        }) { Text("Elimina") }
+    }
 }

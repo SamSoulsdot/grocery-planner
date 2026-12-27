@@ -13,6 +13,18 @@ CATEGORIES = {"food_and_beverage_store", "discount_store", "shopping", "departme
 _CLOSED = re.compile(r"\bchius[oa]\b", re.IGNORECASE)
 
 
+_STREET = r"(?:via|viale|corso|piazza|piazzale|largo|strada|vicolo|contrada|localit[aà]|circonvallazione)"
+_NUMBER_FIRST = re.compile(rf"(\d[\d/ ,\-]*(?:/?[a-z])?)\s+({_STREET}\s.+)", re.IGNORECASE)
+
+
+def italian_address(text: str) -> str:
+    """"5 Via Solari" e "Via Solari n. 5" diventano "Via Solari, 5"; il resto non cambia."""
+    text = re.sub(r"\s+", " ", text).strip().rstrip(",").strip()
+    if match := _NUMBER_FIRST.fullmatch(text):
+        text = f"{match[2]}, {match[1].strip()}"
+    return re.sub(r",?\s+n[.°]\s*(?=\d)", ", ", text)
+
+
 def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     p1, p2 = math.radians(lat1), math.radians(lat2)
     h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
@@ -40,7 +52,7 @@ def normalise(places: Iterable[dict], connector: ChainConnector, release: str) -
         lon, lat = place["bbox"]
         found.append((float(place["confidence"]), Store(
             id=place["id"], chain=connector.id, name=name,
-            address=(address.get("freeform") or "").strip()[:120], city=(address.get("locality") or "").strip()[:60],
+            address=italian_address(address.get("freeform") or "")[:120], city=(address.get("locality") or "").strip()[:60],
             postcode=postcode, lat=round(lat, 5), lon=round(lon, 5), source=SOURCE, source_date=release,
         )))
     found.sort(key=lambda item: (-item[0], item[1].id))

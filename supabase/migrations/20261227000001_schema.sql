@@ -45,7 +45,7 @@ create table public.recipes (
   id text primary key,
   title text not null,
   cuisine text not null,
-  kind text not null check (kind in ('primo', 'secondo', 'piatto_unico', 'zuppa', 'colazione')),
+  kind text not null check (kind in ('primo', 'secondo', 'piatto_unico', 'zuppa', 'contorno', 'colazione')),
   servings integer not null check (servings > 0),
   total_minutes integer not null check (total_minutes > 0),
   difficulty text not null check (difficulty in ('facile', 'media', 'impegnativa')),

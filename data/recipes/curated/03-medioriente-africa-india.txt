@@ -23,7 +23,7 @@ s: Prima di servire unisci succo di limone e cumino.
 @ tabouleh
 t: Tabulè di bulgur
 c: libanese
-k: piatto_unico
+k: contorno
 i: bulgur | 2 cups Cracked Wheat
 i: cetriolo | 1 Cucumber
 i: pomodori | 2 small Tomatoes | =180 | pomodori piccoli

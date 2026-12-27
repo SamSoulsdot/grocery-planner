@@ -16,7 +16,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
@@ -131,16 +134,27 @@ private fun NavController.openTab(route: Any) = navigate(route) {
     restoreState = true
 }
 
+/** Larghezza di "Supermercati" con i caratteri di dimensione normale. */
+private val LONGEST_TAB = 72.dp
+
 @Composable
 private fun Tabs(navigation: NavController, destination: NavDestination?) {
     // Nelle schermate di dettaglio la barra lascia spazio al contenuto.
     if (destination != null && Tab.entries.none { destination.hasRoute(it.type) }) return
+    val density = LocalDensity.current
+    val tabWidth = with(density) { LocalWindowInfo.current.containerSize.width.toDp() } / Tab.entries.size
+    // Le etichette crescono con i caratteri di sistema finché "Supermercati" sta nella sua colonna.
+    val labels = Density(density.density, density.fontScale.coerceAtMost((tabWidth / LONGEST_TAB).coerceAtLeast(1f)))
     NavigationBar {
         for (tab in Tab.entries) NavigationBarItem(
             selected = destination?.hasRoute(tab.type) == true,
             onClick = { navigation.openTab(tab.route) },
             icon = { Glyph(tab.icon, null) },
-            label = { Text(tab.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible) },
+            label = {
+                CompositionLocalProvider(LocalDensity provides labels) {
+                    Text(tab.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
+                }
+            },
         )
     }
 }

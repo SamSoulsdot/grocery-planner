@@ -87,6 +87,9 @@ class SwapViewModel(repository: GroceryRepository, val slot: Slot, dispatcher: C
     }
 }
 
+/** Applicandola il piano rientra nel budget (o il budget copre il piano). */
+fun BudgetAlternative.solves(check: BudgetCheck): Boolean = this is BudgetAlternative.RaiseBudget || costCents <= check.budgetCents
+
 /** Descrizione breve di un'alternativa di budget. */
 fun BudgetAlternative.describe(space: Workspace): Pair<String, String> = when (this) {
     is BudgetAlternative.CheapestPlan -> "Ricette più economiche" to "Stessi pasti, con piatti meno costosi e più ripetuti."

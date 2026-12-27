@@ -17,7 +17,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -28,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import it.groceryplanner.app.R
@@ -43,6 +43,7 @@ import it.groceryplanner.app.ui.components.Loading
 import it.groceryplanner.app.ui.components.Notice
 import it.groceryplanner.app.ui.components.PriceTag
 import it.groceryplanner.app.ui.components.Screen
+import it.groceryplanner.app.ui.components.Sheet
 import it.groceryplanner.app.ui.components.Shelf
 import it.groceryplanner.app.ui.count
 import it.groceryplanner.core.Workspace
@@ -166,7 +167,7 @@ private fun ChainLine(state: StoresState, row: ChainRow, onClick: () -> Unit) {
 }
 
 @Composable
-private fun ChainSheet(state: StoresState, row: ChainRow, choose: (ChainId) -> Unit, close: () -> Unit) = ModalBottomSheet(close) {
+private fun ChainSheet(state: StoresState, row: ChainRow, choose: (ChainId) -> Unit, close: () -> Unit) = Sheet(close) {
     val context = LocalContext.current
     Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 16.dp)) {
         Text(row.chain.label, Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.headlineSmall)
@@ -191,12 +192,12 @@ private fun ChainSheet(state: StoresState, row: ChainRow, choose: (ChainId) -> U
 
 private fun openMap(context: Context, store: Store) {
     val label = Uri.encode("${store.chain.label}, ${store.address}, ${store.city}")
-    val uri = Uri.parse("geo:${store.position.lat},${store.position.lon}?q=${store.position.lat},${store.position.lon}($label)")
+    val uri = "geo:${store.position.lat},${store.position.lon}?q=${store.position.lat},${store.position.lon}($label)".toUri()
     try {
         context.startActivity(Intent(Intent.ACTION_VIEW, uri))
     } catch (_: ActivityNotFoundException) {
         // Nessuna app di mappe: si apre OpenStreetMap nel browser.
         val web = "https://www.openstreetmap.org/?mlat=${store.position.lat}&mlon=${store.position.lon}#map=17/${store.position.lat}/${store.position.lon}"
-        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(web))) }
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, web.toUri())) }
     }
 }

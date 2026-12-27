@@ -1,5 +1,5 @@
 {
- "version": "40f51e1257ab",
+ "version": "64408cd9f33a",
  "schemaVersion": 1,
  "priceReferences": [
   {
@@ -5293,7 +5293,7 @@
    "id": "bean-salad",
    "title": "Insalata americana di fagioli",
    "cuisine": "americana",
-   "kind": "piatto_unico",
+   "kind": "contorno",
    "servings": 8,
    "prepMinutes": 10,
    "cookMinutes": null,
@@ -13293,7 +13293,7 @@
    "id": "tabouleh",
    "title": "Tabulè di bulgur",
    "cuisine": "libanese",
-   "kind": "piatto_unico",
+   "kind": "contorno",
    "servings": 12,
    "prepMinutes": 15,
    "cookMinutes": 30,
@@ -13765,7 +13765,7 @@
    "id": "tuna-salad",
    "title": "Insalata di tonno",
    "cuisine": "americana",
-   "kind": "secondo",
+   "kind": "contorno",
    "servings": 3,
    "prepMinutes": 5,
    "cookMinutes": null,

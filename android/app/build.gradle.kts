@@ -20,7 +20,9 @@ fun setting(name: String): String = localProperties.getProperty(name)
 
 android {
     namespace = "it.groceryplanner.app"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "it.groceryplanner.app"
@@ -61,7 +63,7 @@ android {
     }
 
     // I dataset verificati dal backend sono gli stessi distribuiti nell'app.
-    sourceSets["main"].assets.srcDir("../../data/build")
+    sourceSets["main"].assets.directories += "../../data/build"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -72,11 +74,15 @@ android {
         buildConfig = true
     }
     packaging.resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
-    testOptions.unitTests.isIncludeAndroidResources = true
+    testOptions.unitTests {
+        isIncludeAndroidResources = true
+        all { it.maxParallelForks = 2 }
+    }
     lint {
-        warningsAsErrors = false
+        warningsAsErrors = true
         abortOnError = true
-        disable += "OldTargetApi"
+        // L'icona adattiva resta in mipmap-anydpi-v26: senza "-v26" AAPT non la trova.
+        disable += listOf("OldTargetApi", "ObsoleteSdkInt")
     }
 }
 

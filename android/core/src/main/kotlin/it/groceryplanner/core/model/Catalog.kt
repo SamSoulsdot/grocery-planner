@@ -52,6 +52,8 @@ enum class RecipeKind(val label: String) {
     @SerialName("secondo") SECOND("Secondo"),
     @SerialName("piatto_unico") SINGLE("Piatto unico"),
     @SerialName("zuppa") SOUP("Zuppa"),
+    /** Porzioni da accompagnamento: si può scegliere a mano, il piano non lo propone come pasto. */
+    @SerialName("contorno") SIDE("Contorno"),
     @SerialName("colazione") BREAKFAST("Colazione"),
 }
 

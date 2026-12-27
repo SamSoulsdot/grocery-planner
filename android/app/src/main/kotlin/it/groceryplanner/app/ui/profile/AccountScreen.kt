@@ -11,12 +11,14 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -32,7 +34,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -158,16 +159,17 @@ fun AccountScreen(onBack: () -> Unit, viewModel: AccountViewModel = appViewModel
 @Composable
 private fun SignIn(viewModel: AccountViewModel, busy: Boolean) {
     var email by rememberSaveable { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
+    val secret = rememberTextFieldState()
+    val password = secret.text.toString()
     val ready = !busy && '@' in email && password.length >= 8
     Text("Con un account ritrovi piano, lista e preferenze su più telefoni. I dati viaggiano su una connessione cifrata e gli altri utenti non possono vederli.", style = MaterialTheme.typography.bodyLarge)
     OutlinedTextField(
         email, { email = it }, Modifier.fillMaxWidth().semantics { contentType = ContentType.EmailAddress }, label = { Text("Email") }, singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
     )
-    OutlinedTextField(
-        password, { password = it }, Modifier.fillMaxWidth().semantics { contentType = ContentType.Password }, label = { Text("Password") }, singleLine = true,
-        supportingText = { Text("Almeno 8 caratteri") }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+    OutlinedSecureTextField(
+        secret, Modifier.fillMaxWidth().semantics { contentType = ContentType.Password }, label = { Text("Password") },
+        supportingText = { Text("Almeno 8 caratteri") },
     )
     Button({ viewModel.signIn(email, password) }, Modifier.fillMaxWidth(), enabled = ready) { Text("Accedi") }
     OutlinedButton({ viewModel.signUp(email, password) }, Modifier.fillMaxWidth(), enabled = ready) { Text("Crea un account") }

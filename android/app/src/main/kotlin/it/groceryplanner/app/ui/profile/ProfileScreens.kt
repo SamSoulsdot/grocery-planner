@@ -63,6 +63,7 @@ import it.groceryplanner.app.ui.components.Loading
 import it.groceryplanner.app.ui.components.MoneyFields
 import it.groceryplanner.app.ui.components.PriceTag
 import it.groceryplanner.app.ui.components.Screen
+import it.groceryplanner.app.ui.components.Sheet
 import it.groceryplanner.app.ui.components.Shelf
 import it.groceryplanner.app.ui.components.Stepper
 import it.groceryplanner.app.ui.count
@@ -247,25 +248,28 @@ fun PantryScreen(onBack: () -> Unit, viewModel: ProfileViewModel = profileViewMo
         }
     }
     editing?.let { item ->
-        val ingredient = space.catalog.ingredient(item.ingredientId)
-        var text by remember(item) { mutableStateOf(item.amount?.let { Format.number(it) }.orEmpty()) }
-        val value = Format.parseNumber(text)
-        AlertDialog(
-            { editing = null }, title = { Text(ingredient.name) },
-            text = {
-                OutlinedTextField(
-                    text, { text = it }, label = { Text("Quantità in ${ingredient.unit.symbol}") }, singleLine = true, isError = text.isNotEmpty() && value == null,
-                    supportingText = { Text("Lascia vuoto se ne hai abbastanza") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                )
-            },
-            confirmButton = {
-                TextButton({
-                    viewModel.pantry { it.with(PantryItem(item.ingredientId, value)) }
-                    editing = null
-                }, enabled = text.isEmpty() || (value ?: 0.0) > 0) { Text("Salva") }
-            },
-            dismissButton = { TextButton({ editing = null }) { Text("Annulla") } },
+        PantrySheet(space.catalog.ingredient(item.ingredientId), item, { amount -> viewModel.pantry { it.with(PantryItem(item.ingredientId, amount)) } }) { editing = null }
+    }
+}
+
+@Composable
+private fun PantrySheet(ingredient: Ingredient, item: PantryItem, save: (Double?) -> Unit, close: () -> Unit) = Sheet(close) {
+    var text by remember(item) { mutableStateOf(item.amount?.let { Format.number(it) }.orEmpty()) }
+    val value = Format.parseNumber(text)
+    Column(
+        Modifier.verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding().padding(horizontal = 16.dp).padding(bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(ingredient.name, style = MaterialTheme.typography.headlineSmall)
+        OutlinedTextField(
+            text, { text = it }, Modifier.fillMaxWidth(), label = { Text("Quantità in ${ingredient.unit.symbol}") }, singleLine = true,
+            isError = text.isNotEmpty() && value == null, supportingText = { Text("Lascia vuoto se ne hai abbastanza") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         )
+        Button({
+            save(value)
+            close()
+        }, Modifier.fillMaxWidth(), enabled = text.isEmpty() || (value ?: 0.0) > 0) { Text("Salva") }
     }
 }
 
@@ -279,7 +283,7 @@ fun PricesScreen(onBack: () -> Unit, viewModel: ProfileViewModel = profileViewMo
             item {
                 Text(
                     if (prices.isEmpty()) "Quando metti un prodotto nel carrello puoi scrivere quanto l'hai pagato: da lì i calcoli usano il prezzo vero al posto della stima."
-                    else "Valgono per 90 giorni, poi tornano le stime. Li vedi solo tu.",
+                    else "Valgono per 90 giorni, poi tornano le stime. Gli altri utenti non li vedono.",
                     Modifier.padding(bottom = 12.dp), style = MaterialTheme.typography.bodyLarge,
                 )
             }

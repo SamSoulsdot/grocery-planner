@@ -28,7 +28,7 @@ DIET_ORDER = ("vegan", "vegetarian", "fish", "meat")
 RENNET = {"parmigiano", "pecorino-romano", "gruyere", "appenzeller", "emmental"}
 ALCOHOL = {"vino-bianco", "vino-rosso", "sake"}
 CORE_DEPARTMENTS = {"Carne", "Pesce"}
-KINDS = {"primo", "secondo", "piatto_unico", "zuppa", "colazione"}
+KINDS = {"primo", "secondo", "piatto_unico", "zuppa", "contorno", "colazione"}
 
 
 class CatalogError(ValueError):

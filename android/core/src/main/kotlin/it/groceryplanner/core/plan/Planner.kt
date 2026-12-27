@@ -135,10 +135,11 @@ class Planner(
         val meals = plan.meals.sortedBy { it.slot }
         val state = State(meals, plan.seed, Weights.VARIED)
         val index = meals.indexOfFirst { it.slot == slot }
-        return options.getValue(slot.type)
-            .filter { it.recipe.id != current.recipeId }
-            .map { option -> Triple(option.recipe, state.scoreWith(index, option), state.costWith(index, option)) }
-            .sortedWith(compareBy({ it.second }, { it.first.id }))
+        val planned = plan.meals.mapNotNull { it.recipeId }.toSet()
+        return RecipeFilter.selectable(catalog, profile, slot.type).filter { it.id != current.recipeId }
+            .map { recipe -> compiled.getValue(recipe.id).let { Triple(recipe, state.scoreWith(index, it), state.costWith(index, it)) } }
+            // Chi cambia un pasto cerca un piatto nuovo: contorni e ricette già in programma vengono dopo.
+            .sortedWith(compareBy({ it.first.kind == RecipeKind.SIDE }, { it.first.id in planned }, { it.second }, { it.first.id }))
             .take(limit)
             .map { (recipe, _, cost) -> SwapOption(recipe, cost, cost - before) }
     }
@@ -349,16 +350,17 @@ class Planner(
         private fun score(cents: Long, monotony: Double): Double {
             val excess = (cents - profile.weeklyBudgetCents).coerceAtLeast(0)
             val overspent = if (excess > 0) OVER_BUDGET_FIXED + excess * OVER_BUDGET else 0.0
-            return cents * weights.cost + overspent + monotony * weights.variety
+            val tight = (cents - profile.weeklyBudgetCents * COMFORT).coerceAtLeast(0.0) * TIGHT
+            return cents * weights.cost + tight + overspent + monotony * weights.variety
         }
 
         /** Quanto la ricetta, in quella posizione, rende il piano monotono o scomodo. */
         private fun penalty(index: Int, recipe: Compiled): Double {
             var result = (hash(seed, recipe.recipe.id) % NOISE).toDouble()
             if (recipe.awkward(base[index].servings)) result += AWKWARD
-            val repeats = chosen.indices.count { it != index && chosen[it] === recipe }
-            if (recipe.breakfast) return result + repeats * REPEATED_BREAKFAST
-            result += repeats * REPEATED_MAIN
+            val repeats = chosen.indices.filter { it != index && chosen[it] === recipe }
+            if (recipe.breakfast) return result + repeats.size * REPEATED_BREAKFAST
+            result += repeats.size * REPEATED_MAIN + repeats.count { abs(base[it].slot.day - base[index].slot.day) <= 1 } * REPEATED_SOON
             val position = mains.indexOf(index)
             for (near in intArrayOf(position - 1, position + 1)) {
                 val other = mains.getOrNull(near)?.let { chosen[it] } ?: continue
@@ -379,7 +381,11 @@ class Planner(
         // Penalità in centesimi equivalenti.
         const val OVER_BUDGET_FIXED = 100_000.0
         const val OVER_BUDGET = 20.0
+        // I prezzi sono in gran parte stime: oltre il 92% del budget la varietà deve valere di più.
+        const val COMFORT = 0.92
+        const val TIGHT = 1.5
         const val REPEATED_MAIN = 700.0
+        const val REPEATED_SOON = 500.0
         const val REPEATED_BREAKFAST = 45.0
         const val SAME_CUISINE = 60.0
         const val SAME_PROTEIN = 90.0

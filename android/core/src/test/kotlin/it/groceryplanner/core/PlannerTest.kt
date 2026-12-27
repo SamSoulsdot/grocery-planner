@@ -14,6 +14,7 @@ import it.groceryplanner.core.model.Pantry
 import it.groceryplanner.core.model.PantryItem
 import it.groceryplanner.core.model.PlannedMeal
 import it.groceryplanner.core.model.Profile
+import it.groceryplanner.core.model.RecipeKind
 import it.groceryplanner.core.model.Slot
 import it.groceryplanner.core.plan.BudgetAlternative
 import it.groceryplanner.core.plan.Constraint
@@ -97,7 +98,7 @@ class PlannerTest {
 
     @Test
     fun `avvisa se le ricette sicure sono troppo poche per variare`() {
-        val narrow = plan(richProfile.copy(diet = DietPreference.VEGAN, maxMinutes = 10))
+        val narrow = plan(richProfile.copy(diet = DietPreference.VEGAN, maxMinutes = 30))
         assertTrue(narrow.forcedRepeats && narrow.available.getValue(MealType.LUNCH) < 7)
         assertFalse(plan(richProfile).forcedRepeats)
     }
@@ -116,6 +117,37 @@ class PlannerTest {
         assertTrue(tight.budget.fits, "costo ${tight.budget.costCents}")
         assertTrue(tight.budget.costCents <= rich.budget.costCents)
         assertTrue(tight.budget.alternatives.isEmpty())
+    }
+
+    @Test
+    fun `i contorni non sostituiscono un pasto, ma si possono scegliere`() {
+        for (seed in 0..5) {
+            val plan = plan(richProfile.copy(weeklyBudgetCents = 7000), seed = seed).plan
+            assertTrue(plan.meals.none { catalog.recipes.getValue(it.recipeId!!).kind == RecipeKind.SIDE })
+        }
+        val planner = planner(richProfile)
+        val plan = (planner.generate(today) as PlanResult.Ready).plan
+        val options = planner.swapOptions(plan, Slot(0, MealType.LUNCH)).map { it.recipe }
+        assertTrue(options.any { it.kind == RecipeKind.SIDE })
+        assertTrue(options.first().kind != RecipeKind.SIDE && options.first().id !in plan.meals.map { it.recipeId })
+    }
+
+    @Test
+    fun `un piatto ripetuto non torna il giorno dopo`() {
+        for (seed in 0..5) {
+            val meals = plan(richProfile.copy(weeklyBudgetCents = 7000), seed = seed).plan.meals
+            for (a in meals) for (b in meals) if (a.slot < b.slot && a.recipeId == b.recipeId) {
+                assertTrue(b.slot.day - a.slot.day > 1, "seme $seed: ${a.recipeId} ai giorni ${a.slot.day} e ${b.slot.day}")
+            }
+        }
+    }
+
+    @Test
+    fun `se puo lascia un margine, perche i prezzi sono stime`() {
+        for (seed in 0..3) {
+            val check = plan(richProfile.copy(weeklyBudgetCents = 8000), seed = seed).budget
+            assertTrue(check.costCents <= 8000 * 0.95, "seme $seed: ${check.costCents}")
+        }
     }
 
     @Test

@@ -34,11 +34,16 @@ object RecipeFilter {
     fun suits(recipe: Recipe, type: MealType): Boolean =
         (type == MealType.BREAKFAST) == (recipe.kind == RecipeKind.BREAKFAST)
 
+    /** Ricette che il piano può proporre da solo: i contorni non bastano per un pasto. */
     fun candidates(catalog: Catalog, profile: Profile, type: MealType): List<Recipe> =
+        selectable(catalog, profile, type).filter { it.kind != RecipeKind.SIDE }
+
+    /** Ricette che si possono scegliere a mano per il pasto. */
+    fun selectable(catalog: Catalog, profile: Profile, type: MealType): List<Recipe> =
         catalog.recipes.values.filter { suits(it, type) && allowed(it, profile) }.sortedBy { it.id }
 
     /** Quante ricette tornerebbero disponibili rinunciando a un solo vincolo. */
     fun recoverable(catalog: Catalog, profile: Profile, type: MealType): Map<Constraint, Int> =
-        catalog.recipes.values.filter { suits(it, type) }.map { violations(it, profile) }
+        catalog.recipes.values.filter { suits(it, type) && it.kind != RecipeKind.SIDE }.map { violations(it, profile) }
             .filter { it.size == 1 }.groupingBy { it.single() }.eachCount()
 }

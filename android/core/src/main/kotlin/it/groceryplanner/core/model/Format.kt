@@ -9,14 +9,14 @@ import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
 object Format {
-    /** "€ 12,30". Il segno precede il simbolo. */
+    /** "€ 12,30", con uno spazio che non va a capo. Il segno precede il simbolo. */
     fun euro(cents: Long): String {
         val value = BigDecimal.valueOf(abs(cents), 2)
         val text = NumberFormat.getNumberInstance(Locale.ITALY).apply {
             minimumFractionDigits = 2
             maximumFractionDigits = 2
         }.format(value)
-        return (if (cents < 0) "−" else "") + "€ " + text
+        return (if (cents < 0) "−" else "") + "€\u00A0" + text
     }
 
     /** Differenza con segno esplicito: "+€ 1,20", "−€ 0,80" oppure "stesso costo". */
@@ -44,7 +44,13 @@ object Format {
         val piece = ingredient.pieceAmount ?: return base
         if (!ingredient.loose || ingredient.unit == MeasureUnit.PIECE) return base
         val halves = (value / piece * 2).roundToInt() / 2.0
-        return if (halves < 0.5) base else "$base (circa ${number(halves)})"
+        return if (halves < 0.5) base else "$base (circa ${half(halves)})"
+    }
+
+    /** Mezzi pezzi come si scrivono a mano: "½", "2", "3½". */
+    private fun half(value: Double): String {
+        val whole = value.toInt()
+        return if (value == whole.toDouble()) "$whole" else (if (whole == 0) "" else "$whole") + "½"
     }
 
     /** Prezzo per chilo, litro o pezzo. */

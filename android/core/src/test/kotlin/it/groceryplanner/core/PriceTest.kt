@@ -123,14 +123,14 @@ class PriceTest {
 
     @Test
     fun `formati leggibili`() {
-        assertEquals("€ 1.234,50", Format.euro(123_450))
-        assertEquals("−€ 0,80", Format.euro(-80))
-        assertEquals("+€ 1,20", Format.euroDelta(120))
+        assertEquals("€\u00A01.234,50", Format.euro(123_450))
+        assertEquals("−€\u00A00,80", Format.euro(-80))
+        assertEquals("+€\u00A01,20", Format.euroDelta(120))
         assertEquals("1,25 kg", Format.amount(1250.0, MeasureUnit.GRAM))
         assertEquals("2,5 g", Format.amount(2.5, MeasureUnit.GRAM))
         assertEquals("150 ml", Format.amount(150.0, MeasureUnit.MILLILITRE))
         assertEquals("3 pz", Format.amount(3.0, MeasureUnit.PIECE))
-        assertEquals("€ 8,00/kg", Format.unitPrice(0.008, MeasureUnit.GRAM))
+        assertEquals("€\u00A08,00/kg", Format.unitPrice(0.008, MeasureUnit.GRAM))
         assertEquals("1 h 30 min", Format.minutes(90))
         assertTrue("circa 2" in Format.amount(carrots.pieceAmount!! * 2, carrots))
     }
