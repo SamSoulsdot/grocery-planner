@@ -4,9 +4,10 @@ Aggiornato il 27 dicembre 2026. Versione 0.2.0.
 
 ## In sintesi
 
-L'app e il motore funzionano senza server. Il backend funziona con PostgreSQL. **I prezzi reali sono pochissimi**:
+L'app e il motore funzionano senza server. Account, sincronizzazione e prezzi passano da un progetto Supabase, attivo dal 27 dicembre 2026 e
+provato dal vero: l'app gli parla direttamente. **I prezzi reali sono pochissimi**:
 le catene non offrono un accesso autorizzato e l'archivio aperto Open Prices copre poco l'Italia. I costi sono quindi quasi tutti stime,
-dichiarate come tali, e il confronto fra supermercati resta spesso "dati insufficienti". L'accesso con Supabase non è stato provato su un progetto vero.
+dichiarate come tali, e il confronto fra supermercati resta spesso "dati insufficienti".
 
 ## Cicli
 
@@ -14,12 +15,12 @@ dichiarate come tali, e il confronto fra supermercati resta spesso "dati insuffi
 |---|---|---|
 | 0. Fattibilità | Completato | |
 | 1. App Android | Completato | |
-| 2. Backend e database | Completato in locale | Prova su un progetto Supabase reale |
+| 2. Backend e database | Completato | L'app usa Supabase; l'API Python resta facoltativa |
 | 3. Ricette | Completato | 95 ricette. Una revisione umana degli allergeni è consigliata prima di distribuire l'app |
 | 4. Pianificazione | Completato | |
 | 5. Lista della spesa | Completato | |
 | 6. Supermercati | **Parziale per limiti esterni** | I sette connettori funzionano. Prezzi scarsi, offerte assenti (vedi sotto) |
-| 7. Integrazione | Completato in locale | Stessa prova su Supabase del ciclo 2 |
+| 7. Integrazione | Completato | |
 | 8. Qualità e rilascio | Completato per l'APK di prova | Chiave di firma del titolare, prova su telefoni fisici |
 
 ## Test
@@ -29,10 +30,11 @@ Ultima esecuzione completa: 27 dicembre 2026.
 | Suite | Superati | Falliti |
 |---|---|---|
 | Motore Android (`:core`) | 69 | 0 |
-| Client e sincronizzazione (`:cloud`) | 25 | 0 |
+| Client e sincronizzazione (`:cloud`) | 28 | 0 |
 | App su Robolectric: dati, account, sincronizzazione (MockK), percorsi completi (`:app`) | 32 | 0 |
-| Backend con PostgreSQL reale | 225 | 0 |
-| End-to-end: client Android, FastAPI e PostgreSQL reali, accesso simulato | 4 | 0 |
+| Database e API Python con PostgreSQL reale | 269 | 0 |
+| End-to-end: client dell'app, PostgREST e PostgreSQL reali, accesso simulato (GitHub Actions) | 4 | 0 |
+| Le stesse prove sul progetto Supabase reale, con account usa e getta poi eliminati | 4 | 0 |
 
 Altri controlli: Android Lint e ruff senza segnalazioni, `pip-audit` senza vulnerabilità note, nessun segreto trovato nel repository.
 
@@ -55,8 +57,15 @@ Altri controlli: Android Lint e ruff senza segnalazioni, `pip-audit` senza vulne
 
 L'immagine Docker del backend viene costruita e avviata a ogni modifica da GitHub Actions.
 
-Non provati: telefoni fisici, registrazione e sincronizzazione sul progetto Supabase reale (il progetto risponde e firma i token in ES256,
-formato già supportato, ma non ha ancora le tabelle).
+### Prova sul progetto Supabase
+
+- Accesso, sincronizzazione fra due telefoni, unione di modifiche contemporanee, esportazione, cambio password con codice, eliminazione dell'account.
+- Un account non legge, non modifica e non cancella i dati di un altro, nemmeno con richieste scritte a mano; le funzioni interne non sono raggiungibili.
+- Dall'app sull'emulatore, attraverso un ponte locale verso il progetto: aggiornamento dalla versione 0.1.0 con piano conservato, accesso,
+  primo invio dei dati, riavvio con sessione conservata, prezzi scaricati, account eliminato.
+- Lettura notturna dei prezzi eseguita dal database: 165 prezzi in 5 secondi, gli stessi per catena della versione Python.
+
+Non provati: telefoni fisici, le email di Supabase (conferma dell'indirizzo e codice per la password).
 
 ## Integrazioni
 
@@ -70,14 +79,14 @@ formato già supportato, ma non ha ancora le tabelle).
 | Open Prices | Attiva. Prima lettura dal vivo il 27 dicembre 2026: 165 prezzi salvati (Esselunga 74, Lidl 54, Coop 13, Conad 11, ALDI 7, Eurospin 6, MD 0). Solo 3 sono recenti e riguardano ingredienti delle ricette |
 | Prezzi di riferimento MIMIT | Parziale: valori letti tramite ricerca web. Da riverificare: il sito ha chiuso la connessione alle nostre richieste |
 | API delle catene | Assente: nessuna API o feed aperto trovato |
-| Supabase Auth | Scritta e testata contro un server di accesso simulato |
+| Supabase (accesso, dati, prezzi notturni) | Attiva sul progetto del titolare |
 
 ## Blocchi esterni
 
 | Che cosa manca | A che cosa serve | Chi può risolvere |
 |---|---|---|
 | Autorizzazione o listini di una o più catene | Prezzi, offerte e confronto reale fra supermercati | Titolare, con un accordo |
-| Password del database nei pannelli di GitHub e Render | Account e sincronizzazione fra telefoni | Titolare, vedi `docs/BACKEND_SETUP.md` |
+| Codice nel testo dell'email "Reset password" di Supabase | Cambiare la password dimenticata | Titolare, vedi `docs/BACKEND_SETUP.md` |
 | Chiave di firma | APK definitivo e Play Store | Titolare |
 
 ## Limiti noti
@@ -91,7 +100,7 @@ formato già supportato, ma non ha ancora le tabelle).
 
 ## Prossimi passi
 
-1. Collegare il progetto Supabase già creato e ripetere la prova end-to-end con l'accesso reale.
+1. Creare l'account dal telefono, poi chiudere le nuove registrazioni su Supabase.
 2. Provare l'APK su due o tre telefoni.
 3. Scrivere alle catene, oppure a un fornitore di dati, per un listino autorizzato.
 4. Scegliere la licenza del codice.
