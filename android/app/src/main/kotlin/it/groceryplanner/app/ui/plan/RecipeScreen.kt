@@ -100,13 +100,16 @@ fun RecipeScreen(route: RecipeRoute, onBack: () -> Unit, viewModel: PlanViewMode
                 }
             }
             item {
-                recipe.nutrition?.let { NutritionFacts(it, space.profile.goals) }
+                val nutrition = recipe.nutrition
+                if (nutrition != null) NutritionFacts(nutrition, recipe.nutritionNote, space.profile.goals)
+                else Muted("Valori nutrizionali non calcolati: alla fonte mancano dosi che pesano sul risultato, oppure una parte degli ingredienti non finisce nel piatto.", Modifier.padding(top = 20.dp))
                 Heading("Da dove viene")
                 ListRow(
                     recipe.source.name, onClick = { links.openUri(recipe.source.url) },
                     detail = listOfNotNull(
                         recipe.source.author?.let { "Autore: $it." }, "Licenza: ${recipe.source.license}.",
-                        "Tradotta e adattata alle misure metriche, letta il ${Dates.full(LocalDate.parse(recipe.source.retrievedOn))}.",
+                        recipe.source.notice ?: "Tradotta e adattata alle misure metriche.",
+                        "Letta il ${Dates.full(LocalDate.parse(recipe.source.retrievedOn))}.",
                     ).joinToString(" "),
                     trailing = { Glyph(R.drawable.ic_open_in_new, "Apri la ricetta originale") },
                 )
@@ -141,6 +144,7 @@ private fun times(recipe: Recipe): String {
         recipe.prepMinutes?.let { "${Format.minutes(it)} di preparazione" }, recipe.cookMinutes?.let { "${Format.minutes(it)} di cottura" },
         recipe.restMinutes.takeIf { it > 0 }?.let { "${Format.minutes(it)} di riposo" },
     )
+    if (recipe.timeIsPartial) return "Almeno ${parts.joinToString(" e ")}. La fonte non dice quanto serve per preparare"
     return if (parts.size > 1) "${Format.minutes(recipe.totalMinutes)} in tutto: ${parts.joinToString(", ")}" else Format.minutes(recipe.totalMinutes)
 }
 

@@ -448,7 +448,7 @@ class Planner(
                 // Chi sceglie una sola cucina la vuole vedere spesso.
                 if (profile.cuisines.size != 1 && other.recipe.cuisine == recipe.recipe.cuisine) result += SAME_CUISINE
                 if (other.main == recipe.main) result += SAME_MAIN
-                if (other.base != null && other.base == recipe.base) result += SAME_BASE
+                if (other.base != null && other.base == recipe.base) result += if (days[mains[near]] == day) SAME_DAY_BASE else SAME_BASE
                 if (days[mains[near]] == day && other.recipe.kind == recipe.recipe.kind) result += SAME_KIND
             }
             return result
@@ -463,7 +463,7 @@ class Planner(
     /** Che cosa distingue un piano da un altro a parità di dati: il seme e le ricette già viste. */
     private class Variation(val seed: Int, val recent: List<String>)
 
-    private companion object {
+    internal companion object {
         // Penalità in centesimi equivalenti.
         const val OVER_BUDGET_FIXED = 100_000.0
         const val OVER_BUDGET = 20.0
@@ -482,9 +482,12 @@ class Planner(
         const val GOAL = 900.0
         const val SAME_CUISINE = 60.0
         const val SAME_MAIN = 90.0
-        const val SAME_BASE = 70.0
-        const val WEEKLY_MAIN = 35.0
-        const val WEEKLY_BASE = 25.0
+        const val SAME_BASE = 90.0
+
+        /** Due piatti di pasta, o di riso, a pranzo e a cena dello stesso giorno: solo se non c'è di meglio. */
+        const val SAME_DAY_BASE = 300.0
+        const val WEEKLY_MAIN = 40.0
+        const val WEEKLY_BASE = 35.0
         const val WEEKLY_FAMILY = 45.0
         const val SAME_KIND = 40.0
         const val AWKWARD = 150.0
@@ -498,19 +501,20 @@ class Planner(
             entries.flatMap { (name, ids) -> ids.split(' ').map { it to name } }.toMap()
 
         val MEATLESS = groups(
-            "legumi" to "lenticchie-rosse lenticchie ceci-scatola ceci-secchi fagioli-rossi fagioli-neri fagioli-cannellini fagioli-bianchi-spagna fagioli-borlotti " +
-                "fagioli-secchi fave piselli-surgelati piselli-spezzati",
+            "legumi" to "lenticchie lenticchie-rosse ceci-scatola ceci-secchi fagioli-rossi fagioli-neri fagioli-neri-secchi fagioli-cannellini " +
+                "cannellini-secchi fagioli-bianchi-spagna fagioli-freschi fagioli-salsa fave-secche legumi-misti piselli-surgelati",
             "uova" to "uova",
-            "formaggio" to "parmigiano pecorino-romano gruyere appenzeller cheddar feta scamorza emmental formaggio-spalmabile mozzarella ricotta gorgonzola " +
-                "mascarpone provolone caciocavallo fontina taleggio",
-            "tofu" to "tofu",
+            "formaggio" to "parmigiano grana-padano pecorino-romano pecorino-sardo gruyere appenzeller cheddar edam emmental feta scamorza mozzarella ricotta " +
+                "formaggio-spalmabile caciocavallo caciotta casera montasio brie primosale sottilette",
+            "tofu e seitan" to "tofu seitan",
         )
         val BASES = groups(
-            "pasta" to "spaghetti pasta-corta linguine fettuccine-uovo capelli-angelo lasagne noodles-uovo noodles-grano noodles-riso gnocchi",
+            "pasta" to "spaghetti linguine pasta-corta capelli-angelo fettuccine-uovo malloreddus orecchiette fileja pizzoccheri " +
+                "noodles-uovo noodles-grano noodles-riso noodles-istantanei",
             "riso" to "riso-risotto riso-bomba riso-basmati riso-comune riso-integrale riso-jasmine",
             "patate" to "patate patate-novelle patata-dolce",
-            "pane" to "pane-cassetta pane piadina-wrap",
-            "cereali" to "bulgur grits polenta farro orzo couscous quinoa",
+            "pane" to "pane-fresco pane-cassetta impasto-pane piadina-wrap tortilla-mais",
+            "cereali" to "bulgur grits orzo-perlato quinoa semolino farina-mais-precotta",
         )
 
         fun hash(seed: Int, id: String): Int {

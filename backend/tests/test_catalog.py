@@ -1,3 +1,4 @@
+import hashlib
 import json
 
 import pytest
@@ -25,7 +26,23 @@ def test_every_recipe_is_traceable(catalog):
         assert recipe["verified"] and source["url"].startswith("https://") and source["license"]
         assert len(source["sha256"]) == 64 and source["retrievedOn"]
         assert recipe["servings"] > 0 and recipe["totalMinutes"] > 0 and recipe["steps"]
-        assert (DATA / "recipes/sources" / f"{recipe['id']}.md").exists()
+        name = f"wikibooks-it/{recipe['id']}.wiki" if source["id"] == "wikibooks-it" else f"{recipe['id']}.md"
+        archived = (DATA / "recipes/sources" / name).read_text("utf-8")
+        assert hashlib.sha256(archived.encode()).hexdigest() == source["sha256"], recipe["id"]
+
+
+def test_adapted_texts_say_what_changed_and_keep_the_license(catalog):
+    adapted = [r["source"] for r in catalog["recipes"] if r["source"]["license"] == "CC BY-SA 4.0"]
+    assert len(adapted) >= 50
+    for source in adapted:
+        assert source["author"] and "stessa licenza" in source["notice"] and "oldid=" in source["url"]
+        assert source["licenseUrl"].startswith("https://creativecommons.org/licenses/by-sa/4.0/")
+
+
+def test_there_is_enough_variety(catalog):
+    mains = [r for r in catalog["recipes"] if r["kind"] not in {"colazione", "contorno"}]
+    assert len(mains) >= 150 and len({r["title"] for r in mains}) == len(mains)
+    assert sum(r["cuisine"] == "italiana" for r in mains) >= 60
 
 
 def test_allergens_and_diet_follow_from_ingredients(catalog):

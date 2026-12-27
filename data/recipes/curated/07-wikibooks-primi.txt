@@ -1,0 +1,452 @@
+@ malloreddus-campidanese
+f: wikibooks-it | Malloreddos alla campidanese
+t: Malloreddus alla campidanese
+c: italiana
+k: primo
+m: 20 | portate a cottura per circa 20 minuti
+i: malloreddus | 400 g malloreddus
+i: passata | 600 g salsa di pomodoro
+i: salsiccia | 400 g salsiccia fresca
+i: zafferano | 1 bustina zafferano | =0.15 | una bustina, circa 0,15 g
+i: aglio | 1 spicchio aglio
+i: cipolla | ½ cipolla
+i: olio-evo | olio
+i: sale | sale
+i: pecorino-sardo | del buon pecorino sardo di Gavoi
+s: Taglia la salsiccia a pezzetti di circa 8 mm.
+s: Fai un soffritto con un goccio d'olio, l'aglio e la cipolla, poi aggiungi la salsiccia.
+s: Unisci la salsa di pomodoro, lo zafferano e il sale e cuoci per circa 20 minuti.
+s: Intanto porta a bollore l'acqua salata, cuoci i malloreddus e scolali al dente.
+s: Condisci con la salsa e con il pecorino sardo.
+
+@ pizzoccheri
+f: wikibooks-it | Pizzoccheri
+t: Pizzoccheri della Valtellina
+c: italiana
+k: primo
+m: 15 | per circa 5 minuti | Cuocere per altri 10 minuti
+i: pizzoccheri | una confezione da 500 g di pizzoccheri
+i: verza | 400/500 g di verze tagliate a pezzi
+i: patate | 2 patate
+i: burro | 250 g di burro
+i: casera | 250 g di formaggio Casera stagionato ++ 250 g di formaggio Casera grasso
+i: aglio | 4 spicchi d'aglio
+i: salvia | Salvia
+i: pepe-nero | Pepe nero
+i: sale | Sale.
+n: 333 g. (2/3 del totale) di farina di grano saraceno
+n: 166 g. (1/3 del totale) di farina bianca
+n: Acqua;
+s: Fai bollire in abbondante acqua la verza a pezzi e le patate a dadini per circa 5 minuti, poi sala e aggiungi i pizzoccheri.
+s: A parte soffriggi l'aglio e la salvia nel burro.
+s: Cuoci la pasta e le verdure per altri 10 minuti circa, poi scola.
+s: Unisci i formaggi a dadini e versa sopra il burro aromatizzato. Servi molto caldo, con il pepe.
+
+@ riso-patate-cozze
+f: wikibooks-it | Riso, patate e cozze
+t: Riso, patate e cozze
+c: italiana
+k: piatto_unico
+m: 65 | in forno a 160° per 5 minuti | per circa un'ora
+i: riso-comune | 400 gr di riso
+i: cozze | 1 kg di cozze
+i: patate | 1 kg di patate
+i: pomodori-pelati | pomodoro pelato
+i: aglio | 1 spicchio d'aglio
+i: cipolla | 1 cipolla
+i: zucchine | 1 zucchina
+i: prezzemolo | 1 mazzetto di prezzemolo | =40 | un mazzetto
+i: pecorino-romano | una spolverata di formaggio | tt | la fonte non dice quale formaggio
+i: olio-evo | olio extravergine d'oliva, sale e pepe q.b.
+i: sale | olio extravergine d'oliva, sale e pepe q.b.
+i: pepe-nero | olio extravergine d'oliva, sale e pepe q.b.
+s: Apri le cozze in padella e togli metà dei gusci.
+s: Sul fondo della teglia metti cipolla affettata sottile, aglio, pomodoro pelato, zucchina a fette sottili, prezzemolo, olio, sale, pepe e una spolverata di formaggio.
+s: Fai uno strato di patate a fette sottili e condiscilo con olio, sale, formaggio e pomodoro.
+s: Copri con le cozze, poi con il riso crudo, e condisci allo stesso modo.
+s: Chiudi con un altro strato di patate condite.
+s: Inforna a 160 °C per 5 minuti.
+s: Versa acqua bollente fino a coprire gli strati e inforna di nuovo per circa un'ora, finché l'acqua è quasi assorbita e si forma una crosta croccante.
+
+@ orecchiette-obbedisco
+f: wikibooks-it | Pasta Obbedisco
+t: Orecchiette con broccolo, peperone e pancetta
+c: italiana
+k: primo
+m: 41 | attendere un minuto | per 30/40 minuti
+i: orecchiette | 500 g orecchiette
+i: broccoli | 1 broccolo di medie dimensioni
+i: peperoni | 1 peperone rosso
+i: pancetta-cubetti | 150g di pancetta in dadini
+i: passata | 300 ml di passata di pomodoro
+i: vino-bianco | mezzo bicchiere di vino bianco
+i: olio-evo | un cucchiaio di olio d'oliva
+i: sale | sale e olio
+i: parmigiano | aggiungere parmigiano a piacere
+n: vino bianco
+s: Lava broccolo e peperone e tagliali a pezzi piccoli.
+s: Soffriggi la pancetta in un tegame con un cucchiaio d'olio.
+s: Aggiungi broccolo, peperone e un pizzico di sale, aspetta un minuto e sfuma con mezzo bicchiere di vino bianco.
+s: Unisci un bicchiere d'acqua e la passata e cuoci a fuoco medio-basso per 30-40 minuti.
+s: Intanto lessa le orecchiette in abbondante acqua.
+s: Mescola le orecchiette con la salsa e completa con parmigiano a piacere.
+
+@ risotto-asparagi
+f: wikibooks-it | Risotto con gli asparagi
+t: Risotto con gli asparagi
+c: italiana
+k: primo
+m: 24 | per una decina di minuti | a metà cottura (circa 7 minuti) | a metà cottura (circa 7 minuti)
+i: asparagi | 500 g di asparagi bianchi
+i: riso-risotto | 300 g di riso vialone nano
+i: cipolla | 75 g di cipolla
+i: sedano | 1 costa di sedano (circa 30 grammi)
+i: burro | 50 g di burro
+i: grana-padano | 50 g di Grana grattugiato
+i: brodo-vegetale | 1,5 l di brodo
+i: vino-bianco | 1/2 bicchiere di vino bianco secco
+i: concentrato-pomodoro | conserva di pomodoro (una puntina di cucchiaio) | tt | facoltativo, serve solo per il colore
+i: panna | due o tre cucchiai di panna
+i: olio-evo | una cucchiaiata di olio | =15 | una cucchiaiata
+i: pepe-bianco | pepe bianco
+n: panna fresca
+n: olio extra vergine di oliva
+s: Raschia i gambi degli asparagi, togli la parte legnosa e lavali. Tagliali a pezzetti di circa 1 cm e metti da parte le punte.
+s: Scalda il brodo in una pentola a parte.
+s: In una casseruola prepara un soffritto con cipolla, sedano, metà del burro e una cucchiaiata d'olio. Lascia ammorbidire il resto del burro fuori dal frigo.
+s: Dopo circa un minuto aggiungi gli asparagi senza le punte e lascia insaporire a fuoco lento per una decina di minuti, senza farli scurire.
+s: Aggiungi il riso, tostalo mescolando, bagna con il vino e fallo evaporare a fiamma alta.
+s: Aggiungi il brodo bollente un mestolo alla volta, mescolando.
+s: A metà cottura, dopo circa 7 minuti, unisci le punte e, se vuoi, la conserva di pomodoro.
+s: A fine cottura togli dal fuoco e manteca con il resto del burro, due o tre cucchiai di panna e il grana. Spolvera di pepe bianco nel piatto.
+
+@ risotto-milanese-vegetariano
+f: wikibooks-it | Risotto alla milanese (vegetariano)
+t: Risotto alla milanese vegetariano
+c: italiana
+k: primo
+m: 21 | tostarlo per 3 minuti | 16-18 minuti
+i: riso-risotto | 320/350 g di riso Carnaroli
+i: brodo-vegetale | almeno un litro di brodo bollente
+i: parmigiano | 60 g di Parmigiano reggiano
+i: caciotta | 30 g di caciotta di pecorino fresco
+i: cipolla | 1 cipolla
+i: olio-evo | 4 cucchiai di olio di oliva extravergine
+i: vino-bianco | 1/2 bicchiere di vino bianco secco
+i: zafferano | zafferano (in pistilli o 3 bustine) | =0.45 | 3 bustine da circa 0,15 g
+n: brodo di verdure (o brodo vegetale liofilizzato)
+s: In una casseruola larga e bassa soffriggi nell'olio, a fuoco lieve, la cipolla affettata sottile senza farla imbiondire.
+s: Alza la fiamma, aggiungi il riso e tostalo per 3 minuti. Da qui conta 16-18 minuti di cottura.
+s: Tieni la fiamma viva e versa almeno un litro di brodo bollente. Se serve, più avanti aggiungi poca acqua molto calda alla volta.
+s: Aggiungi lo zafferano. Dopo 8-9 minuti di cottura versa il vino bianco.
+s: Un minuto prima della fine unisci la caciotta a striscioline, falla sciogliere, poi aggiungi il parmigiano.
+s: Regola densità e sale: il risotto deve restare piuttosto morbido, ma non brodoso.
+
+@ risotto-pilota
+f: wikibooks-it | Risotto alla pilota
+t: Risotto alla pilota con salamelle
+c: italiana
+k: primo
+m: 12 | per 12 minuti
+r: 15 | lasciare riposare per un quarto d'ora
+i: riso-risotto | 400 gr di riso vialone nano
+i: salsiccia | 400 gr di salamelle di maiale |  | salamelle, cioè salsicce fresche
+i: burro | 80gr di burro
+i: parmigiano | 80 gr di parmigiano grattugiato
+s: Porta a bollore tanta acqua quanto è il volume del riso e salala poco.
+s: Versa il riso a imbuto, formando una montagnola che esca dall'acqua di pochi millimetri.
+s: Cuoci per 12 minuti, scuotendo ogni tanto la pentola per distribuire il riso.
+s: Spegni, copri, avvolgi la casseruola in un panno spesso e lascia riposare un quarto d'ora.
+s: Intanto sciogli il burro in un tegame e rosola le salamelle sgranate.
+s: Versa tutto sul riso, aggiungi il parmigiano e servi.
+
+@ risotto-uva-brie
+f: wikibooks-it | Risotto all'uva
+t: Risotto all'uva bianca e brie
+c: italiana
+k: primo
+m: 16 | per 1 minuto | Passati 15 minuti
+i: riso-risotto | 150 g di riso per risotti
+i: uva | 200 g di uva bianca apirena (senza semi) matura
+i: erba-cipollina | erba cipollina (o ½ cipolla) | tt | oppure mezza cipolla
+i: brie | brie a stagionatura intermedia (circa 4 mesi) | tt
+i: vino-bianco | ½ bicchiere di vino bianco
+i: brodo-vegetale | ½ litro di brodo di scalogno e sedano (o di dado vegetale)
+i: olio-evo | in una casseruola con 3 cucchiai di olio ++ Riscaldare 3 cucchiai di olio
+i: sale | olio, sale fino e pepe nero
+i: pepe-nero | olio, sale fino e pepe nero
+s: Fai appassire l'uva in una casseruola con 3 cucchiai d'olio. Verso la fine aggiungi 3 cucchiai di vino e un pizzico di pepe, fai asciugare, unisci mezzo mestolo di brodo e spegni.
+s: In una padella larga scalda altri 3 cucchiai d'olio con l'erba cipollina tritata per 1 minuto.
+s: Aggiungi il riso e fallo colorire mescolando, poi versa il resto del vino e lascia evaporare.
+s: Aggiungi il brodo un mestolo alla volta, mescolando finché si asciuga.
+s: A metà cottura unisci l'uva riscaldata e continua con il resto del brodo.
+s: Passati 15 minuti controlla la cottura del riso; se il brodo è finito aggiungi poca acqua calda.
+s: Spegni, manteca con il brie a dadini, regola di sale e condisci con un filo d'olio.
+
+@ risotto-parmigiana
+f: wikibooks-it | Risotto alla parmigiana
+t: Risotto alla parmigiana
+c: italiana
+k: primo
+m: 15 | per 15 minuti circa
+i: riso-risotto | ½ kg di riso
+i: brodo-vegetale | 1,5 L di brodo vegetale
+i: cipolla | 1 cipolla tritata finemente
+i: parmigiano | 100 g di parmigiano grattugiato
+i: vino-bianco | ½ bicchiere di vino bianco
+i: olio-evo | olio
+i: burro | burro
+i: pepe-nero | pepe
+i: sale | sale q.b.
+s: In una casseruola larga fai imbiondire la cipolla nell'olio, mescolando.
+s: Aggiungi il riso e fagli assorbire l'olio continuando a mescolare.
+s: Bagna con il vino, lascialo evaporare e aggiungi una spolverata di pepe.
+s: Versa un paio di mestoli di brodo caldo alla volta, mescolando, per circa 15 minuti.
+s: A un paio di minuti dalla fine aggiungi metà del parmigiano.
+s: Togli dal fuoco, manteca con burro e il resto del parmigiano e regola di sale.
+
+@ fusilli-partenopea
+f: wikibooks-it | Fusilli alla Partenopea
+t: Fusilli al forno alla partenopea
+c: italiana
+k: primo
+m: 15 | Far cuocere per circa 10 minuti | per circa 5 min
+i: pasta-corta | 500 g fusilli
+i: pomodori-pelati | 500 g pomodori pelati
+i: olio-evo | 100 g di olio | =109 | 100 g di olio sono circa 109 ml
+i: mozzarella | 120 g di mozzarella
+i: pecorino-romano | 50 g di pecorino
+i: sale | sale, pepe e origano q.b.
+i: pepe-nero | sale, pepe e origano q.b.
+i: origano | sale, pepe e origano q.b.
+s: In una teglia scalda l'olio con i pomodori e la mozzarella a fettine. Aggiungi sale, pepe e origano e cuoci per circa 10 minuti.
+s: Lessa i fusilli e mescolali al sughetto con il pecorino grattugiato.
+s: Passa in forno caldo per circa 5 minuti. È buona anche fredda.
+
+@ penne-arrabbiata
+f: wikibooks-it | Penne all'arrabbiata
+t: Penne all'arrabbiata
+c: italiana
+k: primo
+m: 10 | una decina di minuti
+i: pasta-corta | 400 g di penne
+i: pomodori-pelati | 500 gr di pelati sgocciolati
+i: aglio | 2 spicchi d'aglio
+i: peperoncino-secco | 2/3 peperoncini piccanti | =3 | 2 o 3 peperoncini
+i: olio-evo | olio extravergine
+i: prezzemolo | prezzemolo fresco
+i: sale | sale q.b.
+s: Scalda l'olio in un tegame e soffriggi l'aglio tritato con il peperoncino spezzettato.
+s: Quando l'aglio è appena dorato aggiungi i pomodori e il sale e cuoci una decina di minuti a fuoco medio, senza coperchio.
+s: Lessa le penne in abbondante acqua salata per il tempo indicato sulla confezione e condiscile con il sugo.
+s: Spolvera con il prezzemolo tritato.
+
+@ gnocchi-zucca
+f: wikibooks-it | Gnocchi di zucca
+t: Gnocchi di zucca burro e salvia
+c: italiana
+k: primo
+m: 40 | per 20/30 minuti | per una decina di minuti
+i: zucca | 1 Kg. di zucca
+i: farina-00 | 100/200 grammi di farina
+i: uova | 1 uovo
+i: grana-padano | Formaggio grana, quanto basta
+i: burro | Burro, quanto basta
+i: sale | Sale, quando basta
+i: noce-moscata | Noce moscata, quando basta
+i: salvia | Salvia fresca, quando basta
+s: Pela la zucca, togli i semi e tagliala a pezzi medi.
+s: Cuocila su un cestello, senza che tocchi l'acqua: 10 minuti in pentola a pressione oppure 20-30 minuti in una pentola normale.
+s: Scolala bene, lasciala evaporare per una decina di minuti e passala al passaverdura.
+s: Mescola la zucca con l'uovo e la farina, poi aggiungi grana, noce moscata e sale a piacere.
+s: Fai scivolare mezzo cucchiaio di impasto alla volta nell'acqua salata che bolle e scola gli gnocchi quando vengono a galla.
+s: Man mano tienili in forno a 100 °C con un po' di burro. Servi con burro fuso, salvia e grana.
+
+@ maccheroni-melanzane
+f: wikibooks-it | Maccheroni alle melanzane
+t: Maccheroni con melanzane e caciocavallo
+c: italiana
+k: primo
+m: 15 | per 15 minuti circa
+r: 60 | per almeno un'ora
+i: pasta-corta | 400 g di maccheroni
+i: pomodori-pelati | 400 g di pomodori pelati
+i: melanzane | 300 g di melanzane
+i: caciocavallo | caciocavallo grattugiato
+i: basilico | qualche fogliolina di basilico
+i: aglio | 1 spicchio
+i: olio-evo | olio
+i: sale | sale
+i: peperoncino-secco | peperoncino
+i: pepe-nero | sale e pepe
+s: Sbuccia le melanzane, tagliale a dadini, salale e lasciale in un colapasta per almeno un'ora. Poi asciugale.
+s: Spezzetta i pomodori. In un tegame fai dorare uno spicchio d'aglio schiacciato, toglilo e aggiungi le melanzane.
+s: Soffriggi a fuoco basso, poi unisci pomodori, basilico tritato, sale, pepe e peperoncino.
+s: Cuoci la salsa per circa 15 minuti e condisci i maccheroni lessati in abbondante acqua salata. Completa con il caciocavallo.
+
+@ spaghetti-tonno-origano
+f: wikibooks-it | Spaghetti tonno e origano
+t: Spaghetti tonno e origano
+c: italiana
+k: primo
+m: 20 | Tempo totale: 20 minuti circa
+i: spaghetti | 400 g di spaghetti
+i: passata | 200 g di passata di pomodoro
+i: tonno-scatola | 200 g di tonno
+i: aglio | 1 spicchio d'aglio
+i: origano | 1 manciata di origano | tt | una manciata
+i: peperoncino-secco | peperoncino q.b.
+i: sale | sale q.b.
+i: olio-evo | olio (se non è già nel tonno)
+i: parmigiano | Servire cospargendo di parmigiano
+n: Pentola
+n: Padella
+n: Scolapasta
+n: Cucchiaio di legno
+s: Porta a bollore l'acqua con il coperchio, sala e butta gli spaghetti.
+s: In padella soffriggi il tonno con il suo olio, uno spicchio d'aglio e il peperoncino.
+s: Aggiungi il pomodoro, un pizzico di sale e una manciata di origano e mescola.
+s: Scola gli spaghetti un po' al dente, uniscili al sugo e servi con il parmigiano.
+
+@ fileja-nduja
+f: wikibooks-it | Fileja e Nduja piccante
+t: Fileja con 'nduja e cipolla di Tropea
+c: italiana
+k: primo
+m: 25 | per 5 minuti | cuocere per 20 minuti
+i: fileja | 500g Fileja
+i: nduja | 250g Nduja
+i: passata | 400g Salsa di pomodoro
+i: cipolla-rossa | 1 cipolla rossa di Tropea
+i: olio-evo | 50g di olio extravergine di oliva | =54 | 50 g di olio sono circa 54 ml
+i: sale | sale quanto basta
+i: pecorino-romano | una spruzzata di buon Pecorino di Monte Poro | tt | la fonte usa il pecorino del Monte Poro
+s: Togli il budello alla 'nduja e ammorbidiscila in un piatto schiacciandola con una forchetta.
+s: Affetta la cipolla e soffriggila a fiamma dolce nell'olio per 5 minuti.
+s: Aggiungi la 'nduja e falla sciogliere, con qualche cucchiaio d'acqua se il fondo si asciuga.
+s: Unisci la salsa di pomodoro, cuoci per 20 minuti e regola di sale.
+s: Lessa i fileja in acqua salata per il tempo indicato sulla confezione, scolali al dente e saltali nel sugo a fiamma vivace.
+s: Servi con una spolverata di pecorino.
+
+@ passatelli-brodo
+f: wikibooks-it | Passatelli in brodo
+t: Passatelli in brodo
+c: italiana
+k: primo
+m: 5 | cuocere per 5 minuti
+r: 120 | non meno di due ore
+i: parmigiano | 200 g formaggio Parmigiano grattugiato
+i: pangrattato | 200 g pane secco grattugiato
+i: uova | 4 uova
+i: noce-moscata | un pizzico abbondante di noce moscata grattugiata | tt | un pizzico abbondante
+i: sale | sale q.b.
+i: brodo-manzo | Portare ad ebolizione il brodo | tt | la fonte non indica quanto brodo
+s: Amalgama parmigiano, pangrattato, uova, noce moscata e sale. Meglio preparare l'impasto almeno due ore prima.
+s: Passa l'impasto nell'apposito arnese o in uno schiacciapatate a fori larghi, ottenendo dei vermicelli.
+s: Porta a bollore il brodo e versaci i passatelli.
+s: Cuoci per 5 minuti e servi con abbondante parmigiano.
+
+@ zuppa-imperiale
+f: wikibooks-it | Zuppa imperiale
+t: Zuppa imperiale in brodo
+c: italiana
+k: zuppa
+m: 20 | in forno a 200 gradi per circa 15 minuti | per circa 5 minuti
+i: semolino | 120 g di semolino
+i: parmigiano | 120 g di formaggio parmigiano grattugiato
+i: burro | 80 g di burro
+i: uova | 4 uova
+i: noce-moscata | 1 grattugiata abbondante di noce moscata | tt | una grattugiata abbondante
+i: sale | 1 pizzico di sale | tt | un pizzico
+i: brodo-manzo | Cuocere in brodo di carne | tt | la fonte non indica quanto brodo
+s: Sbatti un po' le uova in una terrina, aggiungi tutti gli altri ingredienti e amalgama bene.
+s: Stendi il composto in una teglia grande con carta da forno, in uno strato di 1-1,5 cm.
+s: Inforna a 200 °C per circa 15 minuti: deve asciugarsi senza colorire troppo.
+s: Quando è freddo taglialo a cubetti piccoli.
+s: Cuoci i cubetti nel brodo di carne per circa 5 minuti e servi con abbondante parmigiano.
+
+@ pasta-fagioli
+f: wikibooks-it | Pasta e fagioli | Seconda ricetta
+t: Pasta e fagioli freschi
+c: italiana
+k: zuppa
+m: 35 | per circa 5 minuti | per circa 30 minuti
+i: fagioli-freschi | 600 g di fagioli freschi
+i: pasta-corta | 300 g di cannolicchi
+i: pancetta-fresca | 2 fettine di pancetta | =60 | 2 fettine da circa 30 g
+i: pomodori | 150 g di pomodoro
+i: sedano | 1 costa di sedano
+i: carote | 1 carota
+i: cipolla | 1 cipolla piccola
+i: olio-evo | olio di oliva
+i: sale | sale q.b.
+i: pepe-nero | pepe q.b
+s: Trita finemente sedano, carota, cipolla e pancetta.
+s: Falli imbiondire nell'olio, aggiungi il pomodoro e cuoci per circa 5 minuti.
+s: Aggiungi acqua, portala a bollore e unisci i fagioli.
+s: Cuoci per circa 30 minuti, poi aggiungi la pasta e portala a cottura.
+
+@ gnocchetti-ricotta
+f: wikibooks-it | Gnocchetti di ricotta
+t: Gnocchetti di ricotta al pomodoro
+c: italiana
+k: primo
+m: 2 | per un paio di minuti
+i: ricotta | 250 g ricotta
+i: parmigiano | 100 g parmigiano grattugiato
+i: farina-00 | 4 cucchiai di farina
+i: passata | un sugo leggero di pomodoro ed origano | tt | la fonte non indica la dose del condimento
+i: origano | un sugo leggero di pomodoro ed origano | tt
+s: Impasta ricotta, parmigiano e farina fino a una massa liscia. Se è troppo appiccicosa aggiungi poca farina alla volta.
+s: Forma dei rotoli spessi un dito e taglia gli gnocchi: più sono piccoli, prima cuociono.
+s: Cuocili in acqua salata che bolle per un paio di minuti.
+s: Condisci con un sugo leggero di pomodoro e origano.
+
+@ calzone-forno
+f: wikibooks-it | Calzone al forno
+t: Calzone al forno con ricotta e prosciutto
+c: italiana
+k: piatto_unico
+m: 30 | in forno a 200° per circa mezz'ora
+i: impasto-pane | 600 g. di pasta da pane
+i: prosciutto-cotto | 100 g. di prosciutto cotto
+i: ricotta | 200 g. di ricotta
+i: uova | 1 uovo
+i: mozzarella | 100 g. di mozzarella
+i: parmigiano | 50 g. di parmigiano grattugiato
+i: sale | sale quanto basta
+i: farina-00 | poca farina
+s: Taglia a dadini la mozzarella e a striscioline il prosciutto.
+s: Lavora la ricotta in una terrina finché è morbida, poi unisci mozzarella, prosciutto, uovo e parmigiano. Sala leggermente.
+s: Stendi la pasta in un cerchio spesso circa 5 mm, metti il ripieno e ripiega in due, chiudendo bene i bordi.
+s: Infarina una piastra, appoggia il calzone e inforna a 200 °C per circa mezz'ora.
+
+@ sfincione
+f: wikibooks-it | Sfincione
+t: Sfincione palermitano
+c: italiana
+k: piatto_unico
+m: 40 | infornare per 20 minuti | infornare per altri 20 minuti
+r: 360 | Fate lievitare per altre 3 ore
+i: farina-00 | 500 g di farina
+i: zucchero | 1 cucchiaio di zucchero
+i: lievito-birra | 10 g di lievito
+i: pomodori | 200 g di pomodori
+i: cipolla | 100 g di cipolle
+i: concentrato-pomodoro | 50 g di concentrato di pomodoro
+i: pangrattato | 50 g di pane grattugiato
+i: primosale | 200 g di formaggio fresco
+i: acciughe-sale | 50 g di alici sotto sale
+i: limone | succo di mezzo limone
+i: olio-evo | due cucchiai di olio
+i: sale | sale q.b.
+i: pepe-nero | pepe q.b.
+i: pecorino-romano | formaggio pecorino grattugiato q.b.
+i: origano | origano a piacere
+s: Sciogli il lievito in acqua tiepida con un cucchiaino di zucchero e aspetta che faccia la schiuma.
+s: Versalo al centro della farina, incorpora il liquido, sala con moderazione e impasta a lungo. Copri e lascia lievitare per tre ore.
+s: Intanto scotta i pomodori mezzo minuto in acqua bollente, pelali e tritali. Fai appassire le cipolle affettate in due cucchiai d'olio, unisci pomodori, concentrato, sale e pepe e cuoci venti minuti a fuoco dolce con poca acqua.
+s: Tosta il pangrattato in padella con qualche goccia d'olio finché è dorato. Taglia il primosale a dadini.
+s: Stendi la pasta alta 3 cm nella teglia, fai delle fossette con le dita e copri con metà del sugo. Lascia lievitare altre 3 ore.
+s: Inforna per 20 minuti a 200 °C.
+s: Sforna, distribuisci il resto del sugo, il primosale e le alici pulite. Spolvera con origano e pangrattato tostato, bucherella, condisci con un filo d'olio e inforna altri 20 minuti a 180 °C. Va gustato freddo.

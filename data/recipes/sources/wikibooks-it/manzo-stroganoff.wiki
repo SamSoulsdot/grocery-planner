@@ -1,0 +1,50 @@
+title: Libro di cucina/Ricette/Manzo alla Stroganoff
+revision: 384483
+timestamp: 2020-09-25T08:44:39Z
+---
+Manzo alla Strogonoff
+
+==Tempi==
+Tempo di preparazione: 25 minuti
+
+Tempo di cottura: 20 minuti
+
+== Ingredienti ==
+Per '''4''' persone:
+
+*400 g di polpa di [[w:manzo|manzo]]
+*150 g [[w:Champignon|funghi champignon]]
+*1 [[w:Allium cepa|cipolla]] grande
+*25 g di [[w:burro|burro]]
+*1 cucchiaio d'[[w:olio'oliva|olio d'oliva]]
+*125 ml [[W:vino|vino bianco]]
+*1 cucchiaino [[w:paprica|paprica]] dolce
+*100 ml [[w:panna|panna]]
+*1 cucchiaino [[w:senape|senape]] forte
+*[[w:sale|sale]] q.b.
+*[[w:pepe|pepe]] q.b.
+
+== Preparazione ==
+#Tagliare finemente la cipolla.
+#Scaldare in una padella grande metà del burro con un cucchiaio d'olio e far imbiondire e ammorbidire la cipolla per un paio di minuti.
+#Pulire bene gli champignon e tagliarli finemente. 
+#Aggiungere i funghi e cuocere per altri cinque minuti, mescolando frequentemente.
+#Tagliare la polpa di manzo a striscioline alte un dito e lunghe 5 cm. 
+#Aggiungere ai funghi l'altra metà del burro e la polpa di manzo lasciando soffriggere la carne nella salsa di funghi.
+#Una volta che la carne si è colorita, aggiungere il vino bianco, la paprica, il sale e il pepe e portare ad ebollizione.
+#Abbassare il fuoco e far cuocere per altri 5 minuti.
+#Unire la panna e la senape e cuocere per altri 5 minuti prima di servire il piatto.
+
+== Presentazione ==
+Servire con del riso in bianco, del purè di patate o delle tagliatelle fresche.
+
+== Storia ==
+Questa preparazione non è un piatto tradizionale russo, ma una creazione della fine ottocento, inventata dal cuoco di un politico russo [[w:Alexander Grigoriyevich Stroganov|Alexander Grigoriyevich Stroganov]], erede di una nota famiglia di Odessa.
+
+La ricetta si trovava già nei libri di cucina dell'inizio del XX secolo, ma fu solo in epoca sovietica che divenne popolare, grazie al sistema di ristorazione collettivistico.
+{{libro di cucina}}
+
+[[Categoria:Ricette russe|Manzo Stroganoff]]
+[[Categoria:Secondi piatti-Carne|Manzo]]
+
+[[en:Cookbook:Beef Stroganoff]]

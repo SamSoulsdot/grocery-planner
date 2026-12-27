@@ -110,6 +110,8 @@ data class RecipeSource(
     val licenseUrl: String,
     val retrievedOn: String,
     val sha256: String,
+    /** Che cosa ha cambiato l'app rispetto all'originale, quando la licenza chiede di dirlo. */
+    val notice: String? = null,
 )
 
 @Serializable
@@ -135,9 +137,21 @@ data class Recipe(
     val verified: Boolean,
     /** Per porzione. null se per una parte importante degli ingredienti mancano dose o valori. */
     val nutrition: Nutrition? = null,
+    /** Dosi presunte dietro i valori, per gli ingredienti che la fonte lascia a piacere. */
+    val nutritionNote: String? = null,
 ) {
     val containsAlcohol: Boolean get() = "alcol" in flags
     val mayUseAnimalRennet: Boolean get() = "caglio_animale" in flags
+
+    /** La fonte non dice quanto dura la preparazione: [totalMinutes] è solo la parte dichiarata. */
+    val timeIsPartial: Boolean get() = prepMinutes == null
+
+    /** Tempo da usare nei filtri: con la preparazione ignota si resta larghi, per non promettere piatti troppo veloci. */
+    val prudentMinutes: Int get() = totalMinutes + if (timeIsPartial) UNKNOWN_PREP_MINUTES else 0
+
+    companion object {
+        const val UNKNOWN_PREP_MINUTES = 15
+    }
 }
 
 @Serializable

@@ -1,0 +1,42 @@
+title: Libro di cucina/Ricette/Polpettone di melanzane
+revision: 384623
+timestamp: 2020-09-25T09:14:53Z
+---
+==Ingredienti==
+Per '''4''' persone
+* 1 kg [[w:melanzane|melanzane]]
+* ½ kg patate
+* 1 [[w:cipolla|cipolla]]
+* 2 uova
+* 50 g formaggio grattugiato (ci vorrebbe la formaggella di S.Stefano d'Aveto stagionata ma va bene anche il grana o il pecorino)
+* pane grattugiato
+* maggiorana (od origano)
+* olio di oliva
+* sale
+
+==Preparazione==
+
+#Tagliare le melanzane a dadolata e salarle abbondantemente per spurgarle.
+#Soffriggere la cipolla in olio di oliva e saltare le melanzane fino ad asciugarle (ridurle di circa la metà del volume iniziale) e farne purea.
+#Lessare al dente le patate, sbucciarle e farne purea.
+#Unire la purea di melanzane con quella di patate
+#Aggiungere le uova, il formaggio e la maggiorana
+#Salare quanto basta e amalgamare il tutto.
+#Ungere una teglia da forno e stendere il pangrattato sul fondo
+#Stendere la purea su tutta la superficie (spessore fra cm. 1 e cm. 4, a piacere) e rendere ruvida la superficie con una forchetta
+#Stendere un poco di pangrattato sulla superficie e ungere con un filo d'olio.
+#Cuocere in forno caldo (25-30 min. a 180° + 5 min. grill finale per la crosta).
+
+== Consigli ==
+* Servire tiepida.
+
+== Altri progetti==
+{{Interprogetto|w|w_preposizione=riguardante il|w_etichetta=polpettone di melanzane}}
+
+{{Avanzamento|75%|31 maggio 2008}}
+{{libro di cucina}}
+
+[[Categoria:Contorni-Verdure|Polpettone]]
+[[Categoria:Ricette regionali-Liguria|Polpettone]]
+[[Categoria:Melanzane|Polpettone di melanzane]]
+[[Categoria:Uova|Polpettone di melanzane]]

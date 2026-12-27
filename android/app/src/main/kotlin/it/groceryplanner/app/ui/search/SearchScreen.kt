@@ -28,6 +28,7 @@ import it.groceryplanner.app.ui.Dates
 import it.groceryplanner.app.ui.RecipeRoute
 import it.groceryplanner.app.ui.WorkspaceViewModel
 import it.groceryplanner.app.ui.appViewModel
+import it.groceryplanner.app.ui.capitalised
 import it.groceryplanner.app.ui.components.Choice
 import it.groceryplanner.app.ui.components.FilterRow
 import it.groceryplanner.app.ui.components.Heading
@@ -151,7 +152,7 @@ private fun LazyListScope.recipes(space: Workspace, matches: List<RecipeMatch>, 
 
 @Composable
 private fun RecipeRow(space: Workspace, match: RecipeMatch, open: (RecipeRoute) -> Unit) = ListRow(
-    match.recipe.title, detail = "${Format.minutes(match.recipe.totalMinutes)}, cucina ${match.recipe.cuisine}" +
+    match.recipe.title, detail = "${Format.time(match.recipe).capitalised()}, cucina ${match.recipe.cuisine}" +
         (if (match.because.isEmpty()) "" else ", con ${match.because.joinToString(" e ") { it.substringBefore(" (").lowercase() }}") + if (match.planned) ". Già nel piano" else "",
     onClick = { open(RecipeRoute(match.recipe.id, space.profile.people)) },
 )

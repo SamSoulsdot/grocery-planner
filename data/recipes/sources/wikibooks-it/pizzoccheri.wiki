@@ -1,0 +1,36 @@
+title: Libro di cucina/Ricette/Pizzoccheri
+revision: 384606
+timestamp: 2020-09-25T09:12:22Z
+---
+==Ingredienti==
+[[File:Pizzochero.jpg|220px|thumb|Pizzoccheri conditi alla maniera tradizionale]]
+Ingredienti per 5/6 persone:
+*una confezione da 500 g di pizzoccheri:
+** 333 g. (2/3 del totale) di farina di grano saraceno;
+** 166 g. (1/3 del totale) di farina bianca;
+** Acqua;
+*400/500 g di [[w:verza|verze]] tagliate a pezzi;
+*2 [[w:patata|patate]];
+*250 g di [[w:burro|burro]];
+*250 g di [[w:formaggio|formaggio]] Casera stagionato;
+*250 g di formaggio Casera grasso;
+*4 spicchi d'[[w:aglio|aglio]];
+*[[w:Salvia|Salvia]];
+* Pepe nero
+*Sale.
+
+==Preparazione==
+# Se volete fare anche la pasta dei pizzoccheri, mescolare la farina bianca e quella di grano saraceno, insieme al sale e a tanta acqua, per ottenere un impasto omogeneo;
+# Bollire in una pentola con abbondante acqua le verze e le patate, tagliate a dadini, per circa 5 minuti, salare e aggiungere la pasta dei pizzoccheri;
+# Soffriggere a parte l'aglio e la salvia nel burro;
+# Cuocere per altri 10 minuti circa, togliete dal fuoco e scolare;
+# Unire le verdure e i formaggi tagliati a dadini alla pasta e versateci sopra il burro aromatizzato;
+# Servire molto caldi, accompagnati da un buon vino valtellinese.
+
+== Altri progetti ==
+{{interprogetto|commons=Category:Pizzoccheri|w=Pizzoccheri}}
+
+{{Avanzamento|75%|6 agosto 2008}}
+{{libro di cucina}}
+
+[[Categoria:Ricette regionali-Lombardia|Pizzoccheri]]

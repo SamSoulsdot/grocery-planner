@@ -1,0 +1,63 @@
+title: Libro di cucina/Ricette/Pollo al limone
+revision: 384610
+timestamp: 2020-09-25T09:13:02Z
+---
+{{Infobox ricetta
+|nome=Pollo al limone
+|Immagine=Lemon Chicken on Rice.jpg
+|Alt=Pollo al limone con [[w:Oryza sativa|riso]]
+|Categoria=Primi piatti
+|Porzioni=4
+|Calorie=
+|Tempo=30 min + 3 min<ref>30 minuti per la preparazione della carne e della salsa, 3 minuti per la cottura della carne.</ref>
+|Difficoltà=3
+}}
+Il '''pollo al limone''' o '''pollo in salsa di limone''' è un piatto tipico della [[w:Cucina cinese|cucina cinese]], creato e tramandato non dalla cucina tradizionale ma dalle comunità cinesi sparse nel mondo.
+
+== Ingredienti ==
+per '''4''' persone
+
+* 1/2 Kg di petto di [[w:Gallus gallus domesticus|pollo]]
+* 80 mL di [[w:Brodo di pollo|brodo di pollo]]
+* 80 mL di succo di [[w:Citrus × limon|limone]]
+* 1 cucchiaio di [[w:Salsa di soia|salsa di soia]]
+* 50 g di [[w:Saccharum officinarum|zucchero di canna]]
+* 2 cucchiaini di buccia di limone grattugiata
+* 1 [[w:Uovo (alimento)|uovo]]
+* 1 cucchiaio di semi di [[w:Sesamum indicum|sesamo]] tostati al momento
+* [[w:Olio alimentare|olio]] per friggere q.b.
+* Maizena ([[w:Amido di mais|amido di mais]]) q.b.
+* [[w:Piper nigrum#Varietà di pepe e spezie erroneamente ad esso collegate|pepe bianco]] q.b.
+* [[w:Cloruro di sodio|sale]] q.b.
+
+== Preparazione ==
+=== La salsa ===
+#In un tegamino mescolare assieme il brodo, il succo di limone, la salsa di soia, lo zucchero e la buccia di limone.
+#Portare ad ebollizione a fuoco medio.
+#Aggiungere due cucchiaini di maizena precedentemente sciolti in due cucchiaini d'acqua e mescolare.
+#Continuare a far bollire fino all'addensamento della salsa.
+
+=== Il pollo ===
+#Miscelare l'uovo, il sale e il pepe, precedentemente pestato in un mortaio se utilizzato in grani.
+#Ricoprire la carne con uno strato di maizena e immergerlo nell'uovo, per poi ricoprirlo nuovamente con la maizena.
+#Far riposare la carne per cinque minuti, in modo da far aderire bene lo strato di maizena e uovo.
+#Scaldare l'olio in un [[w:Wok|wok]] e friggere il pollo fino alla doratura della superficie (circa 3 minuti).
+#Asciugare la carne lasciandola qualche minuto su della carta assorbente da cucina.
+#Tagliare il pollo in listelle, fettine, pezzetti o quello che si preferisce e adagiarle su un piatto da portata.
+#Ricoprire la carne con la salsa e i semi di sesamo tostati al momento.
+#Guarnire a piacere con fette di limone non troppo spesse.
+
+== Consigli ==
+Il brodo di pollo può essere sostituito con un qualsiasi preparato granulare o con il brodo da dado<ref>{{Cita web|url=http://www.buttalapasta.it/articolo/cucina-cinese-ricetta-del-pollo-al-limone/3743/|titolo=Cucina cinese: ricetta del pollo al limone|editore=ButtaLaPasta.it|autore= GIeGI|data=15 Luglio 2008|accesso=18 febbraio 2010}}</ref>.
+
+== Note ==
+<references />
+
+== Altri progetti ==
+{{Interprogetto|w=Pollo al limone}}
+{{libro di cucina}}
+
+[[Categoria:Ricette cinesi|{{SUBPAGENAME}}]]
+[[Categoria:Pollo|{{SUBPAGENAME}}]]
+[[Categoria:Primi piatti|{{SUBPAGENAME}}]]
+[[Categoria:Ricette al limone]]

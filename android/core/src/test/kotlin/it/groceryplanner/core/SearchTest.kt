@@ -35,7 +35,7 @@ class SearchTest {
         val recipes = space.search("pollo veloce senza latte").recipes.map { it.recipe }
         assertTrue(recipes.isNotEmpty())
         for (recipe in recipes) {
-            assertTrue(recipe.totalMinutes <= Query.QUICK_MINUTES, recipe.id)
+            assertTrue(recipe.prudentMinutes <= Query.QUICK_MINUTES, recipe.id)
             assertFalse(Allergen.MILK in recipe.allergens + recipe.possibleAllergens, recipe.id)
             assertTrue(recipe.ingredients.any { "pollo" in catalog.ingredient(it.ingredientId).name.lowercase() } || "pollo" in recipe.title.lowercase(), recipe.id)
         }

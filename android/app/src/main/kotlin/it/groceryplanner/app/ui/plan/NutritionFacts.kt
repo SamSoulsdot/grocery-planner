@@ -23,7 +23,7 @@ fun Nutrition.short(): String = "${kcal.roundToInt()} kcal, ${grams(protein)} di
 
 /** Valori per porzione e quanto coprono del fabbisogno di una giornata. */
 @Composable
-fun NutritionFacts(nutrition: Nutrition, goals: Set<NutritionGoal>) = Column {
+fun NutritionFacts(nutrition: Nutrition, note: String?, goals: Set<NutritionGoal>) = Column {
     Heading("Valori per porzione")
     val main = listOf(
         "Energia" to "${nutrition.kcal.roundToInt()} kcal", "Proteine" to grams(nutrition.protein), "Carboidrati" to grams(nutrition.carbs),
@@ -45,7 +45,10 @@ fun NutritionFacts(nutrition: Nutrition, goals: Set<NutritionGoal>) = Column {
     )
     val fits = goals.filter { it.score(nutrition) >= GOOD_FIT }
     if (fits.isNotEmpty()) Text("Adatta ai tuoi obiettivi: ${fits.joinToString(", ") { it.label.lowercase() }}.", Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge)
-    Muted("Stima sugli ingredienti crudi con una dose indicata. Cottura, marca e scarti la cambiano: non è un'indicazione medica.", Modifier.padding(top = 8.dp))
+    Muted(
+        listOfNotNull("Stima sugli ingredienti crudi, dati USDA. Cottura, marca e scarti la cambiano: non è un'indicazione medica.", note).joinToString(" "),
+        Modifier.padding(top = 8.dp),
+    )
 }
 
 private fun percent(share: Double) = if (share > 1) "oltre il 100%" else "${(share * 20).roundToInt() * 5}%"

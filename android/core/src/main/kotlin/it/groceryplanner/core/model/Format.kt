@@ -66,6 +66,9 @@ object Format {
         else -> "${total / 60} h ${total % 60} min"
     }
 
+    /** "25 min", oppure "almeno 25 min" se la fonte non dichiara la preparazione. */
+    fun time(recipe: Recipe): String = (if (recipe.timeIsPartial) "almeno " else "") + minutes(recipe.totalMinutes)
+
     /** Numero scritto con la virgola o il punto: "1,5", "1.200", "1.200,50". null se non valido. */
     fun parseNumber(text: String): Double? {
         val clean = text.trim().removePrefix("€").trim()

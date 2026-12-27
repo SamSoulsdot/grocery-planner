@@ -2,6 +2,24 @@
 
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e le versioni [SemVer](https://semver.org/lang/it/).
 
+## [0.3.0] - 2026-12-27
+
+### Aggiunto
+
+- Più supermercati: si scelgono tutti quelli in cui si va, si confrontano e si decide dove comprare ogni prodotto. Dividere la spesa viene
+  proposto solo se conviene anche contando il viaggio.
+- Cucine preferite, una o più: il piano parte da quelle.
+- Obiettivi: dieta bilanciata, più proteine, più fibre, più vitamine, più ferro, più calcio, meno grassi saturi. Si possono combinare.
+- Valori nutrizionali per porzione, stimati dai dati USDA, per le ricette con dosi abbastanza precise.
+- 104 ricette nuove, ora 199: 60 vengono da Wikibooks in italiano, le altre da Public Domain Recipes.
+- Ricerca unica di piatti, ingredienti e prodotti della lista, che capisce richieste come "pollo veloce senza latte".
+
+### Modificato
+
+- Grafica rifatta: carattere Alegreya Sans, colori e decoro ispirati alle maioliche, schermate più dirette.
+- I piani di settimane successive evitano i piatti proposti di recente.
+- Se la fonte non dice quanto dura la preparazione, l'app scrive "almeno" e nei filtri aggiunge 15 minuti.
+
 ## [0.2.0] - 2026-12-27
 
 ### Aggiunto

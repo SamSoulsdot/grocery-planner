@@ -1,0 +1,762 @@
+@ mundeghili
+f: wikibooks-it | Mundeghili
+t: Mundeghili, polpettine nella verza
+c: italiana
+k: secondo
+m: 30 | per 20-30 minuti
+r: 120 | Lasciare riposare l'impasto due ore
+i: macinato-manzo | 600 grammi di polpa di manzo
+i: verza | una decina di foglie di verza | =400 | circa 10 foglie da 40 g
+i: prosciutto-cotto | 100 grammi di prosciutto cotto
+i: pane-fresco | 50 grammi di mollica di pane bagnata nel latte
+i: latte-intero | bagnata nel latte q. b.
+i: parmigiano | 50 g di Parmigiano reggiano
+i: uova | 1 uovo intero
+i: prezzemolo | prezzemolo q. b.
+i: noce-moscata | noce moscata q. b.
+i: origano | origano q. b.
+i: sale | sale e pepe, q. b.
+i: pepe-nero | sale e pepe, q. b.
+i: burro | 50 gr. di burro o 4 cucchiai di olio di oliva
+i: vino-bianco | 1/2 bicchiere 50% vino bianco secco e 50% brodo vegetale | =50 | mezzo bicchiere, metà vino e metà brodo
+i: brodo-vegetale | 1/2 bicchiere 50% vino bianco secco e 50% brodo vegetale | =50 | mezzo bicchiere, metà vino e metà brodo
+i: passata | 8 cucchiai di passata di pomodoro
+s: Mescola carne, mollica bagnata nel latte, prosciutto tritato, parmigiano, uovo, prezzemolo e noce moscata. Lascia riposare due ore.
+s: Sbollenta le foglie di verza tenendole al dente, passale sotto l'acqua fredda e asciugale.
+s: Forma una decina di polpettine e avvolgile nella verza, fermandole se serve con uno spago.
+s: Scalda il burro in una casseruola da 22-24 cm e rosola le polpettine qualche minuto.
+s: Bagna con vino e brodo, aggiungi la passata, abbassa la fiamma al minimo, copri e cuoci per 20-30 minuti. Se il sugo si restringe troppo aggiungi poca acqua calda.
+s: Regola di sale e pepe, completa con l'origano e togli lo spago.
+
+@ polpettone-melanzane
+f: wikibooks-it | Polpettone di melanzane
+t: Polpettone di melanzane e patate
+c: italiana
+k: secondo
+m: 35 | 25-30 min. a 180° | 5 min. grill
+i: melanzane | 1 kg melanzane
+i: patate | ½ kg patate
+i: cipolla | 1 cipolla
+i: uova | 2 uova
+i: grana-padano | 50 g formaggio grattugiato
+i: pangrattato | pane grattugiato
+i: maggiorana | maggiorana (od origano)
+i: olio-evo | olio di oliva
+i: sale | sale
+s: Taglia le melanzane a dadini e salale bene perché perdano l'acqua.
+s: Soffriggi la cipolla nell'olio, aggiungi le melanzane e saltale finché si asciugano e si riducono di circa metà. Riducile in purea.
+s: Lessa le patate al dente, sbucciale e schiacciale.
+s: Unisci le due puree, aggiungi uova, formaggio e maggiorana, sala e amalgama.
+s: Ungi una teglia, spolvera il fondo di pangrattato e stendi la purea. Rendi ruvida la superficie con una forchetta, copri con poco pangrattato e un filo d'olio.
+s: Inforna a 180 °C per 25-30 minuti e chiudi con 5 minuti di grill. Servi tiepido.
+
+@ polpette-tonno-ricotta
+f: wikibooks-it | Polpette di tonno e ricotta
+t: Polpette di tonno e ricotta al forno
+c: italiana
+k: secondo
+m: 30 | per 25-30 minuti
+i: tonno-scatola | 200 g di tonno sott'olio
+i: ricotta | 200 g di ricotta cremosa
+i: uova | 2 uova
+i: capperi-sale | 10 g di capperi sott'aceto |  | la fonte usa capperi sott'aceto
+i: pangrattato | 100 g di pangrattato
+i: parmigiano | 50 g di Parmigiano Reggiano grattugiato
+i: prezzemolo | 1 cucchiaio di prezzemolo o basilico tritato
+i: limone | 1 limone
+i: olio-evo | olio d'oliva
+i: sale | sale e pepe
+i: pepe-nero | sale e pepe
+s: Scalda il forno a 180 °C.
+s: Sbatti le uova e amalgama bene il tonno sgocciolato con la ricotta. Aggiungi i capperi.
+s: Unisci poco sale, pepe, la scorza del limone, il prezzemolo, il parmigiano e metà del pangrattato.
+s: Distribuisci un filo d'olio in una pirofila. Con due cucchiai forma delle polpette piccole e passale nel resto del pangrattato.
+s: Inforna per 25-30 minuti e servi tiepide o fredde, con il succo del limone e un'insalata verde.
+
+@ rafanata
+f: wikibooks-it | Rafanata
+t: Rafanata, frittata lucana al rafano
+c: italiana
+k: secondo
+m: 40 | per circa 40 minuti
+i: uova | 5 uova
+i: patate | 300 g di patate
+i: rafano | 50 g di rafano
+i: pecorino-romano | 100 g di pecorino grattugiato
+i: sale | sale q.b.
+i: olio-evo | strutto o olio extravergine d'oliva q.b.
+o: Salumi come salame pezzente o soppressata (facoltativo) | facoltativi
+s: Lessa le patate in acqua leggermente salata, scolale e schiacciale.
+s: Sbuccia e grattugia il rafano.
+s: Sbatti le uova in una ciotola capiente con il pecorino e un pizzico di sale.
+s: Unisci patate e rafano.
+s: Ungi la teglia, versa il composto e cuoci in forno statico a 200 °C per circa 40 minuti, finché si forma una crosta colorata.
+s: Lascia intiepidire prima di servire.
+
+@ patate-laurenzana
+f: wikibooks-it | Patate alla laurenzanese
+t: Patate abbracciate di Laurenzana
+c: italiana
+k: piatto_unico
+m: 40 | per 30-40 minuti
+r: 30 | metterle in ammollo per 30 minuti
+i: patate | 500 gr. di patate
+i: uova | 4 uova intere
+i: pecorino-romano | 200 gr. di formaggio grattugiato (pecorino e/o parmigiano)
+i: salsiccia | 300 gr. di salsiccia
+i: olio-evo | olio evo q.b.
+i: sale | sale e pepe q.b.
+i: pepe-nero | sale e pepe q.b.
+o: 50 gr. di rafano (facoltativo) | facoltativo
+o: strutto q.b. | al suo posto basta l'olio
+s: Sbuccia le patate, tagliale a fette di medio spessore e mettile in ammollo per 30 minuti.
+s: Sbatti le uova con il formaggio e la salsiccia tagliata fine.
+s: Sciacqua e asciuga le patate e metti il composto tra due fette alla volta.
+s: Ungi la teglia, disponi le patate abbracciate e cospargile con altro formaggio.
+s: Inforna a 180 °C per 30-40 minuti, finché sono dorate.
+
+@ pollo-limone-cinese
+f: wikibooks-it | Pollo al limone
+t: Pollo al limone alla cinese
+c: cinese
+k: secondo
+p: 30 | Tempo=30 min
+m: 3 | (circa 3 minuti)
+r: 5 | Far riposare la carne per cinque minuti
+i: petto-pollo | 1/2 Kg di petto di pollo
+i: brodo-pollo | 80 mL di brodo di pollo
+i: limone~succo | 80 mL di succo di limone ++ 2 cucchiaini di buccia di limone grattugiata | =214 | 80 ml di succo, circa 2 limoni, con la scorza grattugiata
+i: salsa-soia | 1 cucchiaio di salsa di soia
+i: zucchero-canna | 50 g di zucchero di canna
+i: uova | 1 uovo
+i: semi-sesamo | 1 cucchiaio di semi di sesamo tostati al momento
+i: olio-semi | olio per friggere q.b.
+i: amido-mais | Maizena (amido di mais) q.b.
+i: pepe-bianco | pepe bianco q.b.
+i: sale | sale q.b.
+s: In un tegamino mescola brodo, succo di limone, salsa di soia, zucchero e scorza di limone e porta a bollore a fuoco medio.
+s: Aggiungi due cucchiaini di maizena sciolti in due cucchiaini d'acqua e fai bollire finché la salsa si addensa.
+s: Mescola uovo, sale e pepe bianco.
+s: Passa il pollo nella maizena, poi nell'uovo e di nuovo nella maizena. Lascialo riposare cinque minuti.
+s: Scalda l'olio nel wok e friggi il pollo finché è dorato, circa 3 minuti. Controlla che sia cotto anche all'interno.
+s: Asciugalo su carta assorbente, taglialo a listelle e coprilo con la salsa e i semi di sesamo tostati.
+
+@ pollo-umido
+f: wikibooks-it | Pollo in umido
+t: Pollo in umido al pomodoro
+c: italiana
+k: secondo
+m: 75 | un'ora ed un quarto
+i: pollo-intero | un pollo eviscerato
+i: cipolla | 1 cipolla
+i: pomodori-pelati | due barattoli di pomodori pelati
+i: basilico | quattro foglie di basilico | =2 | 4 foglie
+i: olio-evo | olio di oliva q.b.
+i: sale | sale q.b.
+s: Taglia il pollo a pezzi e salali.
+s: Rosolali bene con olio sufficiente in una pentola per umidi, girandoli perché non brucino.
+s: Aggiungi la cipolla affettata, falla soffriggere e mescola.
+s: Unisci i pelati passati e il basilico. In tutto la cottura dura un'ora e un quarto.
+s: Servi caldo, per esempio con la polenta.
+
+@ straccetti-pollo-verdure
+f: wikibooks-it | Straccetti di pollo alle verdure
+t: Straccetti di pollo con pomodoro e prosciutto
+c: italiana
+k: secondo
+m: 11 | rosolare per un minuto | per 4-5 minuti | evaporare per un paio di minuti | per uno o due minuti | Fate cuocere un minuto col coperchio
+i: petto-pollo | due petti di pollo freschi o surgelati |  | 2 petti da circa 200 g
+i: pomodori | due pomodori da insalata o s. marzano
+i: prosciutto-cotto | 150 g di prosciutto cotto
+i: olive-verdi | cinque olive verdi
+i: panna | mezza tazzina da caffè di panna da cucina | =25 | mezza tazzina da caffè, circa 25 ml
+i: sottilette | due sottilette oppure fetta sottile di 50 g di formaggio morbido | =40 | 2 fette da circa 20 g
+i: vino-bianco | mezza tazzina di vino bianco secco | =25 | mezza tazzina, circa 25 ml
+i: timo | aromi per arrosto preconfezionati (timo, maggiorana, pepe, rosmarino, etc etc) | tt | o un altro aroma per arrosti
+i: aglio | uno o due spicchi di aglio
+i: olio-evo | olio
+i: sale | sale
+i: pepe-nero | pepe
+n: aglio
+o: non indispensabili: un cucchiaio di salsa di soia o un cucchiaino di aceto rosso balsamico | non indispensabile
+s: Metti i petti di pollo in acqua fredda con un pizzico di sale, accendi il fuoco e scolali appena diventano bianchi all'esterno. Tagliali a strisce larghe un dito.
+s: In una padella grande scalda abbondante olio con uno o due spicchi d'aglio a fette, aggiungi un pomodoro a fette e rosola un minuto.
+s: Unisci il pollo e cuoci 4-5 minuti mescolando, con un paio di pizzichi di aromi per arrosto.
+s: Alza la fiamma, versa il vino e lascia evaporare un paio di minuti. Aggiungi la panna e falla assorbire.
+s: Aggiungi il prosciutto a striscioline e l'altro pomodoro a fette e cuoci uno o due minuti.
+s: Unisci le sottilette tagliate in quattro, cuoci un minuto con il coperchio e mescola.
+s: Regola di sale e pepe e completa con le olive a fettine.
+
+@ zucchine-ripiene-carne
+f: wikibooks-it | Zucchini ripieni di carne
+t: Zucchine ripiene di carne
+c: italiana
+k: secondo
+m: 36 | per circa 5-6 minuti | per circa mezzora
+i: zucchine | 6 Zucchini
+i: macinato-manzo | Tre etti di carne bovina macinata
+i: uova | Un uovo
+i: parmigiano | 2 cucchiai di Parmigiano grattugiato
+i: aglio | aglio tritato molto fine
+i: prezzemolo | prezzemolo
+i: noce-moscata | noce moscata se ce l'hai
+i: sale | sale
+i: pangrattato | leggera spolveratura di pan grattato
+s: Fai bollire le zucchine intere in acqua salata per circa 5-6 minuti.
+s: Aprile per il lungo e togli la polpa.
+s: Schiaccia con la forchetta circa il 70% della polpa e mescolala con carne, uovo, parmigiano, noce moscata, sale, aglio tritato fine e prezzemolo.
+s: Riempi le zucchine e copri con una leggera spolverata di pangrattato.
+s: Inforna a 180 °C per circa mezz'ora. Se usi due ripiani, scambia le teglie a metà cottura.
+
+@ carne-patate-strati
+f: wikibooks-it | Torta di carne e patate
+t: Carne e patate al forno a strati
+c: italiana
+k: piatto_unico
+m: 45 | per circa 40 –45 minuti
+i: manzo-fettine | 300 gr. di fettine di lucertolo o sotto fesa
+i: patate | 2 patate grosse | =600 | 2 patate da circa 300 g
+i: parmigiano | 100 gr. di parmigiano
+i: sottilette | 2 - 3 sottilette
+i: burro | burro q.b.
+i: cipolla | 1 cipolla
+i: brodo-manzo | 1 tazzina da caffè di brodo, anche di dado | =50 | una tazzina, circa 50 ml
+s: Affetta sottile la cipolla e stendila sul fondo di una pirofila con qualche fiocchetto di burro.
+s: Copri con la carne tagliata molto sottile e pulita dal grasso.
+s: Aggiungi uno strato di patate crude tagliate a velo, fiocchetti di burro, parmigiano e una sottiletta a pezzetti.
+s: Ripeti con un secondo strato, senza cipolla.
+s: Bagna con la tazzina di brodo e inforna coperto, a 180 °C, per circa 40-45 minuti.
+
+@ stovies-manzo
+f: wikibooks-it | Stovies
+t: Stovies scozzesi di manzo e patate
+c: britannica
+k: piatto_unico
+m: 71 | per un minuto | cucinare per 20 minuti | per altri 40-50 minuti
+i: patate | 600 g di patate
+i: manzo-fettine | 400 g di carne di manzo
+i: brodo-vegetale | 400 g di brodo vegetale | =400 | 400 g di brodo sono circa 400 ml
+i: cipolla | 2 cipolle
+i: burro | 50 g di burro
+i: prezzemolo | prezzemolo q.b.
+i: sale | sale q.b.
+i: pepe-nero | pepe q.b.
+s: Scalda il burro a fuoco basso in una padella ampia e alta, con coperchio.
+s: Aggiungi la cipolla e falla imbiondire per un minuto.
+s: Unisci le patate sbucciate a fette di 1 cm e rosolale bene.
+s: Aggiungi parte del brodo, copri e cuoci per 20 minuti.
+s: Aggiungi la carne a fette di circa 8 mm, mescolando senza rompere le patate, poi altro brodo, sale e pepe. Copri e cuoci altri 40-50 minuti, finché il brodo si è asciugato e la carne è cotta.
+s: Servi con il prezzemolo.
+
+@ manzo-stroganoff
+f: wikibooks-it | Manzo alla Stroganoff
+t: Manzo alla Stroganoff
+c: russa
+k: secondo
+p: 25 | Tempo di preparazione: 25 minuti
+m: 20 | Tempo di cottura: 20 minuti
+i: manzo-fettine | 400 g di polpa di manzo
+i: funghi | 150 g funghi champignon
+i: cipolla | 1 cipolla grande
+i: burro | 25 g di burro
+i: olio-evo | 1 cucchiaio d'olio d'oliva
+i: vino-bianco | 125 ml vino bianco
+i: paprika | 1 cucchiaino paprica dolce
+i: panna | 100 ml panna
+i: senape | 1 cucchiaino senape forte
+i: sale | sale q.b.
+i: pepe-nero | pepe q.b.
+s: Taglia finemente la cipolla e i funghi puliti. Taglia la carne a strisce alte un dito e lunghe 5 cm.
+s: In una padella grande scalda metà del burro con l'olio e ammorbidisci la cipolla per un paio di minuti.
+s: Aggiungi i funghi e cuoci altri cinque minuti, mescolando spesso.
+s: Unisci il resto del burro e la carne e falla rosolare.
+s: Quando la carne ha preso colore aggiungi vino, paprica, sale e pepe e porta a bollore. Abbassa il fuoco e cuoci altri 5 minuti.
+s: Unisci panna e senape e cuoci altri 5 minuti. Servi con riso in bianco, purè o tagliatelle.
+
+@ bruscitti
+f: wikibooks-it | Bruscitti
+t: Bruscitti, manzo tritato al vino rosso
+c: italiana
+k: secondo
+m: 180 | per due o tre ore
+i: manzo-spezzatino | 600 grammi di manzo
+i: pancetta-fresca | 150 grammi di pancetta tagliata finemente
+i: burro | 50 grammi di burro per ogni chilo di carne | =30 | 50 g per chilo, su 600 g di carne
+i: vino-rosso | 1 bicchiere di vino rosso robusto
+i: semi-finocchio | due cucchiai di "erbabona" (semi di finocchio selvatico)
+i: aglio | volendo una punta di aglio | tt | facoltativo
+i: sale | il sale e un po' di pepe
+i: pepe-nero | il sale e un po' di pepe
+n: burro
+s: Taglia la carne a punta di coltello in pezzetti molto piccoli.
+s: In una pentola spessa metti a freddo la carne, il burro, la pancetta, il sale, pochissimo pepe e un sacchetto con i semi di finocchio.
+s: Copri e cuoci a fuoco bassissimo per due o tre ore, mescolando ogni 20-25 minuti. Se manca liquido aggiungi solo burro, se ce n'è troppo lascia scoperto qualche minuto.
+s: Togli il sacchetto, alza la fiamma, versa il vino e lascialo evaporare. Servi con la polenta.
+
+@ ossibuchi-gremolata
+f: wikibooks-it | Ossi buchi con gremolata
+t: Ossibuchi con gremolata
+c: italiana
+k: secondo
+m: 90 | per almeno un'ora e mezza
+i: ossobuco | 6 ossibuchi di vitello, da circa g 200/220 ciascuno | =1320 | 6 ossibuchi da 220 g
+i: burro | 60 g burro
+i: cipolla | 1 cipolla media
+i: concentrato-pomodoro | 2 cucchiai di triplo concentrato di pomodoro
+i: limone | la buccia di mezzo limone
+i: prezzemolo | 1 mazzetto di prezzemolo | =40 | un mazzetto
+i: acciughe-sale | 4 acciuge dissalate
+i: sale | sale e pepe macinato fresco
+i: pepe-nero | sale e pepe macinato fresco
+i: olio-evo | olio d'oliva
+i: farina-00 | farina bianca
+s: Incidi in due o tre punti il bordo degli ossibuchi e infarinali leggermente.
+s: In una padella alta fai appassire la cipolla in burro e olio, poi toglila e tienila da parte.
+s: Rosola gli ossibuchi nel grasso da entrambi i lati, sala e bagna con il concentrato sciolto in acqua calda. Rimetti la cipolla.
+s: Copri, abbassa la fiamma e cuoci lentamente per almeno un'ora e mezza, aggiungendo acqua calda se serve.
+s: Cinque minuti prima della fine trita scorza di limone, prezzemolo e acciughe e unisci il trito nel tegame. Si serve con risotto allo zafferano.
+
+@ frico-patate
+f: wikibooks-it | Frico
+t: Frico friulano di patate e Montasio
+c: italiana
+k: secondo
+m: 30 | (circa 25-30 min)
+i: patate | 250 grammi di patate
+i: montasio | 130 grammi di formaggio Montasio fresco ++ 130 grammi di formaggio Montasio stagionato
+i: burro | 30 grammi di burro
+i: cipolla | 50 grammi di cipolle
+s: Pela le patate e grattugiale a fori larghi.
+s: In un tegame antiaderente soffriggi la cipolla nel burro a fuoco lento.
+s: Aggiungi le patate crude, copri e cuoci circa 25-30 minuti, finché sono morbide.
+s: Unisci i formaggi a scaglie o a cubetti e cuoci a fuoco lento mescolando spesso, togliendo il grasso che si forma sul fondo.
+s: Alla fine lascia fare la crosta e gira il frico aiutandoti con un piatto. Si serve con la polenta.
+
+@ orata-forno-patate
+f: wikibooks-it | Orata al forno
+t: Orata al forno con patate e pomodorini
+c: italiana
+k: secondo
+m: 30 | per 20-30 min.
+i: orata | 1 Orata da 1 Kg (o 2 da 500 gr.)
+i: patate | 4 patate medie
+i: cipolla | 2 Cipolle bianche
+i: rosmarino | Rosmarino, Alloro e Maggiorana
+i: alloro | Rosmarino, Alloro e Maggiorana
+i: maggiorana | Rosmarino, Alloro e Maggiorana
+i: aglio | 1 spicchio d'aglio
+i: pomodorini | 300 gr pomodorini
+i: vino-bianco | 1 Bicchiere di Vino bianco
+i: pinoli | 70 gr. di pinoli
+i: olive-taggiasche | 80 gr. olive taggiasche
+i: limone | 1 limone
+i: sale | Sale q.b.
+s: Pulisci l'orata, salala all'interno e farciscila con rosmarino, aglio a fettine, un pizzico di maggiorana e 2 fettine di limone.
+s: Taglia le patate a fette di 2-3 mm e fanne un letto su una placca con carta da forno. Riempi gli spazi con la cipolla a julienne.
+s: Appoggia il pesce e coprilo con 3-4 fette sottili di limone.
+s: Incidi a croce i pomodorini e mettili intorno, con pinoli, olive e 2 foglie di alloro.
+s: Versa il vino intorno al pesce, senza bagnarlo, e inforna a 180 °C per 20-30 minuti. Se si asciuga aggiungi qualche cucchiaio di brodo. È cotta quando la pinna si stacca senza sforzo.
+
+@ seppie-piselli
+f: wikibooks-it | Seppie in umido
+t: Seppie in umido con piselli
+c: italiana
+k: secondo
+m: 80 | per circa 5 minuti | (1 h) | per altri 15 minuti
+i: seppie | 600 g seppie pulite
+i: piselli-surgelati | 300 g piselli (sgranati)
+i: scalogno | 1 scalogno, o mezza cipolla
+i: vino-bianco | 1 bicchiere di vino bianco secco
+i: olio-evo | un po' di olio
+i: sale | Aggiustare con sale e pepare
+i: pepe-nero | Aggiustare con sale e pepare
+s: Taglia le seppie pulite a liste grosse; se sono piccole lasciale intere.
+s: Trita fine lo scalogno e rosolalo in una casseruola con un po' d'olio finché imbiondisce.
+s: Aggiungi le seppie e cuoci circa 5 minuti.
+s: Versa il vino e cuoci coperto a fuoco moderato per circa un'ora, finché sono morbide, aggiungendo acqua se il fondo si asciuga.
+s: Unisci i piselli e cuoci altri 15 minuti. Regola di sale e pepe.
+
+@ tonno-marinato-lime
+f: wikibooks-it | Trancio di tonno marinato
+t: Tonno alla griglia marinato al lime
+c: mediterranea
+k: secondo
+m: 10 | 5 minuti per lato
+r: 30 | per almeno 30 minuti in frigo
+i: tonno-fresco | 500g di tonno fresco in 4 tranci
+i: lime | 1 lime
+i: olio-evo | 2 cucchiai di olio extravergine d'oliva
+i: aceto-balsamico | 1 cucchiaino di aceto balsamico
+i: prezzemolo | cerfoglio | tt | il prezzemolo sostituisce il cerfoglio, più difficile da trovare
+i: sale | sale e pepe
+i: pepe-nero | sale e pepe
+s: Prepara una marinata con succo di lime, olio, aceto balsamico, sale, pepe e l'erba tritata fine.
+s: Marina i tranci di tonno per almeno 30 minuti in frigo.
+s: Cuocili su una griglia calda 5 minuti per lato.
+s: Servi subito con la marinata e verdure al vapore.
+
+@ pesce-spada-palermitana
+f: wikibooks-it | Pesce spada alla palermitana
+t: Pesce spada alla palermitana
+c: italiana
+k: secondo
+m: 6 | per circa tre minuti per lato
+r: 20 | Dopo circa 20 minuti
+i: pesce-spada | 500 g di pescespada
+i: olio-evo | 1 dl di olio extravergine
+i: pangrattato | pan grattato
+i: prezzemolo | prezzemolo
+i: sale | sale
+s: Togli il pesce dal frigo mezz'ora prima. Pulisci, asciuga e sala le fette.
+s: Dopo circa 20 minuti bagnale in modo uniforme con l'olio e passale nel pangrattato.
+s: Cuocile in una padella antiaderente ben calda circa tre minuti per lato, finché sono dorate.
+s: Servi con una salsina di olio e prezzemolo.
+
+@ salmone-arancia
+f: wikibooks-it | Salmone in salsa all'arancia
+t: Salmone freddo in salsa all'arancia
+c: internazionale
+k: secondo
+m: 10 | per 10 minuti circa
+i: salmone | 200 g salmone in fetta
+i: dado-vegetale | 1 dado vegetale
+i: vino-bianco | 1 bicchiere di vino bianco
+i: limone | 1 limone
+i: arancia | 1 arancia
+i: brandy | 1 cucchiaino di brandy
+i: maionese | 3 cucchiai di maionese
+n: 750 ml acqua
+s: Prepara un brodo con acqua, dado, scorza di limone e vino.
+s: Togli la pelle al salmone, dividilo in due e immergilo nel brodo che bolle.
+s: Fai sobbollire a fuoco minimo per circa 10 minuti, poi scola e lascia raffreddare.
+s: Spremi e filtra l'arancia. Mescola la maionese con tre cucchiai di succo e il brandy, un poco alla volta.
+s: Copri il salmone con la salsa e servi con insalata fresca.
+
+@ canederli-spinaci
+f: wikibooks-it | Canederli di spinaci
+t: Canederli di spinaci
+c: italiana
+k: primo
+m: 20 | (15-20 min)
+r: 15 | Fare riposare il tutto 15 minuti
+i: cipolla | 60 gr di cipolle
+i: spinaci-surgelati | 200 g di spinaci lessi |  | surgelati, già scottati
+i: burro | 2 C di burro | =30 | 2 cucchiai
+i: uova | 2 uova
+i: latte-intero | 50 ml di latte
+i: emmental | 30 g di formaggio a dadini |  | la fonte non dice quale formaggio
+i: farina-00 | 1 C di farina | =8 | 1 cucchiaio
+i: pane-fresco | 150 g di pane raffermo a dadini
+i: noce-moscata | noce moscata
+i: aglio | 1 spicchio d'aglio
+i: sale | sale e pepe
+i: pepe-nero | sale e pepe
+i: parmigiano | burro e parmigiano per condire
+s: Trita cipolla e aglio e rosolali nel burro.
+s: Trita gli spinaci, uniscili al soffritto e condiscili con sale, pepe e noce moscata.
+s: Frulla tutto insieme alle uova.
+s: Aggiungi pane, latte, formaggio, farina, sale e pepe e mescola bene. Lascia riposare 15 minuti.
+s: Con le mani umide forma i canederli e cuocili in acqua bollente per 15-20 minuti.
+s: Disponili su un vassoio e condiscili con burro e parmigiano.
+
+@ canederli-trentini
+f: wikibooks-it | Canederli
+t: Canederli trentini in brodo
+c: italiana
+k: primo
+m: 20 | in una padella per una decina di minuti | Lasciate bollire per una decina di minuti
+i: brodo-manzo | brodo quanto basta
+i: pane-fresco | circa 400 g. di pane raffermo
+i: salsiccia | 200 g. di pasta di lucanica |  | lucanica, cioè salsiccia senza pelle
+i: grana-padano | 200 g. di grana trentino
+i: latte-intero | indicativamente 0,4 L
+i: uova | 1 uovo
+i: prezzemolo | prezzemolo
+i: cipolla | mezza cipolla
+i: aglio | 2 spicchi di aglio
+i: sale | sale
+i: pepe-nero | pepe
+n: latte q.b.
+o: carne avanzata | senza dose: basta la lucanica
+s: Trita il pane raffermo a pezzetti non troppo fini, aggiungi il latte (circa 0,4 litri) e lascia riposare finché è assorbito. L'impasto deve essere morbido ma asciutto.
+s: Cuoci la lucanica in padella per una decina di minuti.
+s: Trita prezzemolo, cipolla, aglio e lucanica e uniscili al pane con il formaggio.
+s: Aggiungi l'uovo sbattuto, poco sale e pepe e mescola con energia.
+s: Forma palline di 5-6 cm, pressandole bene.
+s: Porta a bollore il brodo, immergi i canederli e falli bollire per una decina di minuti. Servi con o senza brodo.
+
+@ falafel-ceci
+f: wikibooks-it | Falafel
+t: Falafel di ceci
+c: mediorientale
+k: secondo
+p: 80 | Tempo = 80 min
+m: 5 | + 5 min
+r: 720 | per almeno 12 ore
+i: aglio | 2 spicchi d'aglio
+i: ceci-secchi | 300g di ceci secchi o fave secche
+i: cipolla | 1 cipolla (o un porro)
+i: coriandolo-polvere | 1 cucchiaio di coriandolo in polvere
+i: olio-semi | 200 ml d'olio
+i: cumino | 1 cucchiaino di cumino in polvere
+i: prezzemolo | 2 cucchiai di prezzemolo tritato
+i: pepe-nero | pepe q.b.
+i: sale | sale q.b.
+s: Lascia i ceci secchi in ammollo per almeno 12 ore.
+s: Scolali e tritali con cipolla, aglio, coriandolo, cumino, prezzemolo, sale e pepe fino a un impasto cremoso e sodo.
+s: Forma delle polpette piccole e mettile in frigo almeno un'ora.
+s: Friggile in olio caldo finché sono ben dorate.
+
+@ seitan-patate
+f: wikibooks-it | Seitan con patate
+t: Seitan con patate al rosmarino
+c: italiana
+k: secondo
+m: 25 | per circa 20 minuti | insaporire ancora 5 minuti
+i: seitan | 200 g di seitan
+i: patate | 2-3 patate medie
+i: cipolla | 1 cipolla
+i: olio-evo | olio d'oliva q.b.
+i: rosmarino | un trito di foglie di rosmarino | tt | facoltativo
+i: sale | un pizzico di sale | tt | un pizzico
+s: In una padella antiaderente metti un po' d'acqua, un po' d'olio, la cipolla affettata e un pizzico di sale e lascia soffriggere qualche minuto.
+s: Pela le patate, tagliale a pezzetti, uniscile alla cipolla e cuoci coperto per circa 20 minuti, aggiungendo acqua quando serve. A metà cottura puoi unire il rosmarino tritato.
+s: Taglia il seitan a strisce sottili e aggiungilo.
+s: Lascia insaporire ancora 5 minuti, spegni e completa con un filo d'olio.
+
+@ moussaka-agnello
+f: wikibooks-it | Moussaka
+t: Moussaka di melanzane e agnello
+c: greca
+k: piatto_unico
+m: 45 | fatele cuocere 5 minuti | per circa 40 minuti
+i: melanzane | 1 kg di melanzane
+i: patate | 4 patate grandi | =1200 | 4 patate da circa 300 g
+i: agnello-macinato | 600 grammi di carne di agnello macinata
+i: cipolla | 1 cipolla gialla
+i: passata | 400 ml di passata di pomodoro
+i: vino-rosso | 1 bicchiere di vino rosso
+i: burro | 80 grammi di burro
+i: farina-00 | 120 grammi di farina
+i: latte-intero | 600 ml di latte intero
+i: parmigiano | Parmigiano Reggiano grattugiato
+i: noce-moscata | spolverata di noce moscata
+i: cannella | spolverata pesante di cannella, anche 1 cucchiaino raso va bene
+i: origano | un pizzico di origano | tt | un pizzico
+i: aglio | l'aglio tritato
+i: olio-evo | olio di oliva
+i: sale | sale e pepe
+i: pepe-nero | sale e pepe
+s: Lessa le patate e tagliale a fette grosse.
+s: Lava le melanzane, tagliale a fette di mezzo centimetro e cuocile 5 minuti.
+s: Trita la cipolla e falla appassire in una casseruola. Aggiungi la carne, il vino e la passata.
+s: Prepara la besciamella con burro, farina, latte, sale, pepe, noce moscata e cannella, e mescolala con il parmigiano.
+s: In una pirofila fai una base di patate, poi strati di melanzane e ragù. Condisci con sale, pepe, un pizzico di origano e aglio tritato e chiudi con le melanzane.
+s: Copri con la besciamella e inforna a 180 °C per circa 40 minuti, finché la superficie è dorata.
+
+@ parmigiana-melanzane
+f: wikibooks-it | Parmigiana di melanzane | Ricetta tipica pugliese
+t: Parmigiana di melanzane alla pugliese
+c: italiana
+k: piatto_unico
+m: 120 | circa 75 minuti a fuoco lento | per circa 45 minuti
+r: 360 | aspettare almeno 3-4 ore prima di servire
+i: melanzane | 2kg Melanzane
+i: passata | 500gr Passata di pomodoro
+i: pomodori-pelati | 500gr Pomodori pelati
+i: aglio | 2 spicchi di aglio
+i: mozzarella | 500gr mozzarella
+i: parmigiano | 100gr Parmigiano grattugiato
+i: farina-00 | 1Kg di Farina Bianca tipo 00
+i: pangrattato | 50gr Pane grattugiato
+i: uova | 5 Uova
+i: olio-evo | Olio extravergine
+i: sale | Sale fino e sale grosso
+i: olio-arachidi | Olio di semi di arachidi (per la frittura delle melanzane)
+u: farina-00 | 1 kg serve per infarinare: quasi tutta avanza
+s: Lava le melanzane e affettale per il lungo, spesse circa 0,7 cm.
+s: Mettile a strati in uno scolapasta con il sale grosso e un peso sopra per circa tre ore. Poi sciacquale e asciugale.
+s: Passale nella farina, poi nelle uova sbattute, friggile nell'olio di semi e asciugale su carta assorbente.
+s: Taglia la mozzarella a cubetti e lasciala scolare circa 15 minuti.
+s: Soffriggi l'aglio a fettine nell'olio, aggiungi i pelati, poi la passata e il sale. Cuoci la salsa circa 75 minuti a fuoco lento, con acqua bollente se serve.
+s: In un tegame da forno alterna salsa, melanzane e mozzarella, pressando un po'. Chiudi con parmigiano, pangrattato e un filo d'olio.
+s: Inforna a 180 °C per circa 45 minuti. Aspetta almeno 3-4 ore prima di servire.
+
+@ crepe-funghi-ricotta
+f: wikibooks-it | Crêpe ai funghi
+t: Crêpe con porcini e ricotta
+c: italiana
+k: primo
+m: 15 | in forno caldo per 15 minuti
+i: olio-evo | 1 cucchiaio olio
+i: uova | 2 uova
+i: burro | 10 g burro fuso
+i: parmigiano | 20 g parmigiano grattugiato
+i: funghi-porcini | 100 g funghi porcini
+i: farina-00 | 130 g farina
+i: latte-intero | 220 mL latte parzialmente scremato
+i: ricotta | 250 g ricotta
+i: aglio | aglio q.b.
+i: prezzemolo | prezzemolo q.b.
+i: sale | sale q.b.
+s: Setaccia la farina e sbattila con uova, latte e sale fino a un composto omogeneo.
+s: Pulisci e affetta i funghi, stufali in padella con olio e aglio, sala e alla fine aggiungi il prezzemolo.
+s: Scalda un cucchiaino di burro in una padella piatta, versa 2 cucchiai di composto alla volta e cuoci le crêpe da entrambi i lati.
+s: Lavora la ricotta finché è cremosa, unisci i funghi e 10 g di parmigiano.
+s: Farcisci le crêpe con mezzo cucchiaio di ripieno, arrotolale e mettile in una pirofila imburrata. Copri con il parmigiano e il burro rimasti.
+s: Inforna per 15 minuti e servi.
+
+@ agnello-patate-carpino
+f: wikibooks-it | Roto di Carpino
+t: Agnello e patate al forno di Carpino
+c: italiana
+k: secondo
+m: 60 | per un’ora
+i: patate | 1 kg e mezzo di patate | =1500 | 1 kg e mezzo
+i: costine-agnello | 1 kg di costine di agnello
+i: prezzemolo | prezzemolo, aglio, olio extravergine
+i: aglio | prezzemolo, aglio, olio extravergine
+i: olio-evo | prezzemolo, aglio, olio extravergine
+i: peperoncino-secco | peperoncino, sale q.b.
+i: sale | peperoncino, sale q.b.
+i: pecorino-romano | formaggio | tt | la fonte non dice quale formaggio
+n: mezzo bicchiere
+o: (già cotte in acqua e sale) | cipolline selvatiche, difficili da trovare
+s: Taglia le patate a pezzi e mettile in una casseruola da forno con le costine di agnello.
+s: Condisci con prezzemolo, aglio, olio, peperoncino, sale e formaggio e aggiungi mezzo bicchiere d'acqua.
+s: Inforna a 170 °C per un'ora.
+
+@ civraxeddas
+f: wikibooks-it | Civraxeddas
+t: Civraxeddas, fagottini sardi di patate
+c: italiana
+k: piatto_unico
+m: 55 | per c.a. 30-40 minuti | cuocere per c.a. 15 minuti
+r: 180 | Lasciare riposare l'impasto per c.a. 3 ore
+i: farina-00 | g. 200 di farina di grano tenero tipo "00" ++ g. 100 di farina di grano tenero tipo "0" | =300 | 200 g di tipo 00 e 100 g di tipo 0
+i: lievito-birra | g. 8 (poco meno di un panetto) di lievito di birra fresco | =8 | 8 g
+i: olio-evo | g. 10-15 di olio extravergine d'oliva | =16 | 15 g di olio sono circa 16 ml
+i: patate | Kg. 1 di patate | =1000 | 1 kg
+i: pecorino-sardo | g. 150 di pecorino sardo | =150 | 150 g
+i: cipolla | 1 cipolla gialla, non molto grande
+i: uova | 1 uovo
+i: menta | menta q.b.
+i: noce-moscata | 1 spruzzata di noce moscata | tt | una spruzzata
+i: aglio | 1/2 spicchio d'aglio
+i: sale | g. 10 di sale marino fine | =10 | 10 g nell'impasto, più quello della farcia
+n: g. 180 di acqua
+n: sale q.b.
+o: ciccioli q.b. omissibili per un piatto più leggero | omissibili secondo la fonte
+s: Sciogli il lievito in 180 g di acqua appena tiepida e aggiungi l'olio. Unisci metà della farina, impasta, poi aggiungi il resto e il sale e lavora per una decina di minuti. Lascia riposare circa 3 ore.
+s: Intanto lessa le patate per 30-40 minuti, sbucciale calde e schiacciale. Lascia intiepidire.
+s: Soffriggi appena la cipolla a fettine in poco olio.
+s: Unisci alle patate menta, aglio tritato, cipolla, pecorino, uovo, sale e un po' di noce moscata.
+s: Stendi l'impasto in strisce sottili e ritaglia quadrati di 8-10 cm.
+s: Metti la farcia al centro e ripiega gli angoli verso l'interno, formando dei fagottini aperti.
+s: Inforna a 230-250 °C per circa 15 minuti, con un colpo di grill alla fine. Lascia intiepidire.
+
+@ mejadra
+f: wikibooks-it | Mejadra
+t: Mejadra, riso e lenticchie con cipolla croccante
+c: mediorientale
+k: piatto_unico
+m: 33 | per 3-4 minuti girando | Cucinare per 20 minuti | per 3-4 minuti, girando | Spegnere dopo 5 minuti
+r: 10 | lasciar riposare per 10 minuti
+i: riso-comune | una tazza di riso o bulgur
+i: lenticchie | una tazza di lenticchie
+i: cipolla | una cipolla di medie dimensioni
+i: olio-evo | olio di oliva
+i: sale | sale
+i: cumino | cumino
+i: pepe-nero | pepe
+i: baharat | baharat
+i: cardamomo | cardamomo
+a: glutine | si usa il riso, non il bulgur
+n: 4 tazze di acqua
+s: Friggi le lenticchie nell'olio per 3-4 minuti, girandole finché iniziano a colorirsi. Aggiungi sale, baharat, cumino e cardamomo.
+s: Versa 2 tazze d'acqua, copri, porta a bollore, abbassa il fuoco e cuoci per 20 minuti o finché l'acqua è assorbita.
+s: A parte salta il riso nell'olio per 3-4 minuti finché cambia colore. Aggiungi sale, pepe e cardamomo.
+s: Versa altre 2 tazze d'acqua, porta a bollore e abbassa il fuoco. Spegni dopo 5 minuti e lascia riposare 10 minuti.
+s: Friggi la cipolla a striscioline finché è dorata e croccante.
+s: Mescola riso e lenticchie e copri con la cipolla.
+
+@ noodles-riso-verdure
+f: wikibooks-it | Spaghetti cinesi alle verdure
+t: Noodles di riso con verdure saltate
+c: cinese
+k: piatto_unico
+m: 10 | per una decina di minuti
+i: noodles-riso | 300 g di spaghetti cinesi di riso o di soia
+i: porro | 1 porro
+i: peperoni | 1 peperone giallo
+i: carote | 2 carote grandi
+i: zucchine | 2 zucchine grandi
+i: pomodorini | 150 g di pomodorini datterini
+i: sale | sale,salsa di soia q.b.
+i: salsa-soia | sale,salsa di soia q.b.
+i: olio-semi | olio
+n: 100 ml di acqua
+s: Taglia a cubetti peperone, carote e zucchine e a metà i datterini.
+s: Nel wok soffriggi per qualche minuto il porro tritato con un filo d'olio.
+s: Aggiungi mezzo bicchiere d'acqua e le carote, dopo qualche minuto le zucchine, e per ultimi pomodori e peperone.
+s: Cuoci per una decina di minuti a fuoco moderato, aggiungendo acqua se evapora.
+s: Cuoci i noodles come indicato sulla confezione, scolandoli un minuto e mezzo prima, e saltali con le verdure.
+s: Condisci con salsa di soia a piacere.
+
+@ quiche-gamberi
+f: wikibooks-it | Quiche ai gamberi
+t: Quiche con gamberi, ricotta e peperone
+c: internazionale
+k: piatto_unico
+m: 35 | a media altezza per 10 min | per 25 min
+r: 30 | in frigo per 30 min
+i: uova | 3 uova
+i: ricotta | 250 g di ricotta
+i: gamberi | 200 g di gamberi sgusciati
+i: peperoni | mezzo peperone rosso
+i: parmigiano | 100 g di formaggio grattugiato
+i: pepe-nero | 2 pizzichi di pepe nero | tt | 2 pizzichi
+i: burro | 75 g di burro
+i: farina-00 | 150 g di farina
+i: panna | 4 dl di panna da cucina
+s: Mescola il burro a pezzetti con la farina, aggiungi la panna e lavora la pasta.
+s: Foderaci una teglia e lasciala riposare in frigo per 30 minuti. Scalda il forno a 200 °C.
+s: Bucherella la pasta e inforna a media altezza per 10 minuti.
+s: Sbatti le uova e mescolale con ricotta, pepe, formaggio grattugiato, gamberi e peperone a dadini.
+s: Versa il ripieno sulla pasta e inforna altri 25 minuti, finché la superficie è dorata.
+
+@ polpettone-carne
+f: wikibooks-it | Polpettone di carne trita
+t: Polpettone di carne al forno
+c: italiana
+k: secondo
+m: 60 | in forno per circa un'ora
+r: 10 | lasciare riposare il polpettone per una decina di minuti
+i: macinato-manzo | g. 430 carne di bovino adulto | =430 | 430 g
+i: macinato-maiale | g. 70 carne di maiale | =70 | 70 g
+i: prosciutto-cotto | g. 100 prosciutto cotto | =100 | 100 g
+i: parmigiano | g. 80 Parmigiano reggiano | =80 | 80 g
+i: fiocchi-avena | g. 50 di fiocchi d'avema | =50 | 50 g
+i: uova | 1 uovo intero
+i: aglio | 1 spicchio d'aglio
+i: latte-intero | latte intero q.b.
+i: pane-fresco | la mollica di pane | tt | la fonte non indica la dose
+i: pangrattato | Pane grattugiato q.b.
+i: carote | le carote tagliate a dadini ed i piselli | tt | la fonte non indica la dose
+i: piselli-surgelati | le carote tagliate a dadini ed i piselli | tt | la fonte non indica la dose
+i: noce-moscata | Noce moscata q.b.
+i: prezzemolo | Prezzemolo q.b.
+i: sale | sale e pepe nero q.b.
+i: pepe-nero | sale e pepe nero q.b.
+i: olio-evo | 4 cucchiai d'olio extravergine di oliva
+i: vino-bianco | 1/2 bicchiere di vino bianco
+i: brodo-vegetale | 1/2 bicchiere di brodo vegetale
+i: salvia | Salvia q.b.
+i: rosmarino | Rosmarino q.b.
+s: Ammolla la mollica a dadini nel latte e strizzala bene. Lessa carote e piselli molto al dente, falli raffreddare e asciugali.
+s: Trita il prosciutto, grattugia il parmigiano e mescolali con prezzemolo, aglio, sale e pepe.
+s: Aggiungi carote a dadini, piselli, mollica, fiocchi d'avena, carne e infine l'uovo. Se serve unisci poco pangrattato.
+s: Forma un cilindro di 8-10 cm di diametro, passalo nel pangrattato, avvolgilo stretto nell'alluminio e lascialo riposare qualche minuto.
+s: Scalda l'olio con salvia e rosmarino in una casseruola e rosola il polpettone su tutti i lati.
+s: Mettilo in uno stampo con carta da forno, versa sopra il fondo di cottura e inforna a 200 °C per circa un'ora. Bagnalo ogni dieci minuti con vino e brodo mescolati.
+s: Lascialo riposare una decina di minuti prima di toglierlo dallo stampo, poi affettalo tiepido e condiscilo con il fondo filtrato.

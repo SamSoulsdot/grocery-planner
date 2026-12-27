@@ -1,0 +1,32 @@
+title: Libro di cucina/Ricette/Quiche ai gamberi
+revision: 384177
+timestamp: 2020-09-25T07:14:41Z
+---
+Questa [[w:torta salata|torta salata]] viene mangiata di solito nelle serate estive
+
+== Ingredienti ==
+per '''5''' persone
+
+* 3 [[w:uova|uova]]
+* 250 g di  [[w:ricotta|ricotta]]
+* 200 g di [[w:gamberi|gamberi]] sgusciati
+* mezzo peperone rosso 
+* 100 g di formaggio grattugiato
+* 2 pizzichi di [[w:pepe nero|pepe nero]]
+* 75 g di [[w:burro|burro]]
+* 150 g di [[w:farina|farina]]
+* 4 dl di [[w:panna|panna da cucina]]
+
+== Preparazione ==
+# Mescolare il burro spezzettato insieme alla farina. Aggiungere la panna e lavorare la pasta così ottenuta.
+# Foderare la pasta in una teglia da forno.
+# Far riposare la base di pasta in frigo per 30 min e preriscaldare il forno a 200 °C.
+# Forare la pasta con una forchetta e metterla in forno a media altezza per 10 min.
+# Mescolare le uova dopo averle sbattute con la ricotta, il pepe, il burro, il formaggio grattugiato, i gamberi e il peperone tagliato a dadini.
+# Versare la guarnizioni appena ottenuta sulla pasta e infornare nuovamente per 25 min o finché la superficie della quiche non sarà dorata.
+
+<!---== Consigli ==-->
+
+
+{{libro di cucina}}
+{{Categorie della ricetta| Ricotta | Ricette francesi | Torte salate }}

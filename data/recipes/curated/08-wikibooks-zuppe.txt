@@ -1,0 +1,134 @@
+@ crema-zucchine
+f: wikibooks-it | Crema di zucchine
+t: Crema di zucchine e patate
+c: italiana
+k: zuppa
+m: 45 | (45 min.)
+i: zucchine | 1 Kg di zucchine
+i: patate | 1/2 Kg di patate
+i: cipolla | 1 cipolla
+i: brodo-vegetale | 1 l di brodo (o 2 dadi in 1 l di acqua)
+i: basilico | Foglie di basilico
+i: burro | Una noce di burro | =15 | una noce, circa 15 g
+i: parmigiano | abbondanti parmigiano e pepe
+i: pepe-nero | abbondanti parmigiano e pepe
+o: 1/4 di l di panna (facoltativo) | facoltativa
+o: Servire tiepido con crostini | accompagnamento a scelta
+s: Affetta sottile la cipolla e soffriggila nel burro caldo finché è appena bionda.
+s: Aggiungi zucchine e patate a dadi grossi e copri con il brodo.
+s: Porta a bollore e cuoci coperto a fuoco moderato per 45 minuti.
+s: Passa al passaverdura o frulla.
+s: Unisci il basilico spezzettato e servi tiepido con abbondante parmigiano e pepe.
+
+@ ribollita
+f: wikibooks-it | Ribollita
+t: Ribollita toscana
+c: italiana
+k: zuppa
+m: 130 | per circa 10 minuti | per circa 2 ore
+r: 480 | a bagno i fagioli per circa 8 ore
+i: cannellini-secchi | 300 gr di fagioli toscanelli o borlotti
+i: cavolo-nero | 500 gr di cavolo nero
+i: verza | 200gr di cavolo verza
+i: patate | 2 patate
+i: carote | 2 carote
+i: zucchine | 2 zucchine
+i: sedano | 2 costole di sedano
+i: pomodori-pelati | 2 pomodori pelati | =200 | 2 pomodori da circa 100 g
+i: porro | 1 porro
+i: bietole | 1 mazzetto di bietola | =300 | un mazzetto, circa 300 g
+i: cipolla | 1 cipolla
+i: pane-fresco | 250 gr di pane toscano (senza sale)
+i: olio-evo | olio extravergine d'oliva
+i: sale | sale e pepe
+i: pepe-nero | sale e pepe
+s: Metti a bagno i fagioli per circa 8 ore, poi lessali in due litri d'acqua.
+s: Pulisci e taglia grossolanamente le verdure e affetta la cipolla.
+s: Rosolale nell'olio e falle appassire a fuoco lento per circa 10 minuti, poi aggiungi l'acqua dei fagioli e metà dei fagioli.
+s: Passa al setaccio l'altra metà dei fagioli e uniscila.
+s: Aggiungi i pomodori, regola di sale e pepe e cuoci a fuoco lento per circa 2 ore.
+s: Lascia riposare due minuti e servi nei piatti sul pane a pezzetti bagnato con un filo d'olio. Il giorno dopo si può ribollire in padella con un po' d'olio.
+
+@ purea-fave
+f: wikibooks-it | Purea di fave
+t: Purea di fave alla pugliese
+c: italiana
+k: zuppa
+m: 120 | per 90-120 minuti
+r: 720 | in ammollo le fave di Carpino per 12 ore
+i: fave-secche | 1 kg di fave secche non decorticate
+i: pomodori | 3 pomodori ramati (opzionale)
+i: cipolla | 1 cipolla (opzionale)
+i: sale | sale q.b.
+i: pane-fresco | pane raffermo o crostini di pane | tt | la fonte non indica la dose
+i: olio-evo | olio extravergine di oliva
+s: Metti in ammollo le fave per 12 ore, scolale e togli con la punta del coltello la parte nera.
+s: Mettile in una pentola di acciaio o di terracotta e coprile d'acqua. Se vuoi, aggiungi pomodori e cipolla a pezzi grandi.
+s: Cuoci a fuoco lento per 90-120 minuti, tenendo le fave sempre sotto il livello dell'acqua. Sala dieci minuti prima della fine.
+s: Metti nei piatti fondi il pane raffermo, copri con le fave e la loro purea e condisci con un filo d'olio. Si accompagna con cicoria bollita.
+
+@ zuppa-legumi
+f: wikibooks-it | Zuppa primavera
+t: Zuppa di legumi misti
+c: italiana
+k: zuppa
+m: 60 | per 45/60 minuti
+r: 720 | in acqua per una dozzina di ore
+i: legumi-misti | 250 g legumi vari
+i: cipolla | 1 cipolla
+i: olio-evo | olio
+i: sale | sale
+i: pepe-nero | pepe
+s: Metti i legumi a bagno per una dozzina di ore in un volume d'acqua tre volte superiore al loro.
+s: Soffriggi la cipolla a fettine; quando inizia a dorare unisci i legumi, il sale e circa 3/4 di litro d'acqua.
+s: Fai bollire per 45-60 minuti.
+s: Lascia riposare un paio di minuti, poi condisci con un filo d'olio e pepe.
+
+@ zuppa-orzo-speck
+f: wikibooks-it | Zuppa d'orzo
+t: Zuppa d'orzo e speck
+c: italiana
+k: zuppa
+m: 120 | per due ore
+i: orzo-perlato | 100 g orzo
+i: speck | 150 g speck
+i: cipolla | 1/2 cipolla
+i: carote | 2 carote
+i: patate | 1 grossa patata | =300 | una patata grossa, circa 300 g
+i: sedano | 1 gambo di sedano
+i: piselli-surgelati | 150 g pisellini
+i: porro | 1/2 porro
+i: brodo-vegetale | 1 1/2 L di brodo di dado
+i: olio-evo | 6 cucchiai d'olio
+s: Soffriggi nell'olio lo speck a dadini e l'orzo lavato.
+s: Versa il brodo bollente.
+s: Taglia le verdure, aggiungile e fai bollire per due ore. Prima di servire si può aggiungere del formaggio.
+
+@ minestrone-quinoa
+f: wikibooks-it | Quinoa | Minestrone con quinoa
+t: Minestrone con quinoa
+c: italiana
+k: zuppa
+m: 35 | cuocere 20 minuti | per circa un quarto d'ora
+i: quinoa | 100 g di quinoa
+i: cipolla | 1 cipolla piccola
+i: aglio | 1 spicchio d'aglio
+i: sedano | 1 gambo di sedano
+i: carote | 3 carote
+i: cavolfiore | 1/2 cavolfiore (in inverno)
+i: patate | 2-3 patate
+i: pomodori | 4 pomodori piccoli o pelati
+i: ceci-scatola | 100 g di fagioli/ceci (cotti in precedenza) |  | ceci già cotti
+i: cardamomo | 1 seme di cardamomo | tt | un seme
+i: chiodi-garofano | 1-2 chiodi di garofano
+i: sale | sale, pepe nero (o peperoncino)
+i: pepe-nero | sale, pepe nero (o peperoncino)
+i: olio-evo | un po' d'olio d'oliva
+o: oppure 2 zucchine (in estate) | alternativa estiva al cavolfiore
+o: qualche pezzo di zucca (se si vuole) | facoltativa
+s: In una pentola soffriggi aglio e cipolla tritati con un po' d'olio.
+s: Taglia le verdure a dadini non troppo piccoli e aggiungile man mano al soffritto.
+s: Sala, pepa e cuoci 20 minuti, poi aggiungi il cardamomo e i chiodi di garofano.
+s: Completa la cottura delle verdure con acqua, tenendo il minestrone liquido.
+s: Unisci i ceci e la quinoa ben lavata e cuoci ancora circa un quarto d'ora, finché i grani si aprono.
+s: Condisci con un filo d'olio.

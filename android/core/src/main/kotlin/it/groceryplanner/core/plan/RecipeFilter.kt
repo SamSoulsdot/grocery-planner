@@ -21,7 +21,7 @@ object RecipeFilter {
         if (unsafeAllergens(recipe, profile).isNotEmpty()) add(Constraint.ALLERGENS)
         if (recipe.diet > profile.diet.max) add(Constraint.DIET)
         if (profile.avoidAlcohol && recipe.containsAlcohol) add(Constraint.ALCOHOL)
-        if (recipe.totalMinutes > profile.maxMinutes) add(Constraint.TIME)
+        if (recipe.prudentMinutes > profile.maxMinutes) add(Constraint.TIME)
         if (recipe.ingredients.any { it.ingredientId in profile.dislikedIngredients }) add(Constraint.DISLIKED)
     }
 

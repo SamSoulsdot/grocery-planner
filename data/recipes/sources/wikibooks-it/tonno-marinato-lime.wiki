@@ -1,0 +1,32 @@
+title: Libro di cucina/Ricette/Trancio di tonno marinato
+revision: 384823
+timestamp: 2020-09-25T09:50:01Z
+---
+[[Immagine:Tuna steak.JPG|300px|destra]]
+
+==Ingredienti==
+Per '''4''' persone:
+
+* 500g di tonno fresco in 4 tranci
+* 1 lime
+* 2 cucchiai di olio extravergine d'oliva
+* 1 cucchiaino di aceto balsamico
+* cerfoglio
+* sale e pepe
+
+==Preparazione==
+
+#Preparare una marinata con il succo del lime, l'olio, l'aceto balsamico, sale e pepe grattugiato fresco e il cerfoglio tritato finemente. Marinare i tranci di tonno per almeno 30 minuti in frigo.
+#Cuocere i tranci di tonno tolti dalla marinata su una griglia calda 5 minuti per lato.
+#Servire immediatamente accompagnando il tonno con la marinata.
+#Servire con delle verdure cotte al vapore come fagiolini o carotine novelle.
+
+{{Avanzamento|50%|14 settembre 2008}}
+{{libro di cucina}}
+
+[[Categoria:Secondi piatti-Pesce|Trancio di tonno marinato]]
+[[Categoria:Ricette veloci|Trancio di tonno marinato]]
+[[Categoria:Tonno]]
+
+[[en:Mediterranean Grilled Tuna]]
+[[fr:Livre de cuisine/Thon grillé à la méditerranéenne]]

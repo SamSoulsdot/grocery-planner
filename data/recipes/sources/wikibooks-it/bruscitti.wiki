@@ -1,0 +1,39 @@
+title: Libro di cucina/Ricette/Bruscitti
+revision: 384261
+timestamp: 2020-09-25T08:02:49Z
+---
+{{infobox ricetta
+|Nome = Bruscitti
+|Categoria = Secondi piatti-Carne
+|Porzioni = 6
+|Tempo = 90 minuti
+|Difficoltà = 2
+|Calorie = N/A
+}}
+I '''bruscitti''' (letteralmente "briciole" in [[w:dialetto bustocco|dialetto bustocco]]; in [[w:dialetto lombardo occidentale|dialetto lombardo occidentale]] ''bruscitt'') sono un secondo piatto a base di [[w:carne|carne]] di [[w:Bos taurus|manzo]] tagliata a punta di coltello.
+
+== Ingredienti ==
+Per 6 persone:
+* 600 grammi di [[w:Bos taurus|manzo]] affettata in pezzi molto piccoli. I tagli più indicati sono: polpa reale - tampetto o diaframma – fustello o lombatello – cappello del prete
+* 150 grammi di [[w:pancetta|pancetta]] tagliata finemente
+* [[w:burro|burro]]
+* 1 bicchiere di [[w:vino|vino]] rosso robusto (Barbera, Barolo o Barbaresco)
+* un sacchetto con due cucchiai di "erbabona" (semi di finocchio selvatico) e volendo una punta di aglio.
+
+== Preparazione ==
+#Tagliare e sminuzzare la carne a punta di coltello ottenendo delle porzioni grandi come una mandorla.
+#In una pentola di grosso spessore, mettere i bruscitti così ottenuti a freddo con 50 grammi di burro per ogni chilo di carne. Aggiungere quindi la pancetta, il sale e un po' di pepe, in discretissima quantità. Aggiungere anche il sacchetto con i semi di finocchio selvatico.
+#Mettere sul fuoco bassissimo e coprire subito. Sarebbe opportuno mettere due pesi sul coperchio. Lasciare cuocere per due o tre ore seguendo le seguenti avvertenze: ogni 20-25 minuti scoperchiare e rimestare con un cucchiaio di legno, se mancasse liquido, aggiungere solo burro, se invece vi è molto liquido di cottura tenere scoperchiato per qualche minuto.
+#A fine cottura, togliere il sacchetto degli odori e alzare la fiamma per poter mettere il vino, appena evaporato, i bruscitti sono pronti.
+
+== Consigli ==
+* Servire con [[w:polenta|polenta]].
+
+== Altri progetti ==
+{{interprogetto|w=bruscitti|w_preposizione=riguardante i|commons=Category:Bruscitti|etichetta=bruscitti}}
+
+{{Avanzamento|100%|12 maggio 2008}}
+{{libro di cucina}}
+
+[[Categoria:Secondi piatti-Carne]]
+[[Categoria:Ricette regionali-Lombardia]]

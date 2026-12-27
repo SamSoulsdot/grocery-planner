@@ -37,6 +37,7 @@ import it.groceryplanner.core.model.ChainId
 import it.groceryplanner.core.model.CuisineFamily
 import it.groceryplanner.core.model.MealType
 import it.groceryplanner.core.model.Pantry
+import it.groceryplanner.core.model.NutritionGoal
 import it.groceryplanner.core.model.Profile
 import it.groceryplanner.core.model.Slot
 import it.groceryplanner.core.search.search
@@ -304,6 +305,39 @@ class AppFlowTest {
         compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText(recipe.source.name))
         compose.onNodeWithText("Segna come cucinato").performClick()
         until { space.plan!!.meal(meal.slot)!!.done }
+    }
+
+    @Test
+    fun `una ricetta di Wikibooks mostra valori, tempi incerti e licenza`() {
+        prepared(Profile(cap = "20121", goals = setOf(NutritionGoal.FIBER)))
+        launch()
+        waitFor("Restano")
+        compose.onNodeWithText("Cerca un piatto o un ingrediente").performClick()
+        waitFor("ricette adatte a te")
+        compose.onNode(hasSetTextAction()).performTextInput("pasta e fagioli freschi")
+        waitFor("1 ricetta")
+        compose.onNodeWithText("Pasta e fagioli freschi").performClick()
+        waitFor("Almeno 35 min di cottura")
+        val page = compose.onAllNodes(hasScrollAction()).onFirst()
+        page.performScrollToNode(hasText("Valori per porzione"))
+        page.performScrollToNode(hasText("CC BY-SA 4.0", substring = true))
+        shot("24-valori")
+        compose.onNodeWithText("contati 10 g a porzione", substring = true).assertExists()
+        compose.onNodeWithText("Adatta ai tuoi obiettivi: più fibre.").assertExists()
+    }
+
+    @Test
+    fun `le fonti dicono da dove vengono ricette e valori`() {
+        prepared()
+        launch()
+        waitFor("Restano")
+        tab("Profilo")
+        waitFor("Fonti e licenze")
+        compose.onNodeWithText("Fonti e licenze").performScrollTo().performClick()
+        waitFor("Public Domain Recipes")
+        compose.onNodeWithText("60 ricette, licenza CC BY-SA 4.0", substring = true).assertExists()
+        compose.onNodeWithText("USDA", substring = true).assertExists()
+        shot("25-fonti")
     }
 
     @Test

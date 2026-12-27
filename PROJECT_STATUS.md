@@ -1,6 +1,6 @@
 # Stato del progetto
 
-Aggiornato il 27 dicembre 2026. Versione 0.2.0.
+Aggiornato il 27 dicembre 2026. Versione 0.3.0.
 
 ## In sintesi
 
@@ -9,6 +9,9 @@ provato dal vero: l'app gli parla direttamente. **I prezzi reali sono pochissimi
 le catene non offrono un accesso autorizzato e l'archivio aperto Open Prices copre poco l'Italia. I costi sono quindi quasi tutti stime,
 dichiarate come tali, e il confronto fra supermercati resta spesso "dati insufficienti".
 
+La 0.3.0 porta la nuova grafica, la scelta di più supermercati e cucine, gli obiettivi nutrizionali e un ricettario raddoppiato. Quattro
+settimane di fila da 14 pasti, con budget ampio, danno 56 piatti diversi.
+
 ## Cicli
 
 | Ciclo | Stato | Che cosa resta |
@@ -16,7 +19,7 @@ dichiarate come tali, e il confronto fra supermercati resta spesso "dati insuffi
 | 0. Fattibilità | Completato | |
 | 1. App Android | Completato | |
 | 2. Backend e database | Completato | L'app usa Supabase; l'API Python resta facoltativa |
-| 3. Ricette | Completato | 95 ricette. Una revisione umana degli allergeni è consigliata prima di distribuire l'app |
+| 3. Ricette | Completato | 199 ricette, 171 con valori nutrizionali stimati. Una revisione umana degli allergeni è consigliata prima di distribuire l'app |
 | 4. Pianificazione | Completato | |
 | 5. Lista della spesa | Completato | |
 | 6. Supermercati | **Parziale per limiti esterni** | I sette connettori funzionano. Prezzi scarsi, offerte assenti (vedi sotto) |
@@ -29,10 +32,10 @@ Ultima esecuzione completa: 27 dicembre 2026.
 
 | Suite | Superati | Falliti |
 |---|---|---|
-| Motore Android (`:core`) | 69 | 0 |
+| Motore Android (`:core`) | 95 | 0 |
 | Client e sincronizzazione (`:cloud`) | 28 | 0 |
-| App su Robolectric: dati, account, sincronizzazione (MockK), percorsi completi (`:app`) | 32 | 0 |
-| Database e API Python con PostgreSQL reale | 269 | 0 |
+| App su Robolectric: dati, account, sincronizzazione (MockK), percorsi completi (`:app`) | 36 | 0 |
+| Catalogo, valori nutrizionali, database e API Python con PostgreSQL reale | 303 | 0 |
 | End-to-end: client dell'app, PostgREST e PostgreSQL reali, accesso simulato (GitHub Actions) | 4 | 0 |
 | Le stesse prove sul progetto Supabase reale, con account usa e getta poi eliminati | 4 | 0 |
 
@@ -71,7 +74,8 @@ Non provati: telefoni fisici, le email di Supabase (conferma dell'indirizzo e co
 
 | Integrazione | Stato |
 |---|---|
-| Ricette public-domain-recipes | Attiva, inclusa nell'app |
+| Ricette public-domain-recipes e Wikibooks in italiano | Attive, incluse nell'app |
+| Valori nutrizionali USDA | Attivi, stime su ingredienti crudi. Per alcuni prodotti italiani vale un alimento simile |
 | Punti vendita Overture Maps | Attiva, 8.818 negozi delle sette catene |
 | Prodotti Open Food Facts | Parziale: 733 prodotti, associazione alla catena dichiarata dalla comunità |
 | Prezzi pagati dall'utente | Attiva |

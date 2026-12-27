@@ -276,3 +276,49 @@ birra-scura;Birra scura;Bevande;ml;vegan;glutine;;330;;330;5;stima;0
 birra-frumento;Birra di frumento;Bevande;ml;vegan;glutine;;;;500;4;stima;0
 avocado;Avocado;Ortofrutta;g;vegan;;;200;;sfuso;7;stima;5
 spinaci-surgelati;Spinaci surgelati;Surgelati;g;vegan;;;;;450,1000;3.5;stima;0
+malloreddus;Malloreddus (gnocchetti sardi);Dispensa;g;vegan;glutine;soia;;;500;2.8;stima;0
+pizzoccheri;Pizzoccheri;Dispensa;g;vegan;glutine;soia,uova;;;500;5.5;stima;0
+orecchiette;Orecchiette;Dispensa;g;vegan;glutine;soia;;;500;2.6;stima;0
+fileja;Fileja calabresi (o altra pasta corta);Dispensa;g;vegan;glutine;soia;;;500;4.5;stima;0
+semolino;Semolino;Dispensa;g;vegan;glutine;;;0.7;500;2.6;stima;0
+orzo-perlato;Orzo perlato;Dispensa;g;vegan;glutine;;;0.8;500;3;stima;0
+impasto-pane;Impasto fresco per pane o pizza;Pane;g;vegan;glutine;latte,soia,sesamo,uova;;;sfuso;3.5;stima;2
+fave-secche;Fave secche;Dispensa;g;vegan;;glutine;;0.75;500;4;stima;0
+cannellini-secchi;Fagioli cannellini secchi;Dispensa;g;vegan;;glutine;;0.8;500;4.5;stima;0
+ceci-secchi;Ceci secchi;Dispensa;g;vegan;;glutine;;0.8;500;4;stima;0
+legumi-misti;Legumi misti secchi per zuppa;Dispensa;g;vegan;;glutine,soia;;0.8;500;4.5;stima;0
+fagioli-freschi;Fagioli borlotti freschi sgranati (o surgelati);Ortofrutta;g;vegan;;;;;sfuso;6;stima;3
+olive-taggiasche;Olive taggiasche;Dispensa;g;vegan;;solfiti;4;0.6;180;16;stima;0
+pinoli;Pinoli;Dispensa;g;vegan;;guscio,arachidi;;0.6;50;60;stima;0
+acciughe-sale;Acciughe sotto sale;Dispensa;g;fish;pesce;;10;;150;25;stima;60
+dado-vegetale;Dado vegetale;Dispensa;g;vegan;;sedano,glutine,latte,uova,soia,senape;10;;100;16;stima;0
+semi-finocchio;Semi di finocchio;Spezie;g;vegan;;sedano,senape;;0.45;35;60;stima;0
+maggiorana;Maggiorana secca;Spezie;g;vegan;;sedano,senape;;0.2;10;170;stima;0
+pepe-bianco;Pepe bianco macinato;Spezie;g;vegan;;sedano,senape;;0.5;50;55;stima;0
+baharat;Miscela di spezie baharat;Spezie;g;vegan;;sedano,senape,glutine;;0.45;40;60;stima;0
+brandy;Brandy;Bevande;ml;vegan;;;;;700;16;stima;0
+grana-padano;Grana Padano;Formaggi;g;vegetarian;latte,uova;;;0.42;200;18;stima;30
+pecorino-sardo;Pecorino sardo;Formaggi;g;vegetarian;latte;uova;;0.42;200;20;stima;30
+casera;Valtellina Casera;Formaggi;g;vegetarian;latte;;;0.45;250;17;stima;20
+montasio;Montasio;Formaggi;g;vegetarian;latte;uova;;0.45;250;14;stima;20
+caciotta;Caciotta di pecora;Formaggi;g;vegetarian;latte;;;0.45;250;14;stima;15
+caciocavallo;Caciocavallo;Formaggi;g;vegetarian;latte;uova;;0.45;250;15;stima;20
+primosale;Primosale;Formaggi;g;vegetarian;latte;;;0.45;200;11;stima;7
+brie;Brie;Formaggi;g;vegetarian;latte;;;0.45;200;12;stima;10
+sottilette;Formaggio fuso a fette;Formaggi;g;vegetarian;latte;soia;20;;200;9;stima;30
+nduja;'Nduja;Salumi;g;meat;;latte,soia,solfiti;;;130,250;18;stima;30
+speck;Speck;Salumi;g;meat;;latte,soia;;;100;24;stima;7
+ossobuco;Ossibuchi di vitello;Carne;g;meat;;;220;;sfuso;16;stima;2
+costine-agnello;Costine di agnello;Carne;g;meat;;;;;sfuso;14;stima;2
+cozze;Cozze;Pesce;g;fish;molluschi;crostacei,pesce;;;sfuso;4.5;stima;1
+seppie;Seppie pulite;Pesce;g;fish;molluschi;crostacei,pesce;250;;sfuso;15;stima;1
+orata;Orata;Pesce;g;fish;pesce;crostacei,molluschi;400;;sfuso;13;stima;1
+tonno-fresco;Tonno fresco a tranci;Pesce;g;fish;pesce;crostacei,molluschi;150;;sfuso;25;stima;1
+pesce-spada;Pesce spada a fette;Pesce;g;fish;pesce;crostacei,molluschi;150;;sfuso;24;stima;1
+seitan;Seitan;Frigo;g;vegan;glutine;soia;;;250;14;stima;20
+verza;Cavolo verza;Ortofrutta;g;vegan;;;1000;;sfuso;1.9;stima;10
+cavolfiore;Cavolfiore;Ortofrutta;g;vegan;;;800;;sfuso;2.4;stima;6
+rafano;Rafano fresco (radice);Ortofrutta;g;vegan;;senape;;;sfuso;12;stima;20
+uva;Uva bianca senza semi;Ortofrutta;g;vegan;;;;;sfuso;4.5;stima;5
+arancia;Arance;Ortofrutta;g;vegan;;;200;;sfuso;1.9;stima;15
+funghi-porcini;Funghi porcini freschi (o surgelati);Ortofrutta;g;vegan;;;;;sfuso;30;stima;2

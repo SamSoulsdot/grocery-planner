@@ -1,0 +1,26 @@
+title: Libro di cucina/Ricette/Roto di Carpino
+revision: 384180
+timestamp: 2020-09-25T07:15:11Z
+---
+Ricetta tipica di [[w:Carpino (Italia)|Carpino]] (FG)
+
+== Ingredienti ==
+per '''4''' persone
+
+*1 kg e mezzo di patate
+*1 kg di costine di agnello
+*prezzemolo, aglio, olio extravergine d’oliva di Carpino, peperoncino, sale q.b.
+*formaggio
+*"[[w:Muscari_comosum|cip’duzz]]" (già cotte in acqua e sale)
+*mezzo bicchiere d’acqua. .
+
+== Preparazione ==
+#Mettere il tutto in una casseruola ed infornare a 170º per un’ora. 
+
+== Consigli ==
+
+È possibile sostituire le costine d’agnello con i “turc’nedd” oppure con salsicce
+
+
+{{libro di cucina}}
+{{Categorie della ricetta| Secondi piatti-Carne | Ricette a base di agnello | Ricette regionali-Puglia }}

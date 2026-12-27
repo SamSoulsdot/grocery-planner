@@ -119,7 +119,7 @@ private fun NextMeal(space: Workspace, meal: PlannedMeal, recipe: Recipe, open: 
             Text(if (day == "Oggi" && meal.slot.type == MealType.DINNER) "Stasera" else "$day a ${meal.slot.type.label.lowercase()}", style = MaterialTheme.typography.titleMedium, color = glaze.lemon)
             Text(recipe.title, Modifier.padding(top = 2.dp).semantics { heading() }, style = MaterialTheme.typography.headlineLarge, color = glaze.onPanel)
             Text(
-                "Pronto in ${Format.minutes(recipe.totalMinutes)}, cucina ${recipe.cuisine}", Modifier.padding(top = 6.dp),
+                "${if (recipe.timeIsPartial) "Ci vogliono" else "Pronto in"} ${Format.time(recipe)}, cucina ${recipe.cuisine}", Modifier.padding(top = 6.dp),
                 style = MaterialTheme.typography.bodyLarge, color = glaze.onPanelSoft,
             )
             FlowRow(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

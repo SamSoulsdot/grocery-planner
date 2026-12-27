@@ -47,6 +47,12 @@ sommato gli ingredienti di tutto il piano. Quanto comprato e quanto consumato re
 **Il piano lascia un margine.** I prezzi sono in gran parte stime, quindi oltre il 92% del budget il pianificatore spende solo se
 guadagna davvero varietà. Una ricetta non torna il giorno dopo e i contorni non vengono proposti come pasto, ma si possono scegliere.
 
+**Gusti e obiettivi ordinano, non decidono.** Cucine preferite, obiettivi nutrizionali e ricette viste di recente spostano solo l'ordine
+fra i piatti ammessi. Per primo viene non ripetere: se le cucine scelte non bastano per una settimana, il piano prende piatti da altre.
+
+**Ogni supermercato è una scelta dell'utente.** Il confronto guarda solo le catene scelte. Dividere la spesa viene proposto quando il
+risparmio, tolto il viaggio, supera le soglie di [DATA_SOURCES.md](DATA_SOURCES.md).
+
 **Stime e prezzi verificati non si confondono.** Vedi [DATA_SOURCES.md](DATA_SOURCES.md).
 
 **Nessun server da mantenere.** L'app usa le API che Supabase genera dal database. I permessi stanno nel database (RLS), quindi valgono

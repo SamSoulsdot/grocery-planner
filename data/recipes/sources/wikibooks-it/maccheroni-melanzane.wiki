@@ -1,0 +1,29 @@
+title: Libro di cucina/Ricette/Maccheroni alle melanzane
+revision: 384471
+timestamp: 2020-09-25T08:42:39Z
+---
+==Ingredienti==
+Per '''4''' persone:
+*400 g di maccheroni 
+*400 g di pomodori pelati 
+*300 g di melanzane 
+*caciocavallo grattugiato 
+*qualche fogliolina di basilico 
+*1 spicchio d’aglio 
+*olio d’oliva 
+*sale 
+*peperoncino 
+
+==Preparazione==
+#Sbucciate le melanzane, tagliatele a dadini, salatele e mettetele in un colapasta per almeno un'ora, in modo tale che possano perdere l'acqua di vegetazione, che essendo amarognola potrebbe rovinare il piatto.
+#Spezzettate i pomodori grossolanamente. In un tegame fate rosolare uno spicchio d’aglio schiacciato; quando è dorato toglietelo e mettete le melanzane precedentemente asciugate. 
+#Soffriggete a fuoco basso, aggiungete i pomodori, il basilico tritato, sale e pepe. 
+#Lasciate cuocere la salsa per 15 minuti circa e condite i maccheroni che avrete lessato in abbondante acqua salata quindi serviteli con abbondante caciocavallo grattugiato
+
+
+{{Avanzamento|75%|15 maggio 2008}}
+{{libro di cucina}}
+
+[[Categoria:Primi piatti-Pasta|Maccheroni alle melanzane]]
+[[Categoria:Pomodoro|Maccheroni alle melanzane]]
+[[Categoria:Melanzane|Maccheroni alle melanzane]]

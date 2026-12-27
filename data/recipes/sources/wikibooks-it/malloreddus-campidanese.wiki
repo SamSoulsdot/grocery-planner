@@ -1,0 +1,28 @@
+title: Libro di cucina/Ricette/Malloreddos alla campidanese
+revision: 384480
+timestamp: 2020-09-25T08:44:09Z
+---
+==Ingredienti==
+Per '''4''' persone
+
+*400 g malloreddus
+*600 g salsa di pomodoro
+*400 g salsiccia fresca
+*1 bustina zafferano
+*1 spicchio aglio
+*½ cipolla
+*olio
+*sale
+
+== Preparazione ==
+
+#Tagliate a pezzetti di circa 8 mm la salsiccia.
+#In un tegame preparate un soffritto unendo ad un goccio d'olio, l'aglio e la cipolla e in un secondo momento la salsiccia.
+#Unite poi la salsa di pomodoro, lo zafferano, il sale e portate a cottura per circa 20 minuti.
+#Nel frattempo portate a ebollizione l'acqua salata, fate cuocere e scolate al dente i malloreddus.
+#Condite con la salsa e del buon pecorino sardo di Gavoi.
+
+{{Avanzamento|50%|12 luglio 2008}}
+{{libro di cucina}}
+
+[[Categoria:Ricette regionali-Sardegna|Malloreddus]]

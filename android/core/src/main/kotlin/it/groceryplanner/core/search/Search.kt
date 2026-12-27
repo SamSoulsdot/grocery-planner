@@ -85,7 +85,7 @@ class Query(val text: String) {
     }
 
     fun matches(recipe: Recipe, catalog: Catalog): Boolean {
-        if (maxMinutes != null && recipe.totalMinutes > maxMinutes) return false
+        if (maxMinutes != null && recipe.prudentMinutes > maxMinutes) return false
         if (diet != null && recipe.diet > diet) return false
         if (goals.any { goal -> (recipe.nutrition?.let(goal::score) ?: 0.0) < GOAL_THRESHOLD }) return false
         val ingredients = recipe.ingredients.map { catalog.ingredient(it.ingredientId).name }

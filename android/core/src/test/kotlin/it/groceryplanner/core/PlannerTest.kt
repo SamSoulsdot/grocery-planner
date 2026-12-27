@@ -81,7 +81,7 @@ class PlannerTest {
         val profile = richProfile.copy(maxMinutes = 30, dislikedIngredients = setOf("cipolla", "aglio"), avoidAlcohol = true)
         for (meal in plan(profile).plan.meals) {
             val recipe = catalog.recipes.getValue(meal.recipeId!!)
-            assertTrue(recipe.totalMinutes <= 30 && !recipe.containsAlcohol)
+            assertTrue(recipe.prudentMinutes <= 30 && !recipe.containsAlcohol)
             assertTrue(recipe.ingredients.none { it.ingredientId in profile.dislikedIngredients })
         }
     }

@@ -118,8 +118,12 @@ class WorkspaceTest {
     @Test
     fun `saltare e ripristinare un pasto`() {
         val before = planned()
+        // Le confezioni si comprano intere: un piatto fatto di prodotti che servono anche ad altri può non togliere nulla dal conto.
+        val meals = before.plan!!.meals.map { it.slot }
+        val spends = meals.map { space(before.skip(it)).spendCents }
+        assertTrue(spends.all { it <= before.spendCents } && spends.count { it < before.spendCents } > meals.size / 2)
         val skipped = space(before.skip(dinner))
-        assertTrue(skipped.spendCents < before.spendCents)
+        assertNull(skipped.plan!!.meal(dinner)!!.recipeId)
         assertNotNull(space(skipped.restore(dinner)!!).plan!!.meal(dinner)!!.recipeId)
     }
 

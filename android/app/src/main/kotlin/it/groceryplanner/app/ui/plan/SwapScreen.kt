@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import it.groceryplanner.app.ui.RecipeRoute
 import it.groceryplanner.app.ui.appViewModel
+import it.groceryplanner.app.ui.capitalised
 import it.groceryplanner.app.ui.components.Choice
 import it.groceryplanner.app.ui.components.FilterRow
 import it.groceryplanner.app.ui.components.ListRow
@@ -58,7 +59,7 @@ fun SwapScreen(
             when (order) {
                 Order.BEST -> list
                 Order.CHEAP -> list.sortedBy { it.costCents }
-                Order.FAST -> list.sortedBy { it.recipe.totalMinutes }
+                Order.FAST -> list.sortedBy { it.recipe.prudentMinutes }
             }
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
@@ -81,7 +82,7 @@ fun SwapScreen(
                 val recipe = option.recipe
                 ListRow(
                     recipe.title, Modifier.animateItem(),
-                    detail = "${Format.minutes(recipe.totalMinutes)}, cucina ${recipe.cuisine}, ${Format.euroDelta(option.deltaCents)}" + if (recipe.id in planned) ". Già nel piano" else "",
+                    detail = "${Format.time(recipe).capitalised()}, cucina ${recipe.cuisine}, ${Format.euroDelta(option.deltaCents)}" + if (recipe.id in planned) ". Già nel piano" else "",
                     onClick = { openRecipe(RecipeRoute(recipe.id, meal?.servings ?: recipe.servings)) },
                     trailing = { OutlinedButton({ viewModel.choose(option) }) { Text("Scegli") } },
                 )

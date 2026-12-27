@@ -1,0 +1,44 @@
+title: Libro di cucina/Ricette/Falafel
+revision: 384162
+timestamp: 2020-09-25T07:12:20Z
+---
+{{Infobox ricetta
+|nome = Falafel
+|Immagine = Falafel.JPG
+|Alt = 
+|Categoria = Ricette vegetariane
+|Porzioni = 4
+|Calorie = 
+|Tempo = 80 min + 5 min
+|Difficoltà = 1
+}}
+I '''falafel''' (in [[w:Lingua araba|arabo]] {{unicode|فلافل}}, ''falāfil''; in [[w:lingua ebraica|ebraico]]: {{unicode|פלאפל}}, traslitterato ''falāfel'') sono una pietanza araba [[w:Vicino Oriente|mediorientale]] (perciò usati anche nella [[w:cucina israeliana|cucina israeliana]]), ma probabilmente d'origine egiziana, costituita da [[w:polpetta|polpette]] fritte e speziate, a base di [[w:fava|fave]] o [[w:cecio|ceci]] tritati con [[w:Allium cepa|cipolla]] o [[w:porro|porro]], [[w:aglio|aglio]] e [[w:coriandolo|coriandolo]].
+
+== Ingredienti ==
+per '''4''' persone
+
+* 2 spicchi d'aglio
+* 300g di ceci secchi o fave secche
+* 1 cipolla (o un porro)
+* 1 cucchiaio di coriandolo in polvere
+* 200 ml d'[[w:Olio|olio]]
+* 1 cucchiaino di [[w:Cumino|cumino]] in polvere
+* 2 cucchiai di [[w:Prezzemolo|prezzemolo]] tritato 
+* pepe q.b.
+* sale q.b.
+
+== Preparazione ==
+# Lasciare a mollo nell'acqua i ceci/fave per almeno 12 ore, per permetterne l'idratazione.
+# Scolare i ceci e tritarli assieme alla cipolla (se si usa il porro, si utilizzano anche le foglie verdi), l’aglio, il coriandolo e gli altri aromi fino ad ottenere un impasto cremoso e sodo.
+# Con l'impasto, formare piccole polpette; a piacere, si possono anche impanare con semi di sesamo, che renderanno la crosta più dolce e croccante. Mettere le polpette in frigorifero a riposare per almeno un'ora.
+# Immergere i falafel a friggere in olio caldo fino alla completa doratura.
+
+== Consigli ==
+* È possibile sostituire i ceci secchi con ceci freschi, che però non andranno idratati.
+* L'impasto non dovrebbe risultare troppo molle, ma se dovesse accadere è possibile addensarlo con un cucchiaio di farina. Alcuni aromi, come il pepe e il prezzemolo, sono a discrezione del gusto personale; gli elementi umidi in eccesso (ad es. il prezzemolo) possono provocare una consistenza eccessivamente morbida dell'impasto.
+
+== Altri progetti ==
+{{Interprogetto|w=Falafel|w_etichetta=Falafel}}
+
+{{libro di cucina}}
+{{Categorie della ricetta | Ricette arabe | Ceci | Contorni-Legumi }}

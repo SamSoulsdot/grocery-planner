@@ -801,6 +801,7 @@ i: miele | 1/4 cup of honey
 i: lime | Juice from 1 lime
 i: aglio | 3 peeled cloves garlic
 i: maiale-spalla | 4 1/4 inch thick boneless pork shoulder steaks | =480 | quattro fettine sottili da circa 120 g
+u: olio-evo | la marinata si scola prima di cuocere
 s: Mescola olio, salsa di soia, miele e succo di lime. Aggiungi pepe e aglio schiacciato.
 s: Copri le fettine con la marinata e lasciale per circa 30 minuti.
 s: Scalda bene griglia o padella. Cuoci la carne girandola ogni 2 minuti, per circa 10 minuti in tutto, finché è cotta al centro.

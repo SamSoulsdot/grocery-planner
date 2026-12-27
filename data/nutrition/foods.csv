@@ -1,0 +1,316 @@
+id;fdc_id;alimento;parte;nota
+acciughe-olio;174183;Fish, anchovy, european, canned in oil, drained solids;;
+acciughe-sale;174183;Fish, anchovy, european, canned in oil, drained solids;;alimento simile
+aceto-balsamico;172241;Vinegar, balsamic;;
+aceto-mele;173469;Vinegar, cider;;
+aceto-riso;172237;Vinegar, distilled;;alimento simile
+aceto-vino-bianco;172237;Vinegar, distilled;;alimento simile
+aceto-vino-rosso;172240;Vinegar, red wine;;
+aglio;169230;Garlic, raw;;
+aglio-polvere;171325;Spices, garlic powder;;
+agnello-macinato;174370;Lamb, ground, raw;;
+agnello-polpa;174326;"Lamb, shoulder, whole (arm and blade), separable lean only, trimmed to 1/4"" fat, choice, raw";;
+alloro;170917;Spices, bay leaf;;
+amido-mais;169698;Cornstarch;;
+anacardi;170162;Nuts, cashew nuts, raw;;
+ananas-scatola;167767;Pineapple, canned, juice pack, drained;;
+aneto;172233;Dill weed, fresh;;
+aneto-secco;171322;Spices, dill weed, dried;;
+anice-stellato;171316;Spices, anise seed;;alimento simile
+appenzeller;171242;Cheese, gruyere;;alimento simile
+arachidi;173806;Peanuts, all types, dry-roasted, without salt;;
+arancia;169097;Oranges, raw, all commercial varieties;0.73;parte che si mangia
+aroma-affumicato;;;;valori trascurabili
+asparagi;168389;Asparagus, raw;0.6;parte che si mangia
+avocado;171705;Avocados, raw, all commercial varieties;0.74;parte che si mangia
+bacon;168277;Pork, cured, bacon, unprepared;;
+baharat;171315;Spices, allspice, ground;;alimento simile
+banana;173944;Bananas, raw;0.64;parte che si mangia
+barbabietola;169145;Beets, raw;;
+basilico;172232;Basil, fresh;;
+basilico-secco;171317;Spices, basil, dried;;
+besciamella;174525;Sauce, homemade, white, medium;;
+bicarbonato;;;;valori trascurabili
+bietole;169991;Chard, swiss, raw;0.92;parte che si mangia
+birra-frumento;168746;Alcoholic beverage, beer, regular, all;;
+birra-scura;168746;Alcoholic beverage, beer, regular, all;;
+brandy;174815;Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof;;
+brie;172177;Cheese, brie;;
+broccoli;170379;Broccoli, raw;0.61;parte che si mangia
+brodo-manzo;171538;Soup, beef broth or bouillon canned, ready-to-serve;;
+brodo-pesce;172885;Soup, stock, fish, home-prepared;;
+brodo-pollo;174536;Soup, chicken broth, ready-to-serve;;
+brodo-vegetale;171583;Soup, vegetable broth, ready to serve;;
+bulgur;170688;Bulgur, dry;;
+burro;173430;Butter, without salt;;
+burro-arachidi;172470;Peanut butter, smooth style, without salt;;
+caciocavallo;170850;Cheese, provolone;;alimento simile
+caciotta;173433;Cheese, goat, semisoft type;;alimento simile
+cannella;171320;Spices, cinnamon, ground;;
+cannellini-secchi;175202;Beans, white, mature seeds, raw;;
+capelli-angelo;168927;Pasta, dry, unenriched;;
+capperi-sale;172238;Capers, canned;;
+cardamomo;170919;Spices, cardamom;;
+carote;170393;Carrots, raw;0.89;parte che si mangia
+carvi;170918;Spices, caraway seed;;
+casera;170843;Cheese, fontina;;alimento simile
+cavolfiore;169986;Cauliflower, raw;0.6;parte che si mangia
+cavolo-cappuccio;169975;Cabbage, raw;0.8;parte che si mangia
+cavolo-nero;168421;Kale, raw;0.72;parte che si mangia
+cayenna;170932;Spices, pepper, red or cayenne;;
+ceci-scatola;173800;Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids;;
+ceci-secchi;173756;Chickpeas (garbanzo beans, bengal gram), mature seeds, raw;;
+cetriolo;168409;Cucumber, with peel, raw;0.97;parte che si mangia
+cheddar;173414;Cheese, cheddar (Includes foods for USDA's Food Distribution Program);;
+chili-polvere;171319;Spices, chili powder;;
+chiodi-garofano;171321;Spices, cloves, ground;;
+cipolla;170000;Onions, raw;0.9;parte che si mangia
+cipolla-polvere;171327;Spices, onion powder;;
+cipolla-rossa;170000;Onions, raw;0.9;parte che si mangia
+cipollotto;170005;Onions, spring or scallions (includes tops and bulb), raw;0.96;parte che si mangia
+concentrato-pomodoro;170459;Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program);;
+coniglio;172521;Game meat, rabbit, domesticated, composite of cuts, raw;0.75;parte che si mangia
+coriandolo;169997;Coriander (cilantro) leaves, raw;;
+coriandolo-polvere;170922;Spices, coriander seed;;
+cosce-pollo;172378;Chicken, broilers or fryers, leg, meat and skin, raw;0.73;parte che si mangia
+costine-agnello;174377;"Lamb, rib, separable lean and fat, trimmed to 1/8"" fat, choice, raw";0.75;parte che si mangia
+costine-maiale;167853;Pork, fresh, spareribs, separable lean and fat, raw;0.65;parte che si mangia
+cozze;174216;Mollusks, mussel, blue, raw;0.3;parte che si mangia
+cracker;169761;Wheat flour, white, all-purpose, unenriched;1.1;cracker: farina, senza i grassi
+creme-fraiche;171257;Cream, sour, cultured;;alimento simile
+cumino;170923;Spices, cumin seed;;
+curcuma;172231;Spices, turmeric, ground;;
+curry;170924;Spices, curry powder;;
+dado-pollo;171563;Soup, chicken broth cubes, dry;;
+dado-vegetale;171561;Soup, beef broth, cubed, dry;;alimento simile
+doubanjiang;172442;Miso;;alimento simile
+edam;173419;Cheese, edam;;
+emmental;171251;Cheese, swiss;;
+erba-cipollina;169994;Chives, raw;;
+erbe-bruschetta;171328;Spices, oregano, dried;;alimento simile
+erbe-provenza;170938;Spices, thyme, dried;;alimento simile
+estratto-vaniglia;;;;valori trascurabili
+fagioli-bianchi-spagna;175204;Beans, white, mature seeds, canned;;
+fagioli-cannellini;175204;Beans, white, mature seeds, canned;;
+fagioli-freschi;168396;Lima beans, immature seeds, raw;;alimento simile
+fagioli-neri;175188;Beans, black turtle, mature seeds, canned;;
+fagioli-neri-fermentati;172442;Miso;;alimento simile
+fagioli-neri-secchi;173734;Beans, black, mature seeds, raw;;
+fagioli-rossi;174285;Beans, kidney, red, mature seeds, canned, drained solids;;
+fagioli-salsa;175182;Beans, baked, canned, plain or vegetarian;;
+fagiolini;169961;Beans, snap, green, raw;0.88;parte che si mangia
+fagiolini-scatola;169143;Beans, snap, green, canned, regular pack, drained solids;;
+farina-00;169761;Wheat flour, white, all-purpose, unenriched;;
+farina-avena;169741;Oat flour, partially debranned;;
+farina-mais-precotta;172015;Cornmeal, degermed, unenriched, white;;
+farina-riso;169714;Rice flour, white, unenriched;;
+fave-secche;175205;Broadbeans (fava beans), mature seeds, raw;;
+feta;173420;Cheese, feta;;
+fettuccine-uovo;169755;Noodles, egg, dry, unenriched;;
+fieno-greco;171324;Spices, fenugreek seed;;
+fileja;168927;Pasta, dry, unenriched;;
+filetto-maiale;168312;Pork, fresh, loin, tenderloin, separable lean and fat, raw;;
+finocchio;169385;Fennel, bulb, raw;0.72;parte che si mangia
+fiocchi-avena;173904;Cereals, oats, regular and quick, not fortified, dry;;
+formaggio-spalmabile;173418;Cheese, cream;;
+frutta-secca-disidratata;173941;Apricots, dried, sulfured, uncooked;;alimento simile
+funghi;169251;Mushrooms, white, raw;0.97;parte che si mangia
+funghi-porcini;168434;Mushrooms, brown, italian, or crimini, raw;;alimento simile
+funghi-scatola;169254;Mushrooms, canned, drained solids;;
+gamberi;175179;Crustaceans, shrimp, raw;;
+garam-masala;170922;Spices, coriander seed;;alimento simile
+germogli-soia;169957;Mung beans, mature seeds, sprouted, raw;;
+grana-padano;170848;Cheese, parmesan, hard;;
+grits;171670;Cereals, corn grits, yellow, regular and quick, unenriched, dry;;
+gruyere;171242;Cheese, gruyere;;
+guanciale;168269;Pork, fresh, variety meats and by-products, jowl, raw;;
+impasto-pane;169761;Wheat flour, white, all-purpose, unenriched;0.62;farina contenuta nell'impasto
+latte-cocco;170173;Nuts, coconut milk, canned (liquid expressed from grated meat and water);;
+latte-evaporato;171276;Milk, canned, evaporated, with added vitamin D and without added vitamin A;;
+latte-intero;172217;Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D;;
+lattuga;169247;Lettuce, cos or romaine, raw;0.94;parte che si mangia
+legumi-misti;175202;Beans, white, mature seeds, raw;;alimento simile
+lenticchie;172420;Lentils, raw;;
+lenticchie-rosse;174284;Lentils, pink or red, raw;;
+lievito-birra;175042;Leavening agents, yeast, baker's, compressed;;
+lievito-dolci;;;;valori trascurabili
+lime;168156;Lime juice, raw;0.44;parte che si mangia
+limone;167747;Lemon juice, raw;0.43;parte che si mangia
+linguine;168927;Pasta, dry, unenriched;;
+macinato-maiale;167902;Pork, fresh, ground, raw;;
+macinato-manzo;171796;Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program);;
+macinato-tacchino;171505;Turkey, Ground, raw;;
+maggiorana;170928;Spices, marjoram, dried;;
+maiale-braciole;168238;Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, raw;0.78;parte che si mangia
+maiale-lonza;168286;Pork, fresh, loin, center loin (chops), boneless, separable lean and fat, raw;;
+maiale-spalla;167843;Pork, fresh, shoulder, whole, separable lean and fat, raw;;
+maionese;171009;Salad dressing, mayonnaise, regular;;
+mais-scatola;169214;Corn, sweet, yellow, canned, whole kernel, drained solids;;
+mais-surgelato;168398;Corn, sweet, yellow, frozen, kernels cut off cob, unprepared (Includes foods for USDA's Food Distribution Program);;
+malloreddus;168927;Pasta, dry, unenriched;;
+mandorle;170567;Nuts, almonds;;
+manzo-fettine;171743;"Beef, round, top round steak, boneless, separable lean and fat, trimmed to 0"" fat, all grades, raw";;
+manzo-spezzatino;171206;Beef, chuck for stew, separable lean and fat, all grades, raw;;
+melanzane;169228;Eggplant, raw;0.81;parte che si mangia
+menta;173475;Spearmint, fresh;;
+menta-secca;172239;Spearmint, dried;;
+merluzzo;171955;Fish, cod, Atlantic, raw;;
+miele;169640;Honey;;
+mirtilli;171711;Blueberries, raw;;
+montasio;170843;Cheese, fontina;;alimento simile
+mozzarella;170845;Cheese, mozzarella, whole milk;;
+nduja;174603;Salami, Italian, pork;;alimento simile
+nocciole;170581;Nuts, hazelnuts or filberts;;
+noce-moscata;171326;Spices, nutmeg, ground;;
+noci;170187;Nuts, walnuts, english;;
+noodles-grano;168908;Noodles, japanese, somen, dry;;
+noodles-istantanei;171177;Soup, ramen noodle, any flavor, dry;;
+noodles-riso;169742;Rice noodles, dry;;
+noodles-uovo;169755;Noodles, egg, dry, unenriched;;
+olio-arachidi;171410;Oil, peanut, salad or cooking;;
+olio-evo;171413;Oil, olive, salad or cooking;;
+olio-semi;171025;Oil, sunflower, linoleic, (approx. 65%);;
+olio-sesamo;171016;Oil, sesame, salad or cooking;;
+olive-gaeta;169094;Olives, ripe, canned (small-extra large);;
+olive-nere;169094;Olives, ripe, canned (small-extra large);;
+olive-taggiasche;169094;Olives, ripe, canned (small-extra large);;
+olive-verdi;169096;Olives, pickled, canned or bottled, green;;
+orata;175142;Fish, sea bass, mixed species, raw;0.5;alimento simile
+orecchiette;168927;Pasta, dry, unenriched;;
+origano;171328;Spices, oregano, dried;;
+origano-fresco;173470;Thyme, fresh;;alimento simile
+orzo-perlato;170284;Barley, pearled, raw;;
+ossa-manzo;;;;valori trascurabili
+ossobuco;172568;Veal, shank (fore and hind), separable lean and fat, raw;0.6;parte che si mangia
+pancetta-cubetti;168277;Pork, cured, bacon, unprepared;;alimento simile
+pancetta-fresca;167812;Pork, fresh, belly, raw;;
+pane-cassetta;169761;Wheat flour, white, all-purpose, unenriched;0.75;farina contenuta nel pane: negli Stati Uniti il pane è arricchito
+pane-fresco;169761;Wheat flour, white, all-purpose, unenriched;0.75;farina contenuta nel pane: negli Stati Uniti il pane è arricchito
+pangrattato;169761;Wheat flour, white, all-purpose, unenriched;1.05;farina contenuta nel pane: negli Stati Uniti il pane è arricchito
+panko;169761;Wheat flour, white, all-purpose, unenriched;1.05;farina contenuta nel pane: negli Stati Uniti il pane è arricchito
+panna;170859;Cream, fluid, heavy whipping;;
+panna-acida;171257;Cream, sour, cultured;;
+paprika;171329;Spices, paprika;;
+paprika-affumicata;171329;Spices, paprika;;
+parmigiano;170848;Cheese, parmesan, hard;;
+passata;170460;Tomato products, canned, puree, without salt added;;
+pasta-corta;168927;Pasta, dry, unenriched;;
+pasta-curry-massaman;170924;Spices, curry powder;0.3;spezie contenute nella pasta di curry
+pasta-curry-rosso;170924;Spices, curry powder;0.3;spezie contenute nella pasta di curry
+pasta-miso;172442;Miso;;
+patata-dolce;168482;Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program);0.72;parte che si mangia
+patate;170026;Potatoes, flesh and skin, raw;0.85;parte che si mangia
+patate-novelle;170026;Potatoes, flesh and skin, raw;;
+pate-fegato;172930;Pate, liver, not specified, canned;;
+pecorino-romano;171249;Cheese, romano;;
+pecorino-sardo;171249;Cheese, romano;;alimento simile
+pepe-bianco;170933;Spices, pepper, white;;
+pepe-nero;170931;Spices, pepper, black;;
+pepe-sichuan;170931;Spices, pepper, black;;alimento simile
+peperoncino-fresco;170106;Peppers, hot chili, red, raw;;
+peperoncino-secco;170932;Spices, pepper, red or cayenne;;
+peperoni;170108;Peppers, sweet, red, raw;0.82;parte che si mangia
+pesce-spada;173703;Fish, swordfish, raw;;
+pesto;171580;Sauce, pesto, ready-to-serve, shelf stable;;
+petto-pollo;171077;Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw;;
+piadina-wrap;175037;Tortillas, ready-to-bake or -fry, flour, refrigerated;;
+pimento;171315;Spices, allspice, ground;;
+pinoli;170591;Nuts, pine nuts, dried;;
+piselli-surgelati;170016;Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program);;
+pizzoccheri;168927;Pasta, dry, unenriched;;alimento simile: la parte di grano saraceno varia molto
+pollo-intero;171447;Chicken, broilers or fryers, meat and skin, raw;0.68;parte che si mangia
+polpa-pomodoro;170138;Tomatoes, red, ripe, canned, packed in tomato juice, no salt added;;
+pomodori;170457;Tomatoes, red, ripe, raw, year round average;0.91;parte che si mangia
+pomodori-pelati;170138;Tomatoes, red, ripe, canned, packed in tomato juice, no salt added;;
+pomodorini;170457;Tomatoes, red, ripe, raw, year round average;;
+porro;169246;Leeks, (bulb and lower leaf-portion), raw;0.44;parte che si mangia
+prezzemolo;170416;Parsley, fresh;;
+prezzemolo-secco;170930;Spices, parsley, dried;;
+primosale;172223;Cheese, fresh, queso fresco;;alimento simile
+prosciutto-cotto;173864;Ham, sliced, regular (approximately 11% fat);;
+prosciutto-crudo;168282;Pork, cured, ham, center slice, country-style, separable lean only, raw;;alimento simile
+quinoa;168874;Quinoa, uncooked;;
+rafano;173472;Horseradish, prepared;;alimento simile
+ravanelli;169276;Radishes, raw;0.9;parte che si mangia
+relish-cetrioli;168561;Pickle relish, sweet;;
+ricotta;170851;Cheese, ricotta, whole milk;;
+riso-basmati;169756;Rice, white, long-grain, regular, raw, unenriched;;
+riso-bomba;168931;Rice, white, short-grain, raw, unenriched;;
+riso-comune;168931;Rice, white, short-grain, raw, unenriched;;
+riso-integrale;169703;Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program);;
+riso-jasmine;169756;Rice, white, long-grain, regular, raw, unenriched;;
+riso-risotto;168931;Rice, white, short-grain, raw, unenriched;;
+rosmarino;173473;Rosemary, fresh;;
+rucola;169387;Arugula, raw;;
+sake;167723;Alcoholic beverage, rice (sake);;
+sale;;;;valori trascurabili
+sale-aglio;;;;valori trascurabili
+salmone;175167;Fish, salmon, Atlantic, farmed, raw;;
+salmone-affumicato;173687;Fish, salmon, chinook, smoked;;
+salsa-chili-dolce;174066;Sauce, sweet and sour, ready-to-serve;;alimento simile
+salsa-chili-pomodoro;168556;Catsup;;alimento simile
+salsa-hoisin;172886;Sauce, hoisin, ready-to-serve;;
+salsa-messicana;174524;Sauce, salsa, ready-to-serve;;
+salsa-ostriche;174529;Sauce, oyster, ready-to-serve;;
+salsa-peperoncino-aglio;171186;Sauce, hot chile, sriracha;;alimento simile
+salsa-pesce;174531;Sauce, fish, ready-to-serve;;
+salsa-soia;174277;Soy sauce made from soy and wheat (shoyu);;
+salsa-soia-scura;174277;Soy sauce made from soy and wheat (shoyu);;
+salsa-worcester;171610;Sauce, worcestershire;;
+salsiccia;171631;Sausage, Italian, pork, mild, raw;;
+salsiccia-piccante;171631;Sausage, Italian, pork, mild, raw;;
+salvia;170935;Spices, sage, ground;0.15;alimento simile
+santoreggia;170936;Spices, savory, ground;;
+sazon;170922;Spices, coriander seed;;alimento simile
+scalogno;170499;Shallots, raw;0.88;parte che si mangia
+scamorza;170850;Cheese, provolone;;alimento simile
+sciroppo-acero;169661;Syrups, maple;;
+sedano;169988;Celery, raw;0.89;parte che si mangia
+seitan;168147;Vital wheat gluten;0.33;glutine contenuto nel seitan
+semi-finocchio;171323;Spices, fennel seed;;
+semi-girasole;170562;Seeds, sunflower seed kernels, dried;;
+semi-sedano;170920;Spices, celery seed;;
+semi-sesamo;170150;Seeds, sesame seeds, whole, dried;;
+semolino;168933;Semolina, unenriched;;
+senape;172234;Mustard, prepared, yellow;;
+senape-digione;172234;Mustard, prepared, yellow;;
+seppie;174215;Mollusks, cuttlefish, mixed species, raw;;
+sgombro;175119;Fish, mackerel, Atlantic, raw;;
+sommacco;;;;valori trascurabili
+sottilette;171290;Cheese, pasteurized process, American, without added vitamin D;;
+spaghetti;168927;Pasta, dry, unenriched;;
+speck;168282;Pork, cured, ham, center slice, country-style, separable lean only, raw;;alimento simile
+spezie-cinque;171316;Spices, anise seed;;alimento simile
+spezie-creole;171329;Spices, paprika;;alimento simile
+spezie-marocchine;170923;Spices, cumin seed;;alimento simile
+spezie-turche;170923;Spices, cumin seed;;alimento simile
+spinaci;168462;Spinach, raw;0.72;parte che si mangia
+spinaci-surgelati;169287;Spinach, frozen, chopped or leaf, unprepared (Includes foods for USDA's Food Distribution Program);;
+sriracha;171186;Sauce, hot chile, sriracha;;
+succo-ananas;169947;Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid;;
+sugo-arrabbiata;171192;Sauce, pasta, spaghetti/marinara, ready-to-serve;;
+taccole;170010;Peas, edible-podded, raw;0.94;parte che si mangia
+tamari;174278;Soy sauce made from soy (tamari);;
+timo;170938;Spices, thyme, dried;;
+tofu;172475;Tofu, raw, firm, prepared with calcium sulfate;;
+tonno-fresco;173706;Fish, tuna, fresh, bluefin, raw;;
+tonno-scatola;173708;Fish, tuna, light, canned in oil, drained solids;;
+tortilla-mais;175036;Tortillas, ready-to-bake or -fry, corn;;
+uova;171287;Egg, whole, raw, fresh;;
+uva;174683;Grapes, red or green (European type, such as Thompson seedless), raw;;
+uvetta;168165;Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program);;
+verza;170388;Cabbage, savoy, raw;0.8;parte che si mangia
+vino-bianco;174837;Alcoholic beverage, wine, table, white;;
+vino-rosso;173190;Alcoholic beverage, wine, table, red;;
+vino-shaoxing;167723;Alcoholic beverage, rice (sake);;alimento simile
+vitello-fettine;175268;Veal, leg (top round), separable lean and fat, raw;;
+wurstel;172968;Frankfurter, meat;;
+yogurt-bianco;171284;Yogurt, plain, whole milk;;
+yogurt-greco;171304;Yogurt, Greek, plain, whole milk;;
+zaatar;170938;Spices, thyme, dried;;alimento simile
+zafferano;170934;Spices, saffron;;
+zenzero;169231;Ginger root, raw;0.93;parte che si mangia
+zucca;169295;Squash, winter, butternut, raw;0.84;parte che si mangia
+zucchero;169655;Sugars, granulated;;
+zucchero-canna;168833;Sugars, brown;;
+zucchine;169291;Squash, summer, zucchini, includes skin, raw;0.95;parte che si mangia

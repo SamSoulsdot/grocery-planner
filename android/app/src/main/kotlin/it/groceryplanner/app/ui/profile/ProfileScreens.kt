@@ -322,10 +322,16 @@ fun SourcesScreen(onBack: () -> Unit, viewModel: ProfileViewModel = profileViewM
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
             item {
                 Heading("Ricette")
-                for (source in space.catalog.recipes.values.map { it.source }.distinctBy { it.name }) Text(
-                    "${space.catalog.recipes.size} ricette da ${source.name}, licenza ${source.license}. In ogni ricetta trovi autore e originale.",
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+                for ((source, recipes) in space.catalog.recipes.values.groupBy { it.source.name }.entries.sortedByDescending { it.value.size }) {
+                    val first = recipes.first().source
+                    ListRow(
+                        source, detail = listOfNotNull("${count(recipes.size, "ricetta", "ricette")}, licenza ${first.license}.", first.notice).joinToString(" "),
+                        onClick = { links.openUri(first.licenseUrl) }, trailing = { Glyph(R.drawable.ic_open_in_new, "Apri la licenza") },
+                    )
+                }
+                Muted("In ogni ricetta trovi l'autore e il collegamento all'originale.")
+                Heading("Valori nutrizionali")
+                Text("USDA FoodData Central, SR Legacy, pubblico dominio. Per alcuni prodotti italiani uso l'alimento più simile.", style = MaterialTheme.typography.bodyLarge)
                 Heading("Negozi")
                 Text("Overture Maps Foundation, licenze CDLA-Permissive 2.0, Apache 2.0 e CC0 1.0. Posizioni dichiarate dalla fonte, possono essere vecchie.", style = MaterialTheme.typography.bodyLarge)
                 Heading("Prodotti")

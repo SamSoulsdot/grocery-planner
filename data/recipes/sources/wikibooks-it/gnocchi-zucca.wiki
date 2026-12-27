@@ -1,0 +1,39 @@
+title: Libro di cucina/Ricette/Gnocchi di zucca
+revision: 384437
+timestamp: 2020-09-25T08:37:09Z
+---
+{{LDCOK}}
+
+== Ingredienti ==
+Per '''4''' persone:
+
+* 1 Kg. di [[w:Zucca|zucca]]<ref>Le zucche indicate sono o quelle gialle dalla forma allungata(varietà Violina) o quelle rotonde verde scuro(varietà Marina di Chioggia).</ref>
+* 100/200 grammi di [[w:Farina|farina]] tipo "00"
+* 1 uovo
+* [[w:Formaggio_grana|Formaggio grana]], quanto basta
+* [[w:Burro|Burro]], quanto basta
+* [[w:Sale|Sale]], quando basta
+* [[w:Noce_moscata|Noce moscata]], quando basta
+* [[w:Salvia|Salvia]] fresca, quando basta
+
+== Preparazione ==
+===Impasto===
+#  Pelare le zucche<ref>È possibile e risulta anche più comodo pelare le zucche dopo la cottura</ref>, tagliarle a pezzi di media grandezza e rimuovere i semi.
+# Cuocere in pentola a pressione con poca acqua per 10 minuti oppure in una pentola normale con più acqua per 20/30 minuti, in entrambi i casi disporre i pezzi ottenuti su cestello metallico in modo che la zucca non sia a diretto contatto con l'acqua<ref>Ciò serve a non far inumidire troppo la zucca</ref>. 
+# Una volta cotte le zucche scolarle bene, lasciarle evaporare per una decina di minuti e passarle nel passa verdura.
+# Mescolare la zucca macinata in una terrina con le uova e la farina fino a raggiungere un impasto di una consistenza sufficiente.
+# Aggiungere formaggio grana grattugiato, noce moscata e sale a piacimento.
+===Cottura===
+# In una pentola salare e scaldare l'acqua fino ad ebollizione. Riempire un cucchiaio da tavolo di impasto per metà e farlo scivolare con un dito nell'acqua di cottura. 
+# Lasciar bollire gli gnocchi finché vengono a galla, eventualmente eseguire la cottura in più mandate a seconda delle quantità.
+# Man mano che vengono cotti mettere gli gnocchi in forno (100° C) in una pirofila insieme al del burro in modo da tenerli separati.
+===Servizio===
+# Servire e condire con burro fuso, salvia e formaggio grana.
+
+== Note ==
+{{References}}
+{{libro di cucina}}
+
+[[Categoria:Primi piatti-Pasta|Gnocchi di zucca]]
+[[Categoria:Ricette regionali-Lombardia|Gnocchi di zucca]]
+[[Categoria:Zucca]]

@@ -8,5 +8,19 @@
     "license_url": "https://unlicense.org",
     "retrieved_on": "2026-12-27",
     "rights": "Contenuto rilasciato dagli autori nel pubblico dominio: uso, modifica e redistribuzione liberi anche a fini commerciali."
+  },
+  "wikibooks-it": {
+    "name": "Wikibooks, Libro di cucina",
+    "author": "Contributori di Wikibooks",
+    "folder": "wikibooks-it",
+    "title_prefix": "Libro di cucina/Ricette/",
+    "repository": "https://dumps.wikimedia.org/itwikibooks/",
+    "commit": "itwikibooks-latest-pages-articles.xml.bz2 del 2026-12-01",
+    "recipe_url": "https://it.wikibooks.org/w/index.php?title={page}&oldid={revision}",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+    "retrieved_on": "2026-12-27",
+    "notice": "Passaggi riscritti e dosi convertite da Grocery Planner. Il testo adattato è condiviso con la stessa licenza CC BY-SA 4.0.",
+    "rights": "Testo degli autori di Wikibooks, distribuito con licenza CC BY-SA 4.0: si può copiare, adattare e ridistribuire, anche a fini commerciali, citando gli autori, indicando le modifiche e mantenendo la stessa licenza."
   }
 }

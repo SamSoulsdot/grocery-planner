@@ -126,4 +126,39 @@ class TasteTest {
         val kinds = catalog.recipes.values.groupingBy { it.kind }.eachCount()
         assertTrue(kinds.getValue(RecipeKind.BREAKFAST) >= 15 && kinds.values.sum() >= 139, "$kinds")
     }
+
+    @Test
+    fun `ogni obiettivo si vede nei piatti veri del catalogo`() {
+        fun average(goals: Set<NutritionGoal>, goal: NutritionGoal): Double =
+            (0..2).flatMap { seed -> mains(plan(richProfile.copy(goals = goals), seed = seed)) }.mapNotNull { it.nutrition?.let(goal::score) }.average()
+        for (goal in NutritionGoal.entries) {
+            val without = average(emptySet(), goal)
+            val with = average(setOf(goal), goal)
+            assertTrue(with > without + 0.05, "$goal: $without senza, $with con")
+        }
+    }
+
+    @Test
+    fun `quattro settimane di fila non ripetono quasi nulla`() {
+        var space = Workspace(catalog, UserData(richProfile), emptyList(), today)
+        val seen = List(4) { week ->
+            val start = today.plusDays(7L * week)
+            space = Workspace(catalog, space.newPlan(start).user, emptyList(), start)
+            space.plan!!.meals.filter { it.slot.type != MealType.BREAKFAST }.map { it.recipeId!! }
+        }.flatten()
+        assertTrue(seen.distinct().size >= seen.size * 0.85, "${seen.distinct().size} piatti diversi su ${seen.size}")
+    }
+
+    @Test
+    fun `pasta o riso non tornano a pranzo e a cena dello stesso giorno`() {
+        val known = catalog.ingredients.keys
+        assertEquals(emptySet(), (Planner.BASES.keys + Planner.MEATLESS.keys) - known, "ingredienti che il catalogo non ha")
+        fun base(recipe: Recipe) = recipe.ingredients.mapNotNull { row -> Planner.BASES[row.ingredientId]?.let { it to (row.amount ?: 0.0) } }.maxByOrNull { it.second }?.first
+        val profiles = listOf(richProfile, richProfile.copy(cuisines = setOf(CuisineFamily.ITALIAN)), Profile(cuisines = setOf(CuisineFamily.ITALIAN, CuisineFamily.MEDITERRANEAN)))
+        for (profile in profiles) for (seed in 0..3) {
+            val days = plan(profile, seed = seed).plan.meals.filter { it.slot.type != MealType.BREAKFAST }.groupBy { it.slot.day }.values
+            val twice = days.count { day -> day.mapNotNull { base(catalog.recipes.getValue(it.recipeId!!)) }.let { it.size > it.toSet().size } }
+            assertTrue(twice == 0, "seme $seed: $twice giorni con la stessa base, budget ${profile.weeklyBudgetCents}")
+        }
+    }
 }

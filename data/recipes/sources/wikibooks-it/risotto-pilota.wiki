@@ -1,0 +1,29 @@
+title: Libro di cucina/Ricette/Risotto alla pilota
+revision: 384668
+timestamp: 2020-09-25T09:24:29Z
+---
+Il '''risotto alla pilota''' è originario del comune di [[w:Castel d'Ario|Castel d'Ario]]: un paese in provincia di Mantova. Il nome di questo risotto è dovuto al procedimento di preparazione dei chicchi di riso, che venivano in passato lavorati tramite un grande mortaio, denominato pila appunto, ed i cui operai che vi lavoravano erano detti piloti; il nome non ha nulla a che vedere, quindi, come spesso si pensa, con il fatto che [[w:Castel d'Ario|Castel d'Ario]] sia anche il paese natale di [[w:Tazio Nuvolari|Tazio Nuvolari]].
+
+Questo particolare riso ha la particolarità di mantenere le proprietà nutritive il più intatte possibili in quanto non viene scolato durante il processo di preparazione.
+ 
+== Ingredienti ==
+per '''4''' persone
+
+* 400 gr di riso vialone nano
+* 400 gr di salamelle di maiale. (nel paese natale della ricetta viene utilizzato un impasto di carne di maiale chiamato "pistume"). 
+* 80gr di burro.
+* 80 gr di parmigiano grattugiato.
+
+== Preparazione ==
+
+#Far bollire in una casseruola acqua in uguale volume del riso, salare moderatamente.
+#Raggiunta l'ebollizione si versi il riso con un imbuto, in modo da creare una montagnola nella pentola che dovrà uscire dal pelo dell'acqua di pochi millimetri.
+#Lo si lascia cuocere  per 12 minuti scuotendo la pentola ad intervalli regolari in modo da distribuire pian piano la montagnola verso i lati.
+#Dopo aver spento il fuoco coprire la casseruola e avvolgerla in un panno spesso e lasciare riposare per un quarto d'ora.
+#Mentre il riso riposa nella casseruola prendere il tegame e soffriggere il burro e rosolare le salamelle.
+#Ora versare tutto nel riso e aggiungere il formaggio, servire.
+#Si può anche servire guarnito di costine.
+{{libro di cucina}}
+
+[[Categoria:Risotti|Risotto alla pilota]]
+[[Categoria:Ricette regionali-Lombardia|Risotto alla pilota]]

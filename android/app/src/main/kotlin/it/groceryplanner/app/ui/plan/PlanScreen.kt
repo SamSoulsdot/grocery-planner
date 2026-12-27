@@ -231,7 +231,7 @@ private fun MealRow(space: Workspace, meal: PlannedMeal, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(Modifier.weight(1f), Arrangement.spacedBy(1.dp)) {
-            Muted(meal.slot.type.label + (recipe?.let { ", ${Format.minutes(it.totalMinutes)}" } ?: "") + if (recipe != null && meal.servings != space.profile.people) ", per ${meal.servings}" else "")
+            Muted(meal.slot.type.label + (recipe?.let { ", ${Format.time(it)}" } ?: "") + if (recipe != null && meal.servings != space.profile.people) ", per ${meal.servings}" else "")
             Text(
                 recipe?.title ?: "Fuori casa o da scegliere", style = MaterialTheme.typography.titleMedium,
                 color = if (recipe == null || meal.done) scheme.onSurfaceVariant else scheme.onSurface,

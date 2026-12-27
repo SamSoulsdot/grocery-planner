@@ -1,0 +1,27 @@
+title: Libro di cucina/Ricette/Fusilli alla Partenopea
+revision: 440630
+timestamp: 2023-06-21T12:14:08Z
+---
+==Ingredienti==
+per '''4''' persone
+
+* 500 g  [[w:fusilli|fusilli]]
+* 500 g  [[w:pomodoro|pomodori]] pelati
+* 100 g  di [[w:olio|olio]]
+* 120 g  di [[w:mozzarella|mozzarella]]
+* 50 g  di [[w:pecorino|pecorino]]
+* sale, pepe e origano q.b.
+
+==Preparazione==
+#In una teglia far scaldare l'olio, pomodori e mozzarella tagliata a fettine, aggiungere sale, pepe e origano. Far cuocere per circa 10 minuti.
+#Lessare i fusilli e mescolarli al sughetto con il pecorino grattugiato e poi infornarla per circa 5 min con forno caldo.
+
+== Consigli ==
+*Fredda è un ottimo piatto.
+
+{{Avanzamento|50%|26 maggio 2008}}
+{{libro di cucina}}
+
+[[Categoria:Primi piatti-Pasta|Fusilli alla Partenopea]]
+[[Categoria:Ricette regionali-Campania|Fusilli alla Partenopea]]
+[[Categoria:Pomodoro|Fusilli alla Partenopea]]
