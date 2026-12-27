@@ -63,6 +63,7 @@ android {
 
     // I dataset verificati dal backend sono gli stessi distribuiti nell'app.
     sourceSets["main"].assets.directories += "../../data/build"
+    androidResources.ignoreAssetsPatterns += "rules.json" // regole usate solo dal database
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

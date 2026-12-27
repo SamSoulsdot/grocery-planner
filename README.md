@@ -1,9 +1,9 @@
 # Grocery Planner
 
 Organizza i pasti della settimana partendo da budget, persone, allergie, tempo e dispensa, poi prepara la lista della spesa con
-confezioni, quantità e costo previsto. App Android nativa con un backend facoltativo.
+confezioni, quantità e costo previsto. App Android nativa; un progetto Supabase, facoltativo, aggiunge account e sincronizzazione.
 
-Versione 0.1.0. Lo stato reale di ogni modulo è in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+Versione 0.2.0. Lo stato reale di ogni modulo è in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Che cosa fa
 
@@ -24,15 +24,15 @@ importa un listino autorizzato, i costi sono **stime** e l'app non consiglia un 
 | Cartella | Contenuto |
 |---|---|
 | `android/` | App (Kotlin, Compose, Room) e motore di pianificazione |
-| `backend/` | API FastAPI, compilatore del catalogo, connettori |
-| `supabase/` | Migrazioni PostgreSQL con RLS |
+| `backend/` | Compilatore del catalogo, connettori e API REST facoltativa |
+| `supabase/` | Tabelle, permessi (RLS), funzioni e aggiornamento notturno dei prezzi |
 | `data/` | 95 ricette con fonte, ingredienti, prezzi di riferimento |
 | `docs/` | Documentazione |
 
 ## Documentazione
 
 - [Installare e compilare l'app](docs/INSTALL.md)
-- [Configurare il backend](docs/BACKEND_SETUP.md)
+- [Configurare Supabase](docs/BACKEND_SETUP.md)
 - [Architettura](docs/ARCHITECTURE.md)
 - [Fonti dei dati e licenze](docs/DATA_SOURCES.md)
 - [Connettori dei supermercati](docs/CONNECTORS.md)

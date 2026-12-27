@@ -49,6 +49,6 @@ grocery.signing.key.password=...
 In alternativa usare le variabili `GROCERY_SIGNING_STORE`, `GROCERY_SIGNING_STORE_PASSWORD`, `GROCERY_SIGNING_ALIAS` e
 `GROCERY_SIGNING_KEY_PASSWORD`. Poi `./gradlew :app:assembleRelease`. Senza chiave l'APK release viene creato ma non è firmato e non si installa.
 
-## Collegare un server
+## Collegare Supabase
 
-Vedi [BACKEND_SETUP.md](BACKEND_SETUP.md). Senza server l'app funziona solo sul telefono.
+Vedi [BACKEND_SETUP.md](BACKEND_SETUP.md). Senza collegamento l'app funziona solo sul telefono.

@@ -7,13 +7,13 @@ data/ (sorgenti verificate) ──► backend/app/catalog, connectors ──► 
                                                                       │
                              ┌────────────────────────────────────────┤ inclusi nell'APK
                              ▼                                        ▼
-        backend FastAPI + PostgreSQL (RLS)  ◄── HTTPS ──►  app Android (Room, motore locale)
+        Supabase: PostgreSQL + RLS, accesso  ◄── HTTPS ──►  app Android (Room, motore locale)
                              ▲
-                  worker: Open Prices, listini autorizzati
+          pg_cron, ogni notte: Open Prices
 ```
 
 L'app funziona da sola: ricette, negozi, CAP e prodotti sono nell'APK e il piano si calcola sul
-telefono. Il backend aggiunge account, sincronizzazione fra telefoni, catalogo aggiornato e prezzi verificati.
+telefono. Supabase aggiunge account, sincronizzazione fra telefoni, catalogo aggiornato e prezzi verificati.
 
 ## Cartelle
 
@@ -22,10 +22,10 @@ telefono. Il backend aggiunge account, sincronizzazione fra telefoni, catalogo a
 | `android/core` | Kotlin puro: modelli, prezzi, pianificatore, lista, confronto negozi. Nessuna dipendenza Android |
 | `android/cloud` | Kotlin puro: client HTTP, accesso Supabase, sincronizzazione |
 | `android/app` | Compose, Room, WorkManager, ViewModel |
-| `backend/app/api` | API REST `/v1` |
+| `backend/app/api` | API REST `/v1` facoltativa: l'app non la usa |
 | `backend/app/catalog` | Compila e verifica il catalogo ricette |
 | `backend/app/connectors` | Un modulo per catena e uno per fonte dati |
-| `supabase/migrations` | Schema PostgreSQL e regole RLS |
+| `supabase/migrations` | Schema, regole RLS, funzioni usate dall'app e aggiornamento notturno |
 | `data/` | Ricette, ingredienti, prezzi di riferimento e file generati in `data/build` |
 
 ## Decisioni
@@ -49,8 +49,12 @@ guadagna davvero varietà. Una ricetta non torna il giorno dopo e i contorni non
 
 **Stime e prezzi verificati non si confondono.** Vedi [DATA_SOURCES.md](DATA_SOURCES.md).
 
+**Nessun server da mantenere.** L'app usa le API che Supabase genera dal database. I permessi stanno nel database (RLS), quindi valgono
+qualunque richiesta arrivi. La lettura dei prezzi esiste in Python e in SQL: le regole hanno una sola fonte (`data/build/rules.json`, generato dal
+codice Python) e `test_database_functions.py` confronta i due risultati caso per caso.
+
 **Documenti con revisione.** Il server conserva cinque documenti JSON per utente. Una scrittura indica la revisione di
-partenza; se è superata il server risponde 409 e il telefono esegue una fusione a tre vie campo per campo. Senza una base
+partenza; se è superata `save_document` restituisce la versione presente e il telefono esegue una fusione a tre vie campo per campo. Senza una base
 comune le allergie si sommano. Due piani generati separatamente non si mescolano: resta il più recente.
 
 **Dati di account diversi mai mescolati.** Il telefono ricorda a quale account appartengono i documenti. Se
@@ -66,6 +70,6 @@ tradurre il catalogo.
 | Livello | Dove | Che cosa prova |
 |---|---|---|
 | Unità | `android/core`, `android/cloud`, `backend/tests` | Calcoli, filtri, conversioni, fusione, connettori |
-| Integrazione | `backend/tests` | API e RLS su un vero PostgreSQL usa e getta |
+| Integrazione | `backend/tests` | Funzioni, API e RLS su un vero PostgreSQL usa e getta |
 | Interfaccia | `android/app` (Robolectric) | Percorsi completi su Room e dataset reali |
-| End-to-end | `scripts/e2e.sh` | Client Android contro FastAPI e PostgreSQL reali; solo l'accesso è simulato |
+| End-to-end | `scripts/e2e.sh` | Client Android contro PostgREST e PostgreSQL reali; solo l'accesso è simulato. Eseguibile anche su un progetto Supabase |

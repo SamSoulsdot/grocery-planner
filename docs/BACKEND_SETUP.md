@@ -1,46 +1,60 @@
-# Configurare il backend
+# Configurare Supabase
 
-Ci sono due strade: servizi gratuiti, adatti a un uso personale, oppure un proprio server.
+L'app funziona anche senza. Un progetto Supabase aggiunge account, copia online dei propri dati, uso su più telefoni, catalogo
+aggiornato e prezzi osservati. L'app gli parla direttamente: non serve un server da mantenere, e il piano gratuito basta.
 
-## Uso personale, gratis
+## Preparare un progetto
 
-Supabase conserva i dati, [Render](https://render.com) esegue il backend, GitHub Actions prepara il database e aggiorna i prezzi ogni notte.
-Le password si inseriscono solo nei pannelli dei servizi, mai nel repository o in chat.
+1. Creare un progetto su [supabase.com](https://supabase.com). L'accesso con email e password è già attivo.
+2. Applicare i file di `supabase/migrations`, in ordine, con la CLI (`supabase link`, poi `supabase db push`) o dal SQL Editor. Creano
+   tabelle, permessi e l'aggiornamento notturno dei prezzi.
+3. Dal SQL Editor caricare i dati di un commit pubblicato e leggere i prezzi la prima volta:
 
-1. **Password del database.** Supabase, Database, Settings: generare una password di sole lettere e numeri. Poi pulsante Connect,
-   "Session pooler": copiare l'indirizzo e mettere la password al posto di `[YOUR-PASSWORD]`. È il valore di `DATABASE_URL`.
-2. **GitHub.** Nel repository, Settings, Secrets and variables, Actions: creare il segreto `DATABASE_URL`. Poi Actions, "Dati Supabase",
-   Run workflow: crea le tabelle e carica catalogo, negozi, prodotti e prezzi. Si può ripetere senza danni.
-3. **Render.** New, Blueprint, scegliere il repository: legge `render.yaml`. Inserire `DATABASE_URL` e `SUPABASE_URL`.
-   Controllo: `https://NOME.onrender.com/health` deve rispondere `"status":"ok"`.
-4. **Codice per la password dimenticata.** Supabase, Authentication, Emails, "Reset password": nel testo inserire `{{ .Token }}`,
-   per esempio `Il tuo codice è {{ .Token }}`. Senza questa modifica l'email contiene un link che l'app non usa.
-5. **App.** Compilare con i valori della sezione "Collegare l'app".
-6. **Dopo aver creato il proprio account**, in Authentication disattivare le nuove registrazioni: nessun altro potrà iscriversi.
+   ```sql
+   select private.load_from_repository('identificativo completo del commit');
+   select private.refresh_open_prices();
+   ```
 
-Limiti di questa strada:
+   Il primo comando va ripetuto quando cambia il catalogo delle ricette. Il secondo parte da solo ogni notte alle 4:23 UTC.
+4. In Authentication, Emails, "Reset password" inserire nel testo `{{ .Token }}`, per esempio `Il tuo codice è {{ .Token }}`. Senza questa
+   modifica l'email contiene un link che l'app non usa.
+5. Dopo aver creato i propri account, disattivare le nuove registrazioni in Authentication: nessun altro potrà iscriversi.
 
-- Render si ferma dopo 15 minuti senza richieste e riparte in circa un minuto. L'app intanto funziona con i dati sul telefono.
-- Supabase, senza un proprio servizio SMTP, invia 2 email all'ora e solo agli indirizzi del team del progetto.
-- Il piano gratuito di Supabase non ha backup. "Esporta i miei dati", nell'app, salva una copia dei propri.
-- GitHub sospende i lavori programmati dopo 60 giorni senza modifiche al repository: si riattivano dalla pagina Actions.
+## Collegare l'app
 
-## Un proprio server
+In `android/local.properties`, poi compilare:
 
-Requisiti: Python 3.12 o successivo, un progetto Supabase (o PostgreSQL 16).
+```properties
+grocery.supabase.url=https://xxxx.supabase.co
+grocery.supabase.key=chiave_publishable
+```
 
-### 1. Database
+Sono valori pubblici. La chiave segreta e la password del database non servono e non vanno mai messe nell'app.
 
-1. Creare un progetto su [supabase.com](https://supabase.com).
-2. Applicare le migrazioni, in ordine, con la CLI (`supabase link` e poi `supabase db push`) o dal SQL Editor:
-   `supabase/migrations/20261227000001_schema.sql` e `20261227000002_security.sql`.
-3. In Authentication attivare l'accesso con email e password.
+## Controlli
 
-### 2. Variabili
+```sql
+select * from public.sync_runs order by started_at desc limit 7;                        -- esito per catena
+select status, return_message, start_time from cron.job_run_details order by start_time desc limit 5;
+```
+
+## Limiti del piano gratuito
+
+- Senza un proprio servizio SMTP, Supabase invia 2 email all'ora e solo agli indirizzi del team del progetto.
+- Un progetto poco usato può essere messo in pausa: si riattiva dal pannello, e intanto l'app lavora con i dati sul telefono.
+- Non ci sono backup scaricabili. "Esporta i miei dati", nell'app, salva una copia dei propri.
+
+## API Python (facoltativa)
+
+`backend/` contiene anche un'API REST con le stesse regole, utile per integrazioni future. **L'app non la usa.** Serve invece il resto della
+cartella: compila il catalogo, genera le regole dei prezzi e importa i listini autorizzati.
 
 ```bash
 cd backend
-cp .env.example .env   # poi compilare
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+cp .env.example .env      # poi compilare: è escluso da git
+set -a; . ./.env; set +a
+.venv/bin/uvicorn app.main:create_app --factory --port 8000
 ```
 
 | Variabile | Dove si trova |
@@ -49,38 +63,13 @@ cp .env.example .env   # poi compilare
 | `SUPABASE_URL` | Supabase, impostazioni API |
 | `SUPABASE_JWT_SECRET` | Solo per progetti con firma HS256. Con le chiavi asimmetriche va lasciata vuota |
 
-### 3. Avvio
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
-set -a; . ./.env; set +a
-.venv/bin/python -m app.worker load
-.venv/bin/uvicorn app.main:create_app --factory --port 8000
-```
-
-`load` carica catene, negozi, prodotti e catalogo e si può ripetere. Controllo: `curl http://localhost:8000/health`. La documentazione
-interattiva è su `/docs`.
-
 Con Docker, dalla radice del repository: `docker build -f backend/Dockerfile -t grocery-backend .`
-
-In produzione servono HTTPS davanti al servizio e un secondo processo `python -m app.worker run`.
-
-## Collegare l'app
-
-In `android/local.properties`:
-
-```properties
-grocery.api.url=https://api.esempio.it
-grocery.supabase.url=https://xxxx.supabase.co
-grocery.supabase.key=chiave_publishable
-```
-
-Senza questi valori l'app funziona solo sul telefono e lo dichiara nella schermata Account.
 
 ## Test
 
 ```bash
 cd backend && .venv/bin/ruff check . && .venv/bin/pytest   # serve PostgreSQL 16 locale (PG_BIN)
-scripts/e2e.sh                                             # dalla radice: client Android contro backend reale
+scripts/e2e.sh                                             # dalla radice: client dell'app contro PostgreSQL e PostgREST veri
 ```
+
+La stessa prova end-to-end funziona su un progetto vero con tre account usa e getta: le istruzioni sono in `EndToEndTest.kt`.

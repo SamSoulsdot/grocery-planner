@@ -2,15 +2,17 @@
 
 ## Segreti
 
-Nessun segreto è nel repository. Il backend legge le variabili d'ambiente (`backend/.env.example`), l'app legge da
+Nessun segreto è nel repository. L'API facoltativa legge le variabili d'ambiente (`backend/.env.example`), l'app legge da
 `android/local.properties` solo valori pubblici. La chiave `service_role` di Supabase non serve e non va mai messa nell'app. La chiave
 di firma dell'APK resta fuori dal repository.
 
 ## Accesso ai dati
 
 - Ogni richiesta autenticata verifica firma, scadenza, emittente e destinatario del token.
-- Il backend esegue le query con il ruolo dell'utente, quindi la RLS di PostgreSQL vale anche per il backend: un errore
-  nell'API non basta a leggere dati altrui.
+- I permessi sono nel database: la RLS mostra a ogni utente soltanto i propri documenti, qualunque sia la richiesta. Vale anche per
+  l'API facoltativa, che esegue le query con il ruolo dell'utente.
+- Caricamento dei dati e lettura dei prezzi stanno nello schema `private`, non raggiungibile dalle API. I dati si caricano solo da un commit
+  indicato per intero.
 - Le tabelle pubbliche sono in sola lettura per gli utenti.
 
 ## Sul telefono

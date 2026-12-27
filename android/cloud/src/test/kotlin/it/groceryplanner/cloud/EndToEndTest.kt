@@ -32,7 +32,7 @@ import org.junit.Test
  * Client reale contro API e database reali. Due modi di avvio:
  * - scripts/e2e.sh: PostgreSQL e PostgREST in locale, con il solo accesso simulato;
  * - un progetto Supabase vero, con E2E_URL, E2E_KEY ed E2E_ACCOUNTS (tre account usa e getta "email:password",
- *   separati da virgole e già confermati). Gli account vengono eliminati dalla prova.
+ *   separati da virgole e già confermati) e, facoltativo, E2E_RECOVERY ("email:codice"). La prova elimina gli account.
  */
 class EndToEndTest {
     private val server = System.getenv("E2E_URL").orEmpty()
@@ -76,16 +76,23 @@ class EndToEndTest {
 
     @Test
     fun `password dimenticata, cambiata con il codice`() = runTest {
-        assumeTrue("Il codice vero arriva per email", accounts.isEmpty())
-        val email = "${UUID.randomUUID()}@example.test"
-        Phone().auth.signUp(email, "Password123")
+        // Su un progetto vero il codice arriva per email: si prova con un account che lo ha già ricevuto.
+        val received = System.getenv("E2E_RECOVERY").orEmpty()
+        assumeTrue("Nessun codice ricevuto", accounts.isEmpty() || ':' in received)
         val phone = Phone()
-        phone.auth.resetPassword(email)
-        assertFailsWith<CloudException.Rejected> { phone.auth.changePassword(email, "000000", "NuovaPassword1") }
-        phone.auth.changePassword(email, "123456", "NuovaPassword1")
+        val (email, code) = if (accounts.isEmpty()) "${UUID.randomUUID()}@example.test" to "123456" else received.substringBefore(':') to received.substringAfter(':')
+        if (accounts.isEmpty()) {
+            Phone().auth.signUp(email, "Password123")
+            phone.auth.resetPassword(email)
+            assertFailsWith<CloudException.Rejected> { phone.auth.changePassword(email, "000000", "NuovaPassword1") }
+        }
+        val password = "Nuova-${UUID.randomUUID()}"
+        phone.auth.changePassword(email, code, password)
         assertTrue(phone.api.documents().isEmpty())
+        assertFailsWith<CloudException.Rejected> { Phone().auth.changePassword(email, if (accounts.isEmpty()) "000000" else code, password) }
         assertFailsWith<CloudException.Rejected> { Phone().auth.signIn(email, "Password123") }
-        Phone().auth.signIn(email, "NuovaPassword1")
+        Phone().auth.signIn(email, password)
+        phone.api.deleteAccount()
     }
 
     @Test

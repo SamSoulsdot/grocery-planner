@@ -13,7 +13,7 @@ le altre proseguono.
 | ALDI | 222 | Parziali | come sopra |
 | MD | 1.037 | Parziali | come sopra |
 
-`GET /v1/chains` riporta lo stato reale di ogni catena: senza prezzi verificati negli ultimi 90 giorni la voce `prices` vale `blocked`, e
+`GET /v1/chains`, nell'API facoltativa, riporta lo stato reale di ogni catena: senza prezzi verificati negli ultimi 90 giorni la voce `prices` vale `blocked`, e
 così `promotions` senza offerte in corso.
 
 La prima lettura dal vivo di Open Prices (27 dicembre 2026) ha salvato 165 prezzi: Esselunga 74, Lidl 54, Coop 13, Conad 11, ALDI 7,
@@ -47,6 +47,9 @@ Colonne, con separatore `;` e decimali con il punto: `ean;ingrediente;prezzo;qua
 Una riga errata blocca tutto il file.
 
 ## Sincronizzazione
+
+Su Supabase la lettura di Open Prices parte da sola ogni notte (`private.refresh_open_prices`). Le regole per riconoscere negozi e ingredienti
+sono in `data/build/rules.json`: dopo averle cambiate eseguire `python -m app.connectors.build_rules` e ricaricare i dati. Con un altro PostgreSQL:
 
 ```bash
 .venv/bin/python -m app.worker sync                  # una volta, tutte le catene
