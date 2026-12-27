@@ -76,6 +76,15 @@ def test_products_declare_availability(client):
     assert rows and {r["availability"] for r in rows} == {"declared"} and {r["verifiedOn"] for r in rows} == {None}
 
 
+def test_old_prices_do_not_count_as_verified(client, database, clean_prices):
+    _price(database, "a")
+    _price(database, "b", "conad")
+    with database.session("service_role") as connection:
+        connection.execute("update prices set observed_on = current_date - 91 where source_ref = 'b'")
+    state = {c["id"]: (c["verifiedPrices"], c["capabilities"]["prices"], c["capabilities"]["promotions"]) for c in client.get("/v1/chains").json()}
+    assert state["lidl"] == (1, "partial", "blocked") and state["conad"] == (0, "blocked", "blocked")
+
+
 def _price(database, ref, chain="lidl", promo=False, end=None, price=2):
     with database.session("service_role") as connection:
         connection.execute(

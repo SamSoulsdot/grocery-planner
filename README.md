@@ -1,1 +1,45 @@
-# Grocery
+# Grocery Planner
+
+Organizza i pasti della settimana partendo da budget, persone, allergie, tempo e dispensa, poi prepara la lista della spesa con
+confezioni, quantità e costo previsto. App Android nativa con un backend facoltativo.
+
+Versione 0.1.0. Lo stato reale di ogni modulo è in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## Che cosa fa
+
+- **Piano**: da 1 a 7 giorni, da 1 a 3 pasti al giorno, calcolato sul telefono anche senza rete. Ogni pasto si cambia, blocca o salta.
+- **Allergie**: vincolo assoluto. Una ricetta che contiene o potrebbe contenere un allergene indicato non viene proposta.
+- **Lista**: ingredienti sommati, confezioni acquistabili, avanzi, dispensa. Si spunta, si modifica e si condivide.
+- **Budget**: se non basta l'app lo dice e propone alternative con il costo esatto.
+- **Supermercati**: 8.818 punti vendita di sette catene, con distanza dal CAP.
+- **Prezzi**: quelli verificati e quelli stimati sono sempre distinti, anche nell'aspetto.
+
+## Che cosa non fa ancora
+
+Le catene non offrono un accesso aperto e autorizzato a prezzi e offerte. Finché non si scrivono i prezzi pagati, o non si
+importa un listino autorizzato, i costi sono **stime** e l'app non consiglia un supermercato rispetto a un altro.
+
+## Struttura
+
+| Cartella | Contenuto |
+|---|---|
+| `android/` | App (Kotlin, Compose, Room) e motore di pianificazione |
+| `backend/` | API FastAPI, compilatore del catalogo, connettori |
+| `supabase/` | Migrazioni PostgreSQL con RLS |
+| `data/` | 95 ricette con fonte, ingredienti, prezzi di riferimento |
+| `docs/` | Documentazione |
+
+## Documentazione
+
+- [Installare e compilare l'app](docs/INSTALL.md)
+- [Configurare il backend](docs/BACKEND_SETUP.md)
+- [Architettura](docs/ARCHITECTURE.md)
+- [Fonti dei dati e licenze](docs/DATA_SOURCES.md)
+- [Connettori dei supermercati](docs/CONNECTORS.md)
+- [Sicurezza e dati personali](docs/SECURITY.md)
+- [Novità](CHANGELOG.md)
+
+## Licenze di terzi
+
+Ricette da public-domain-recipes (Unlicense), negozi da Overture Maps, prodotti da Open Food Facts (ODbL), carattere Barlow (OFL), icone
+Material Symbols (Apache 2.0). La licenza del codice di questo progetto è ancora da scegliere: fino ad allora i diritti restano al titolare.

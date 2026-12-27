@@ -96,8 +96,21 @@ class DataTest {
         val json = context.assets.open("catalog.json").bufferedReader().readText().replace(bundled.data.version, "nuova")
         store.install(CatalogUpdate(json, "nuova"))
         assertEquals("nuova", CatalogStore(context.assets, folder).load().data.version)
-        File(folder, "catalog.json").writeText("rovinato")
+        folder.listFiles()!!.single().writeText("rovinato")
         assertEquals(bundled.data.version, CatalogStore(context.assets, folder).load().data.version)
+    }
+
+    @Test
+    fun `dopo un aggiornamento dell'app vale il catalogo incluso`() = runTest {
+        val folder = File(context.cacheDir, "catalogo-versioni").apply { mkdirs() }
+        fun store(version: Int) = CatalogStore({ context.assets.open(it).bufferedReader().readText() }, folder, appVersion = version)
+        val bundled = store(1).load().data.version
+        val json = context.assets.open("catalog.json").bufferedReader().readText().replace(bundled, "scaricato")
+        store(1).install(CatalogUpdate(json, "scaricato"))
+        assertEquals("scaricato", store(1).load().data.version)
+        assertEquals(bundled, store(2).load().data.version)
+        store(2).install(CatalogUpdate(json, "scaricato"))
+        assertEquals(listOf("catalog-2.json"), folder.listFiles()!!.map { it.name })
     }
 
     @Test

@@ -32,4 +32,4 @@ $PY -m uvicorn tests.fake_auth:app --port "$AUTH_PORT" --no-access-log >"$WORK/a
 for _ in $(seq 60); do curl -fs --noproxy '*' "http://127.0.0.1:$API_PORT/health" >/dev/null && curl -s --noproxy '*' "http://127.0.0.1:$AUTH_PORT/" >/dev/null && break; sleep 0.25; done
 cd "$ROOT/android"
 E2E_API_URL="http://127.0.0.1:$API_PORT" E2E_AUTH_URL="http://127.0.0.1:$AUTH_PORT" \
-  ./gradlew :cloud:test --tests '*EndToEndTest' --console=plain "$@" || { tail -50 "$WORK/api.log"; exit 1; }
+  ./gradlew :cloud:test --rerun --tests '*EndToEndTest' --console=plain "$@" || { tail -50 "$WORK/api.log"; exit 1; }

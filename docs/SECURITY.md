@@ -18,7 +18,8 @@ di firma dell'APK resta fuori dal repository.
 - La sessione è cifrata con una chiave AES-256 non esportabile dell'Android Keystore.
 - I backup automatici di Android sono disattivati: allergie e sessione non finiscono in copie non richieste.
 - Il traffico in chiaro è vietato; la versione debug lo ammette solo verso il computer dello sviluppatore.
-- Nessuna posizione, nessun tracciamento, nessuna pubblicità. Unici permessi: Internet e stato della rete.
+- Nessuna posizione, nessun tracciamento, nessuna pubblicità. Permessi: Internet e stato della rete, più quelli che
+  WorkManager aggiunge per sincronizzare in background (riattivazione, avvio del telefono, servizio in primo piano).
 
 ## Diritti dell'utente
 

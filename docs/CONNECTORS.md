@@ -6,20 +6,35 @@ le altre proseguono.
 | Catena | Punti vendita | Prodotti | Prezzi e offerte |
 |---|---|---|---|
 | Esselunga | 213 | Parziali | Open Prices, utenti, listini autorizzati |
-| Lidl | 985 | Parziali | come sopra |
+| Lidl | 981 | Parziali | come sopra |
 | Eurospin | 1.629 | Parziali | come sopra |
-| Conad | 3.515 | Parziali | come sopra |
+| Conad | 3.513 | Parziali | come sopra |
 | Coop | 1.223 | Parziali | come sopra |
-| ALDI | 227 | Parziali | come sopra |
-| MD | 1.038 | Parziali | come sopra |
+| ALDI | 222 | Parziali | come sopra |
+| MD | 1.037 | Parziali | come sopra |
 
-`GET /v1/chains` riporta lo stato reale di ogni catena: senza prezzi verificati la voce `prices` vale `blocked`.
+`GET /v1/chains` riporta lo stato reale di ogni catena: senza prezzi verificati negli ultimi 90 giorni la voce `prices` vale `blocked`, e
+così `promotions` senza offerte in corso.
+
+La prima lettura dal vivo di Open Prices (27 dicembre 2026) ha salvato 165 prezzi: Esselunga 74, Lidl 54, Coop 13, Conad 11, ALDI 7,
+Eurospin 6, MD 0. Quelli recenti e riferiti a ingredienti delle ricette erano 3. Chiunque può aggiungerne su
+[prices.openfoodfacts.org](https://prices.openfoodfacts.org).
 
 ## Perché non si leggono i siti delle catene
 
 Non risultano API o feed aperti con prezzi e offerte. Leggere i siti in modo automatico richiede l'autorizzazione della catena,
 e un'app privata trovata analizzando il traffico non è un'interfaccia autorizzata. Il progetto usa quindi archivi aperti e ha
 un punto d'ingresso pronto per dati forniti da chi ne ha i diritti.
+
+Verifica del 27 dicembre 2026, senza aggirare i rifiuti:
+
+| Sito | Esito |
+|---|---|
+| lidl.it | `robots.txt` ammette la lettura generica, ma le informazioni legali riservano tutti i diritti e non citano API o licenze di riuso |
+| conad.it | Rifiuta le richieste automatiche (HTTP 406) |
+| esselunga.it | Chiude la connessione |
+| eurospin.it | Rimanda a un dominio non raggiungibile dall'ambiente di sviluppo |
+| Coop, ALDI, MD | Non verificati: non raggiungibili dall'ambiente di sviluppo |
 
 ## Importare un listino autorizzato
 

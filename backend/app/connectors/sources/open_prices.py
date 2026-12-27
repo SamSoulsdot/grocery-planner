@@ -7,11 +7,13 @@ giorno. La fonte non dichiara la scadenza degli sconti, quindi restano "validitÃ
 
 from __future__ import annotations
 
+import json
 import logging
 import time
 from collections.abc import Callable, Iterator
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
+from pathlib import Path
 
 import httpx
 
@@ -26,6 +28,9 @@ MAX_PAGES = 20
 MAX_AGE_DAYS = 180
 _UNIT_FACTORS = {"g": ("g", 1), "kg": ("g", 1000), "ml": ("ml", 1), "l": ("ml", 1000), "cl": ("ml", 10)}
 _PER = {"KILOGRAM": ("g", 1000.0), "LITER": ("ml", 1000.0), "UNIT": ("pz", 1.0)}
+# Etichette dei prodotti sfusi incontrate davvero nei prezzi italiani, con l'ingrediente equivalente.
+LOOSE: dict[str, str] = json.loads(
+    (Path(__file__).resolve().parents[4] / "data/ingredients/loose_categories.json").read_text("utf-8"))
 log = logging.getLogger(__name__)
 
 
@@ -94,10 +99,10 @@ def _decimal(value: object) -> float | None:
 
 
 def _package(product: dict) -> tuple[float, str] | None:
-    quantity, unit = product.get("product_quantity"), str(product.get("product_quantity_unit") or "").lower()
+    quantity, unit = _decimal(product.get("product_quantity")), str(product.get("product_quantity_unit") or "").lower()
     if quantity and unit in _UNIT_FACTORS:
         base, factor = _UNIT_FACTORS[unit]
-        return float(quantity) * factor, base
+        return quantity * factor, base
     return parse_package(product.get("quantity") or "")
 
 
@@ -124,12 +129,15 @@ def normalise(item: dict, connector: ChainConnector, mapping: dict[str, dict], u
         name = (item.get("product_name") or (item.get("category_tag") or "").split(":")[-1]).replace("-", " ")
         per = _PER.get(item.get("price_per") or "")
         package = (per[1], per[0]) if per else None
-        ingredient = next((k for k, rule in mapping.items() if tags & set(rule["categories"])), None)
+        ingredient = LOOSE.get(item.get("category_tag") or "") or next(
+            (k for k, rule in mapping.items() if tags & set(rule["categories"])), None)
     else:
         tags = set(product.get("categories_tags") or [])
         name = product.get("product_name") or item.get("product_name") or ""
         package = _package(product)
         ingredient = match_ingredient(name, tags, mapping)
+    if ingredient not in units:
+        ingredient = None  # riconosciuto, ma nessuna ricetta del catalogo lo usa
     if package is None or (ingredient and units[ingredient] != package[1]):
         return None
     if ean is None and ingredient is None:

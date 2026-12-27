@@ -36,7 +36,7 @@ android {
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"${setting("grocery.supabase.key")}\"")
     }
 
-    // La chiave di firma resta fuori dal repository: si indica in keystore.properties o nell'ambiente.
+    // La chiave di firma resta fuori dal repository: si indica in local.properties o nell'ambiente.
     val storePath = setting("grocery.signing.store")
     signingConfigs {
         if (storePath.isNotEmpty()) {

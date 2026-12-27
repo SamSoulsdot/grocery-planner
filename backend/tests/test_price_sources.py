@@ -1,5 +1,6 @@
 """Open Prices e listini CSV. Tutte le risposte sono simulate: nessuna rete."""
 
+import csv
 from datetime import date
 
 import httpx
@@ -58,6 +59,28 @@ def test_loose_product_by_weight():
     row = convert(type="CATEGORY", product_code=None, product=None, category_tag=tag, price_per="KILOGRAM", price=8.5)
     assert row.ingredient_id == "burro" and row.amount == 1000 and row.ean is None
     assert convert(type="CATEGORY", product_code=None, product=None, category_tag=tag, price_per=None) is None
+
+
+def test_every_loose_category_points_to_a_loose_ingredient():
+    with (DATA / "ingredients/ingredients.csv").open(encoding="utf-8") as file:
+        rows = {row["id"]: row for row in csv.DictReader(file, delimiter=";")}
+    assert open_prices.LOOSE
+    for tag, ingredient in open_prices.LOOSE.items():
+        assert rows[ingredient]["unita"] == "g" and rows[ingredient]["confezioni"] == "sfuso", tag
+
+
+def test_loose_vegetables_are_recognised():
+    row = convert(type="CATEGORY", product_code=None, product=None, category_tag="en:carrots", price_per="KILOGRAM", price=1.58)
+    assert (row.ingredient_id, row.amount, row.unit, row.price) == ("carote", 1000, "g", 1.58)
+    # Un prezzo al pezzo non è confrontabile con un ingrediente che si misura a peso.
+    assert convert(type="CATEGORY", product_code=None, product=None, category_tag="en:carrots", price_per="UNIT") is None
+
+
+def test_ingredient_outside_the_catalog_does_not_break_the_chain():
+    assert "mela" not in UNITS
+    assert convert(type="CATEGORY", product_code=None, product=None, category_tag="en:apples", price_per="KILOGRAM") is None
+    broken = {"product_name": "Spaghetti", "product_quantity": "boh", "product_quantity_unit": "g", "quantity": "", "categories_tags": []}
+    assert convert(product=broken) is None
 
 
 class Server:

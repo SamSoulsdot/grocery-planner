@@ -1,6 +1,7 @@
 package it.groceryplanner.app.data
 
 import android.content.res.AssetManager
+import it.groceryplanner.app.BuildConfig
 import it.groceryplanner.cloud.CatalogUpdate
 import it.groceryplanner.core.model.Catalog
 import it.groceryplanner.core.store.PostcodeDirectory
@@ -24,6 +25,7 @@ class CatalogStore(
     private val readAsset: (String) -> String,
     private val folder: File,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
+    appVersion: Int = BuildConfig.VERSION_CODE,
 ) {
     constructor(assets: AssetManager, folder: File) : this({ name -> assets.open(name).bufferedReader().use { it.readText() } }, folder)
 
@@ -32,7 +34,9 @@ class CatalogStore(
 
     private val lock = Mutex()
     private var openData: OpenData? = null
-    private val downloaded = File(folder, "catalog.json")
+
+    // Il catalogo scaricato vale solo per questa versione: dopo un aggiornamento dell'app quello incluso può essere più recente.
+    private val downloaded = File(folder, "catalog-$appVersion.json")
 
     suspend fun load(): Catalog = withContext(dispatcher) {
         lock.withLock {
@@ -58,6 +62,7 @@ class CatalogStore(
             val temporary = File(folder, "catalog.json.tmp")
             temporary.writeText(update.json)
             if (!temporary.renameTo(downloaded)) throw IOException("Aggiornamento del catalogo non salvato")
+            folder.listFiles { file -> OLD.matches(file.name) && file != downloaded }?.forEach { it.delete() }
             current.value = catalog
         }
     }
@@ -69,5 +74,9 @@ class CatalogStore(
         null
     } catch (_: IOException) {
         null
+    }
+
+    private companion object {
+        val OLD = Regex("catalog-\\d+\\.json")
     }
 }

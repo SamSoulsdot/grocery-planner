@@ -44,6 +44,9 @@ quantità, costi, budget residuo e conflitti sono sempre ricalcolati. Cambiare u
 **Il costo è quello alla cassa.** Si contano confezioni intere (o peso arrotondato per lo sfuso) dopo aver
 sommato gli ingredienti di tutto il piano. Quanto comprato e quanto consumato restano distinti.
 
+**Il piano lascia un margine.** I prezzi sono in gran parte stime, quindi oltre il 92% del budget il pianificatore spende solo se
+guadagna davvero varietà. Una ricetta non torna il giorno dopo e i contorni non vengono proposti come pasto, ma si possono scegliere.
+
 **Stime e prezzi verificati non si confondono.** Vedi [DATA_SOURCES.md](DATA_SOURCES.md).
 
 **Documenti con revisione.** Il server conserva cinque documenti JSON per utente. Una scrittura indica la revisione di

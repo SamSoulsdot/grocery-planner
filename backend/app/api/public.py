@@ -26,6 +26,10 @@ def _known_chains(chains: list[str]) -> list[str]:
     return chains or list(CHAINS)
 
 
+# Oltre questa età un prezzo osservato non è più considerato verificato (stessa regola del motore Android).
+VERIFIED_DAYS = 90
+
+
 @router.get("/catalog", response_model=None, summary="Catalogo completo, con ETag")
 def catalog(db: PublicDb, if_none_match: Annotated[str | None, Header()] = None) -> Response:
     row = db.execute("select version from catalog_versions where active").fetchone()
@@ -81,7 +85,10 @@ def chains(db: PublicDb) -> list[Chain]:
     counts = {row["id"]: row for row in db.execute(
         """select c.id, (select count(*) from stores s where s.chain_id = c.id) stores,
              (select count(*) from product_chains p where p.chain_id = c.id) products,
-             (select count(*) from prices v where v.chain_id = c.id and v.status = 'verified') prices from chains c""",
+             (select count(*) from prices v where v.chain_id = c.id and v.status = 'verified'
+                and v.observed_on >= current_date - %(days)s) prices,
+             (select count(*) from prices v where v.chain_id = c.id and v.is_promo and v.valid_to >= current_date) offers
+           from chains c""", {"days": VERIFIED_DAYS},
     )}
     runs: dict[str, list[SourceStatus]] = {}
     for row in db.execute(
@@ -96,11 +103,12 @@ def chains(db: PublicDb) -> list[Chain]:
         report, count = connector.capabilities(), counts.get(connector.id)
         prices = count["prices"] if count else 0
         price_state = report.prices.value if prices else "blocked"
+        offer_state = report.promotions.value if count and count["offers"] else "blocked"
         result.append(Chain(
             id=connector.id, name=connector.name, website=connector.website,
             stores=count["stores"] if count else 0, products=count["products"] if count else 0, verified_prices=prices,
             capabilities={"stores": report.stores.value, "products": report.products.value,
-                          "prices": price_state, "promotions": price_state},
+                          "prices": price_state, "promotions": offer_state},
             notes=list(report.notes), sources=runs.get(connector.id, []),
         ))
     return result
