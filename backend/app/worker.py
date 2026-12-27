@@ -25,7 +25,7 @@ from app.connectors.sources import authorised_csv, open_prices
 from app.connectors.sources.openfoodfacts import load_mapping
 from app.db import Database
 from app.observability import configure
-from app.store import delete_old_prices, load_catalog, load_open_data, save_prices
+from app.store import delete_old_prices, load_data, save_prices
 
 KEEP_PRICES_DAYS = 365
 log = logging.getLogger("app.worker")
@@ -41,8 +41,7 @@ def ingredient_units() -> dict[str, str]:
 
 def load(database: Database) -> None:
     with database.session("service_role") as connection:
-        load_catalog(connection, _read("catalog.json"))
-        load_open_data(connection, _read("stores.json"), _read("products.json"))
+        load_data(connection, *(_read(f"{name}.json") for name in ("catalog", "stores", "products", "rules")))
     log.info("dati caricati")
 
 

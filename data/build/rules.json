@@ -1,0 +1,965 @@
+{
+ "chains": [
+  {
+   "id": "esselunga",
+   "name": "Esselunga",
+   "website": "https://www.esselunga.it",
+   "storePattern": "\\yesselunga\\y",
+   "excludePattern": "\\ybar\\y|estetic|galleria|terrazza|atlantic|parafarmacia|uffici|magazzino|logistic|cantiere|\\yweb\\y"
+  },
+  {
+   "id": "lidl",
+   "name": "Lidl",
+   "website": "https://www.lidl.it",
+   "storePattern": "\\ylidl\\y",
+   "excludePattern": "logistic|direzione|uffici|ansitz|magazzino|nederland|cantiere"
+  },
+  {
+   "id": "eurospin",
+   "name": "Eurospin",
+   "website": "https://www.eurospin.it",
+   "storePattern": "\\yeuro ?spin\\y",
+   "excludePattern": "logistic|direzione|uffici|magazzino|viaggi|s\\.? ?p\\.? ?a|\\ysrl\\y"
+  },
+  {
+   "id": "conad",
+   "name": "Conad",
+   "website": "https://www.conad.it",
+   "storePattern": "\\yconad\\y",
+   "excludePattern": "parafarmacia|pet ?store|pet conad|distributore|carburant|self ?24|ottic|logistic|uffici|magazzino"
+  },
+  {
+   "id": "coop",
+   "name": "Coop",
+   "website": "https://www.e-coop.it",
+   "storePattern": "\\y(?:ipercoop|incoop|coop)\\y(?!\\.)",
+   "excludePattern": "soc(?:iet[aà])?\\.? ?coop|coop\\.? ?soc|coop\\. |librerie|agricol|sociale|edil|lavoro|consorzio|cantin|servizi|autoscuol|banca|farmacia|viaggi|uffici|magazzino|logistic|carburant|enercoop|\\ya r\\.? ?l|scarl|s\\.c\\.|onlus|co-op|pescator|olear|frutt|latter|casear|trasport|arl\\y"
+  },
+  {
+   "id": "aldi",
+   "name": "ALDI",
+   "website": "https://www.aldi.it",
+   "storePattern": "\\yaldi\\y",
+   "excludePattern": "studio|bonanno|avv|dott|logistic|uffici|chiuso|nord|parrucch|centro distribuzione"
+  },
+  {
+   "id": "md",
+   "name": "MD",
+   "website": "https://www.mdspa.it",
+   "storePattern": "^\\s*(?:supermercat[oi] |discount )?md(?: s\\.?p\\.?a\\.?| discount| market| supermercat[oi]| spa)?\\y",
+   "excludePattern": "logistic|uffici|dott|studio|medic|design|garage|auto|parrucch|impiant|service|immobil|cantiere"
+  }
+ ],
+ "ingredients": [
+  {
+   "id": "spaghetti",
+   "categories": [
+    "en:spaghetti"
+   ],
+   "include": "spaghett",
+   "exclude": "mais|riso|sugo|glutine|uovo|chitarra|legum"
+  },
+  {
+   "id": "pasta-corta",
+   "categories": [
+    "en:penne",
+    "en:fusilli",
+    "en:macaroni",
+    "en:rigatoni",
+    "en:mezze-maniche",
+    "en:farfalle"
+   ],
+   "include": "fusilli|penne|rigatoni|sedani|farfalle|mezze maniche|tortiglioni",
+   "exclude": "glutine|mais|legum|lenticch|ceci|uovo|sugo"
+  },
+  {
+   "id": "linguine",
+   "categories": [
+    "en:linguine"
+   ],
+   "include": "linguine",
+   "exclude": ""
+  },
+  {
+   "id": "fettuccine-uovo",
+   "categories": [
+    "en:fettuccine",
+    "en:tagliatelle",
+    "en:egg-pastas"
+   ],
+   "include": "fettuccine|tagliatelle|tagliolini|taglioline|pappardelle",
+   "exclude": "spinaci|ripien"
+  },
+  {
+   "id": "riso-risotto",
+   "categories": [
+    "en:carnaroli-rices",
+    "en:arborio-rices",
+    "en:risotto-rices"
+   ],
+   "include": "carnaroli|arborio|vialone|roma\\y",
+   "exclude": "integrale|zafferano|funghi"
+  },
+  {
+   "id": "riso-basmati",
+   "categories": [
+    "en:basmati-rices"
+   ],
+   "include": "basmati",
+   "exclude": "integrale|pront|minuti"
+  },
+  {
+   "id": "riso-comune",
+   "categories": [
+    "en:long-grain-rices",
+    "en:parboiled-rices"
+   ],
+   "include": "riso|ribe|parboiled",
+   "exclude": "basmati|integrale|gallett|venere|rosso|risotto"
+  },
+  {
+   "id": "riso-integrale",
+   "categories": [
+    "en:brown-rices"
+   ],
+   "include": "riso.*integrale|integrale.*riso",
+   "exclude": "rosso|gallett"
+  },
+  {
+   "id": "bulgur",
+   "categories": [
+    "en:bulgurs",
+    "en:bulgur"
+   ],
+   "include": "bulgur",
+   "exclude": ""
+  },
+  {
+   "id": "farina-00",
+   "categories": [
+    "en:wheat-flours",
+    "en:type-00-wheat-flours"
+   ],
+   "include": "farina.*(00|tipo 0\\y|tenero 0\\y)|farina 0\\y",
+   "exclude": "farro|manitoba|integrale|lievito"
+  },
+  {
+   "id": "farina-riso",
+   "categories": [
+    "en:rice-flours"
+   ],
+   "include": "farina di riso",
+   "exclude": ""
+  },
+  {
+   "id": "farina-avena",
+   "categories": [
+    "en:oat-flours"
+   ],
+   "include": "farina.*avena",
+   "exclude": ""
+  },
+  {
+   "id": "amido-mais",
+   "categories": [
+    "en:corn-starch",
+    "en:corn-starches"
+   ],
+   "include": "amido",
+   "exclude": ""
+  },
+  {
+   "id": "fecola-patate",
+   "categories": [
+    "en:potato-starches"
+   ],
+   "include": "fecola",
+   "exclude": ""
+  },
+  {
+   "id": "fiocchi-avena",
+   "categories": [
+    "en:oat-flakes",
+    "en:rolled-oats"
+   ],
+   "include": "fiocchi.*avena|oat flakes",
+   "exclude": "cioccolat|frutta|granola|muesli"
+  },
+  {
+   "id": "pane-cassetta",
+   "categories": [
+    "en:sliced-breads",
+    "en:white-breads-for-toasting"
+   ],
+   "include": "pan ?carr|pancarr|pane.*(sandwich|toast)|toastbrot|bauletto|american sandwich|tramezzin",
+   "exclude": "segale|soia|tonno|proteic"
+  },
+  {
+   "id": "piadina-wrap",
+   "categories": [
+    "en:wheat-tortillas",
+    "en:tortillas",
+    "en:wraps"
+   ],
+   "include": "tortilla|piadina|wrap",
+   "exclude": "chips|patate"
+  },
+  {
+   "id": "zucchero",
+   "categories": [
+    "en:white-sugars",
+    "en:granulated-sugars"
+   ],
+   "include": "zucchero.*(semolato|bianco)|^zucchero$",
+   "exclude": "canna|velo|vanigl"
+  },
+  {
+   "id": "zucchero-canna",
+   "categories": [
+    "en:cane-sugar",
+    "en:brown-sugars"
+   ],
+   "include": "zucchero.*canna",
+   "exclude": "bustin"
+  },
+  {
+   "id": "miele",
+   "categories": [
+    "en:honeys"
+   ],
+   "include": "miele",
+   "exclude": "caramell|nocciol"
+  },
+  {
+   "id": "sciroppo-acero",
+   "categories": [
+    "en:maple-syrups"
+   ],
+   "include": "acero",
+   "exclude": ""
+  },
+  {
+   "id": "cioccolato-fondente",
+   "categories": [
+    "en:dark-chocolates"
+   ],
+   "include": "fondente",
+   "exclude": "nocciol|caff|piemonte|arancia|menta|latte"
+  },
+  {
+   "id": "uvetta",
+   "categories": [
+    "en:raisins"
+   ],
+   "include": "uvetta|sultanina",
+   "exclude": ""
+  },
+  {
+   "id": "mandorle",
+   "categories": [
+    "en:almonds"
+   ],
+   "include": "mandorle",
+   "exclude": "farina|tortin|affettat|cioccolat|salat|croccant"
+  },
+  {
+   "id": "nocciole",
+   "categories": [
+    "en:hazelnuts"
+   ],
+   "include": "nocciol",
+   "exclude": "cioccolat|crema|croccant"
+  },
+  {
+   "id": "noci",
+   "categories": [
+    "en:walnuts"
+   ],
+   "include": "noci\\y",
+   "exclude": "anacard|noci di cocco|pecan|macadamia|brasil"
+  },
+  {
+   "id": "anacardi",
+   "categories": [
+    "en:cashew-nuts"
+   ],
+   "include": "anacardi\\y",
+   "exclude": "cipoll|paprika|probiotic|tostat|salat"
+  },
+  {
+   "id": "arachidi",
+   "categories": [
+    "en:peanuts"
+   ],
+   "include": "arachidi",
+   "exclude": "croccante|cioccolat|snack|salat|mix|party"
+  },
+  {
+   "id": "burro-arachidi",
+   "categories": [
+    "en:peanut-butters"
+   ],
+   "include": "(burro|crema).*arachidi|peanut butter",
+   "exclude": "cioccolat"
+  },
+  {
+   "id": "semi-girasole",
+   "categories": [
+    "en:sunflower-seeds"
+   ],
+   "include": "girasole",
+   "exclude": "olio|tostat|salat"
+  },
+  {
+   "id": "lenticchie-rosse",
+   "categories": [
+    "en:red-lentils"
+   ],
+   "include": "lenticchie rosse",
+   "exclude": ""
+  },
+  {
+   "id": "lenticchie",
+   "categories": [
+    "en:dried-lentils",
+    "en:green-lentils",
+    "en:brown-lentils"
+   ],
+   "include": "lenticchie",
+   "exclude": "rosse|zuppa|cotechino|lessat"
+  },
+  {
+   "id": "ceci-scatola",
+   "categories": [
+    "en:canned-chickpeas"
+   ],
+   "include": "^ceci",
+   "exclude": "zuppa|secchi"
+  },
+  {
+   "id": "fagioli-neri",
+   "categories": [
+    "en:black-beans",
+    "en:black-turtle-beans"
+   ],
+   "include": "fagioli neri",
+   "exclude": "messican"
+  },
+  {
+   "id": "fagioli-cannellini",
+   "categories": [
+    "en:cannellini-beans",
+    "en:white-beans"
+   ],
+   "include": "cannellini",
+   "exclude": "secchi"
+  },
+  {
+   "id": "mais-scatola",
+   "categories": [
+    "en:canned-sweet-corn",
+    "en:canned-corn"
+   ],
+   "include": "mais",
+   "exclude": "pop|farina|gallett|snack"
+  },
+  {
+   "id": "pomodori-pelati",
+   "categories": [
+    "en:peeled-tomatoes",
+    "en:canned-peeled-tomatoes"
+   ],
+   "include": "pelat",
+   "exclude": ""
+  },
+  {
+   "id": "polpa-pomodoro",
+   "categories": [
+    "en:tomato-pulps",
+    "en:chopped-tomatoes",
+    "en:crushed-tomatoes"
+   ],
+   "include": "polpa|tomato pulp",
+   "exclude": ""
+  },
+  {
+   "id": "passata",
+   "categories": [
+    "en:tomato-purees",
+    "en:tomato-passata",
+    "en:strained-tomatoes"
+   ],
+   "include": "passat[ao]",
+   "exclude": "basilico|zuppa|verdur"
+  },
+  {
+   "id": "concentrato-pomodoro",
+   "categories": [
+    "en:tomato-pastes",
+    "en:tomato-concentrates"
+   ],
+   "include": "concentrato",
+   "exclude": ""
+  },
+  {
+   "id": "ketchup",
+   "categories": [
+    "en:tomato-ketchup",
+    "en:ketchup"
+   ],
+   "include": "ketchup",
+   "exclude": "bbq|hot|piccante"
+  },
+  {
+   "id": "ananas-scatola",
+   "categories": [
+    "en:canned-pineapple",
+    "en:pineapples-in-syrup",
+    "en:canned-pineapples"
+   ],
+   "include": "ananas",
+   "exclude": ""
+  },
+  {
+   "id": "succo-ananas",
+   "categories": [
+    "en:pineapple-juices"
+   ],
+   "include": "ananas",
+   "exclude": "kookos|cocco"
+  },
+  {
+   "id": "olive-nere",
+   "categories": [
+    "en:black-olives"
+   ],
+   "include": "olive nere",
+   "exclude": "condit"
+  },
+  {
+   "id": "olive-verdi",
+   "categories": [
+    "en:green-olives"
+   ],
+   "include": "olive verdi",
+   "exclude": "condit|ripien|farcit"
+  },
+  {
+   "id": "capperi-sale",
+   "categories": [
+    "en:capers"
+   ],
+   "include": "capperi.*sale",
+   "exclude": "aceto"
+  },
+  {
+   "id": "acciughe-olio",
+   "categories": [
+    "en:anchovy-fillets",
+    "en:anchovies"
+   ],
+   "include": "alici|acciugh",
+   "exclude": "cipoll|cantabr|pacific"
+  },
+  {
+   "id": "tonno-scatola",
+   "categories": [
+    "en:canned-tunas"
+   ],
+   "include": "tonno",
+   "exclude": "messican|fagioli|pasta|insalat|fagiolini"
+  },
+  {
+   "id": "maionese",
+   "categories": [
+    "en:mayonnaises"
+   ],
+   "include": "maionese|mayonnaise",
+   "exclude": "tramezzin|vegan|vegetale|avocado|tonno"
+  },
+  {
+   "id": "senape",
+   "categories": [
+    "en:mustards"
+   ],
+   "include": "senape|mustard",
+   "exclude": "miele"
+  },
+  {
+   "id": "olio-evo",
+   "categories": [
+    "en:extra-virgin-olive-oils"
+   ],
+   "include": "extra ?-?ver?gin|extravergine|extra virgin|olio evo",
+   "exclude": "peperoncin|tartuf|limone|aromatizz|spray"
+  },
+  {
+   "id": "olio-semi",
+   "categories": [
+    "en:sunflower-oils"
+   ],
+   "include": "olio di (semi di )?girasole",
+   "exclude": ""
+  },
+  {
+   "id": "olio-sesamo",
+   "categories": [
+    "en:sesame-oils"
+   ],
+   "include": "sesamo|desamo",
+   "exclude": ""
+  },
+  {
+   "id": "aceto-vino-bianco",
+   "categories": [
+    "en:white-wine-vinegars"
+   ],
+   "include": "aceto.*bianco",
+   "exclude": ""
+  },
+  {
+   "id": "sale",
+   "categories": [
+    "en:salts",
+    "en:sea-salts"
+   ],
+   "include": "sale (marino|iodato|fino|grosso)|^sale$",
+   "exclude": "lavastoviglie|iposodico|aromatizz"
+  },
+  {
+   "id": "pepe-nero",
+   "categories": [
+    "en:black-peppers",
+    "en:ground-black-peppers"
+   ],
+   "include": "pepe nero",
+   "exclude": ""
+  },
+  {
+   "id": "curcuma",
+   "categories": [
+    "en:turmeric"
+   ],
+   "include": "curcuma",
+   "exclude": ""
+  },
+  {
+   "id": "cannella",
+   "categories": [
+    "en:cinnamon",
+    "en:ground-cinnamon"
+   ],
+   "include": "cannella|cinnamon",
+   "exclude": ""
+  },
+  {
+   "id": "origano",
+   "categories": [
+    "en:oregano"
+   ],
+   "include": "origano",
+   "exclude": ""
+  },
+  {
+   "id": "zafferano",
+   "categories": [
+    "en:saffron"
+   ],
+   "include": "zafferano",
+   "exclude": "risotto"
+  },
+  {
+   "id": "salsa-soia",
+   "categories": [
+    "en:soy-sauces"
+   ],
+   "include": "salsa di soia",
+   "exclude": ""
+  },
+  {
+   "id": "uova",
+   "categories": [
+    "en:chicken-eggs",
+    "en:eggs"
+   ],
+   "include": "uova",
+   "exclude": "cioccolat|quaglia"
+  },
+  {
+   "id": "latte-intero",
+   "categories": [
+    "en:whole-milks"
+   ],
+   "include": "latte.*intero|latte fresco alta",
+   "exclude": "lattosio|capra|bufala"
+  },
+  {
+   "id": "panna",
+   "categories": [
+    "en:creams",
+    "en:whipping-creams"
+   ],
+   "include": "panna|whipping cream",
+   "exclude": "lattosio|pasticcer|soia|vegetal|freefrom|spray|cotta|funghi|salmone"
+  },
+  {
+   "id": "burro",
+   "categories": [
+    "en:butters"
+   ],
+   "include": "^burro\\y|^butter$",
+   "exclude": "arachidi|bufala|lattosio"
+  },
+  {
+   "id": "yogurt-bianco",
+   "categories": [
+    "en:plain-yogurts"
+   ],
+   "include": "yogh?urt.*bianco|yogurt (intero|magro)",
+   "exclude": "greco|frutt|dolce|lattosio|soia|vaniglia"
+  },
+  {
+   "id": "yogurt-greco",
+   "categories": [
+    "en:greek-style-yogurts",
+    "en:greek-yogurts"
+   ],
+   "include": "yogh?urt.*(greco|greek)|pathos yogurt",
+   "exclude": "miele|nocciol|cocco|pesca|stracciatella|vaniglia|caff|noci|lattosio|fragol|mirtill|frutt|limone"
+  },
+  {
+   "id": "parmigiano",
+   "categories": [
+    "en:parmigiano-reggiano"
+   ],
+   "include": "parmi",
+   "exclude": "snack|crema"
+  },
+  {
+   "id": "pecorino-romano",
+   "categories": [
+    "en:pecorino-romano"
+   ],
+   "include": "pecorino romano",
+   "exclude": ""
+  },
+  {
+   "id": "cheddar",
+   "categories": [
+    "en:cheddar-cheese"
+   ],
+   "include": "cheddar",
+   "exclude": ""
+  },
+  {
+   "id": "feta",
+   "categories": [
+    "en:feta"
+   ],
+   "include": "feta",
+   "exclude": ""
+  },
+  {
+   "id": "scamorza",
+   "categories": [
+    "en:scamorza"
+   ],
+   "include": "scamorz",
+   "exclude": ""
+  },
+  {
+   "id": "emmental",
+   "categories": [
+    "en:emmental",
+    "en:emmentaler"
+   ],
+   "include": "emmental",
+   "exclude": "grattug"
+  },
+  {
+   "id": "formaggio-spalmabile",
+   "categories": [
+    "en:cream-cheeses"
+   ],
+   "include": "spalmabile",
+   "exclude": "gorgonzola|erbe|vegan"
+  },
+  {
+   "id": "bacon",
+   "categories": [
+    "en:bacon",
+    "en:smoked-bacon"
+   ],
+   "include": "bacon|pancetta affumicata",
+   "exclude": "cubett"
+  },
+  {
+   "id": "pancetta-cubetti",
+   "categories": [
+    "en:diced-bacon",
+    "en:lardons"
+   ],
+   "include": "pancetta",
+   "exclude": "affumicat.*fett|vegetal"
+  },
+  {
+   "id": "guanciale",
+   "categories": [
+    "en:guanciale"
+   ],
+   "include": "guanciale",
+   "exclude": ""
+  },
+  {
+   "id": "prosciutto-crudo",
+   "categories": [
+    "en:prosciutto-crudo",
+    "en:cured-hams"
+   ],
+   "include": "prosciutto crudo|di parma|san daniele",
+   "exclude": "hamburger"
+  },
+  {
+   "id": "prosciutto-cotto",
+   "categories": [
+    "en:cooked-hams",
+    "en:white-hams"
+   ],
+   "include": "^prosciutto cotto",
+   "exclude": "burger|tacchin"
+  },
+  {
+   "id": "salmone-affumicato",
+   "categories": [
+    "en:smoked-salmons"
+   ],
+   "include": "salmone.*affumicat",
+   "exclude": "tartare|crema"
+  },
+  {
+   "id": "piselli-surgelati",
+   "categories": [
+    "en:frozen-green-peas",
+    "en:frozen-peas"
+   ],
+   "include": "piselli",
+   "exclude": ""
+  },
+  {
+   "id": "brodo-vegetale",
+   "categories": [
+    "en:vegetable-broths"
+   ],
+   "include": "brodo|dado|granulare",
+   "exclude": ""
+  },
+  {
+   "id": "curry",
+   "categories": [
+    "en:curry-powders",
+    "en:curry"
+   ],
+   "include": "curry",
+   "exclude": "salsa|pollo"
+  },
+  {
+   "id": "panna-acida",
+   "categories": [
+    "en:sour-creams"
+   ],
+   "include": "panna acida|sour cream|creme fraiche",
+   "exclude": ""
+  },
+  {
+   "id": "brodo-pollo",
+   "categories": [
+    "en:chicken-broths"
+   ],
+   "include": "brodo.*pollo",
+   "exclude": ""
+  },
+  {
+   "id": "riso-jasmine",
+   "categories": [
+    "en:jasmine-rices",
+    "en:thai-rices"
+   ],
+   "include": "jasmine|jasmin",
+   "exclude": ""
+  },
+  {
+   "id": "aceto-vino-rosso",
+   "categories": [
+    "en:red-wine-vinegars"
+   ],
+   "include": "aceto.*rosso",
+   "exclude": ""
+  },
+  {
+   "id": "aceto-mele",
+   "categories": [
+    "en:apple-cider-vinegars"
+   ],
+   "include": "aceto.*mele",
+   "exclude": ""
+  },
+  {
+   "id": "pangrattato",
+   "categories": [
+    "en:breadcrumbs"
+   ],
+   "include": "pan ?grattat|pane grattug",
+   "exclude": "glutine"
+  },
+  {
+   "id": "capelli-angelo",
+   "categories": [
+    "en:angel-hair-pasta",
+    "en:vermicelli",
+    "en:capellini"
+   ],
+   "include": "capell",
+   "exclude": ""
+  },
+  {
+   "id": "panko",
+   "categories": [
+    "en:panko"
+   ],
+   "include": "panko",
+   "exclude": ""
+  },
+  {
+   "id": "senape-digione",
+   "categories": [
+    "en:dijon-mustards"
+   ],
+   "include": "senape.*di[gj]i?on|dijon",
+   "exclude": "miele"
+  },
+  {
+   "id": "gruyere",
+   "categories": [
+    "en:gruyere",
+    "en:gruyeres"
+   ],
+   "include": "gruy",
+   "exclude": ""
+  },
+  {
+   "id": "pasta-miso",
+   "categories": [
+    "en:miso"
+   ],
+   "include": "miso",
+   "exclude": "zuppa"
+  },
+  {
+   "id": "brodo-manzo",
+   "categories": [
+    "en:beef-broths"
+   ],
+   "include": "brodo.*(manzo|carne)",
+   "exclude": ""
+  },
+  {
+   "id": "besciamella",
+   "categories": [
+    "en:bechamel-sauces"
+   ],
+   "include": "besciamella",
+   "exclude": ""
+  },
+  {
+   "id": "paprika",
+   "categories": [
+    "en:paprika"
+   ],
+   "include": "paprika",
+   "exclude": "chips|patatin|arachid|anacard"
+  },
+  {
+   "id": "frutti-rossi-secchi",
+   "categories": [
+    "en:dried-cranberries"
+   ],
+   "include": "mirtilli|frutti rossi|cranberr",
+   "exclude": "succo|confettura"
+  },
+  {
+   "id": "fagioli-bianchi-spagna",
+   "categories": [
+    "en:butter-beans"
+   ],
+   "include": "bianchi di spagna",
+   "exclude": ""
+  },
+  {
+   "id": "latte-cocco",
+   "categories": [
+    "en:coconut-milks"
+   ],
+   "include": "latte di cocco|coconut milk",
+   "exclude": "bevanda|zuccher"
+  },
+  {
+   "id": "semi-sesamo",
+   "categories": [
+    "en:sesame-seeds"
+   ],
+   "include": "sesamo",
+   "exclude": "olio|grissin|cracker"
+  },
+  {
+   "id": "fagioli-salsa",
+   "categories": [
+    "en:baked-beans-in-tomato-sauce",
+    "en:baked-beans"
+   ],
+   "include": "fagioli",
+   "exclude": "cannellin|borlott|neri|rossi"
+  },
+  {
+   "id": "tofu",
+   "categories": [
+    "en:plain-tofu",
+    "en:tofu"
+   ],
+   "include": "tofu",
+   "exclude": "affumicat|burger"
+  },
+  {
+   "id": "lievito-dolci",
+   "categories": [
+    "en:baking-powder"
+   ],
+   "include": "lievito",
+   "exclude": "birra|madre|secco"
+  },
+  {
+   "id": "fagioli-rossi",
+   "categories": [
+    "en:canned-red-beans",
+    "en:red-kidney-beans"
+   ],
+   "include": "fagioli rossi|red kidney",
+   "exclude": ""
+  }
+ ],
+ "loose": {
+  "en:carrots": "carote",
+  "en:aubergines": "melanzane",
+  "en:mixed-bell-peppers": "peperoni",
+  "en:red-bell-peppers": "peperoni",
+  "en:tomatoes": "pomodori",
+  "en:bananas": "banana",
+  "en:red-onions": "cipolla-rossa",
+  "en:pumpkins": "zucca",
+  "en:lemons": "limone",
+  "en:cucumbers": "cetriolo",
+  "en:salmon-fillets": "salmone",
+  "en:sweet-potatoes": "patata-dolce",
+  "en:apples": "mela",
+  "en:zucchini": "zucchine"
+ }
+}

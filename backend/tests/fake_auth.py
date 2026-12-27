@@ -1,4 +1,7 @@
-"""SOLO TEST: imita gli endpoint di Supabase Auth usati dall'app, per le prove end-to-end."""
+"""SOLO TEST: imita l'indirizzo di un progetto Supabase per le prove end-to-end.
+
+L'accesso è simulato; le richieste /rest/v1 passano al vero PostgREST indicato da POSTGREST_URL.
+"""
 
 from __future__ import annotations
 
@@ -6,9 +9,10 @@ import os
 import time
 import uuid
 
+import httpx
 import jwt
 import psycopg
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
 DATABASE_URL, SECRET, ISSUER = os.environ["DATABASE_URL"], os.environ["SUPABASE_JWT_SECRET"], os.environ["SUPABASE_URL"]
@@ -20,7 +24,7 @@ refresh: dict[str, str] = {}
 def session(user_id: str, email: str) -> dict:
     token = uuid.uuid4().hex
     refresh[token] = email
-    claims = {"sub": user_id, "aud": "authenticated", "iss": f"{ISSUER}/auth/v1", "exp": int(time.time()) + 3600}
+    claims = {"sub": user_id, "role": "authenticated", "aud": "authenticated", "iss": f"{ISSUER}/auth/v1", "exp": int(time.time()) + 3600}
     return {"access_token": jwt.encode(claims, SECRET, algorithm="HS256"), "refresh_token": token,
             "expires_in": 3600, "user": {"id": user_id, "email": email}}
 
@@ -79,3 +83,12 @@ async def update_user(request: Request) -> dict:
 @app.post("/auth/v1/logout", status_code=204)
 async def logout() -> None:
     return None
+
+
+@app.api_route("/rest/v1/{path:path}", methods=["GET", "POST"])
+async def rest(path: str, request: Request) -> Response:
+    headers = {k: v for k, v in request.headers.items() if k in {"authorization", "content-type", "accept", "prefer"}}
+    async with httpx.AsyncClient(base_url=os.environ["POSTGREST_URL"], trust_env=False) as client:
+        answer = await client.request(request.method, f"/{path}", params=request.query_params, headers=headers,
+                                      content=await request.body())
+    return Response(answer.content, answer.status_code, media_type=answer.headers.get("content-type"))

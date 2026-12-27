@@ -28,11 +28,16 @@ import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 
-/** Client reale contro backend FastAPI e PostgreSQL reali. Avvio: scripts/e2e.sh. Solo l'accesso è simulato. */
+/**
+ * Client reale contro API e database reali. Due modi di avvio:
+ * - scripts/e2e.sh: PostgreSQL e PostgREST in locale, con il solo accesso simulato;
+ * - un progetto Supabase vero, con E2E_URL, E2E_KEY ed E2E_ACCOUNTS (tre account usa e getta "email:password",
+ *   separati da virgole e già confermati). Gli account vengono eliminati dalla prova.
+ */
 class EndToEndTest {
-    private val apiUrl = System.getenv("E2E_API_URL").orEmpty()
-    private val authUrl = System.getenv("E2E_AUTH_URL").orEmpty()
-    private val config = CloudConfig(apiUrl, authUrl, "chiave-di-prova")
+    private val server = System.getenv("E2E_URL").orEmpty()
+    private val accounts = System.getenv("E2E_ACCOUNTS").orEmpty().split(',').filter { ':' in it }.map { it.substringBefore(':') to it.substringAfter(':') }
+    private val config = CloudConfig(server, System.getenv("E2E_KEY").orEmpty().ifEmpty { "chiave-di-prova" })
     private val http = defaultHttpClient()
 
     private inner class Phone {
@@ -43,11 +48,35 @@ class EndToEndTest {
         val engine = SyncEngine(api, documents)
     }
 
+    /** Telefono con l'accesso già effettuato e credenziali per usarlo da un altro. */
+    private suspend fun account(index: Int): Triple<Phone, String, String> {
+        val phone = Phone()
+        val (email, password) = accounts.getOrNull(index) ?: ("${UUID.randomUUID()}@example.test" to "Password123")
+        if (accounts.isEmpty()) assertIs<SignUpResult.SignedIn>(phone.auth.signUp(email, password)) else phone.auth.signIn(email, password)
+        return Triple(phone, email, password)
+    }
+
     @Before
-    fun onlyWithBackend() = assumeTrue("Backend non avviato", apiUrl.isNotEmpty())
+    fun onlyWithServer() = assumeTrue("Server non avviato", server.isNotEmpty())
+
+    @Test
+    fun `due account non vedono mai i dati dell'altro`() = runTest {
+        val (anna) = account(1)
+        val (bruno) = account(2)
+        assertIs<WriteResult.Saved>(anna.api.write(DocumentKind.PROFILE, 0, json(Profile(people = 3))))
+        assertTrue(bruno.api.documents().isEmpty())
+        // Conoscere tipo e revisione non basta per modificare il documento di un altro.
+        assertNull(assertIs<WriteResult.Conflict>(bruno.api.write(DocumentKind.PROFILE, 1, json(Profile(people = 9)))).current)
+        assertIs<WriteResult.Saved>(bruno.api.write(DocumentKind.PROFILE, 0, json(Profile(people = 5))))
+        assertEquals(json(Profile(people = 3)), anna.api.documents().single().payload)
+        bruno.api.deleteAccount()
+        assertEquals(1, anna.api.documents().size)
+        anna.api.deleteAccount()
+    }
 
     @Test
     fun `password dimenticata, cambiata con il codice`() = runTest {
+        assumeTrue("Il codice vero arriva per email", accounts.isEmpty())
         val email = "${UUID.randomUUID()}@example.test"
         Phone().auth.signUp(email, "Password123")
         val phone = Phone()
@@ -61,17 +90,15 @@ class EndToEndTest {
 
     @Test
     fun `dalla registrazione alla spesa su due telefoni`() = runTest {
-        val email = "${UUID.randomUUID()}@example.test"
         val today = LocalDate.now()
-        val first = Phone()
-        assertIs<SignUpResult.SignedIn>(first.auth.signUp(email, "Password123"))
+        val (first, email, password) = account(0)
 
         // Catalogo e prezzi arrivano dal server.
         val update = assertNotNull(first.api.catalog(null))
         assertNull(first.api.catalog(update.version))
         val catalog = Catalog.parse(update.json)
         val prices = PriceBook(first.api.prices(), today)
-        assertEquals(PriceStatus.VERIFIED, prices.quote(ChainId.LIDL, catalog.ingredient("burro")).status)
+        if (accounts.isEmpty()) assertEquals(PriceStatus.VERIFIED, prices.quote(ChainId.LIDL, catalog.ingredient("burro")).status)
 
         // Il piano si calcola sul telefono e viene sincronizzato.
         val profile = Profile(cap = "20121", preferredChain = ChainId.LIDL, avoidAllergens = setOf(Allergen.PEANUTS), weeklyBudgetCents = 9000)
@@ -85,7 +112,7 @@ class EndToEndTest {
 
         // Il secondo telefono riceve tutto e ricostruisce la stessa lista.
         val second = Phone()
-        second.auth.signIn(email, "Password123")
+        second.auth.signIn(email, password)
         assertEquals(3, second.engine.sync().received)
         fun <T> read(kind: DocumentKind, decode: (JsonObject) -> T) = decode(second.documents.items.getValue(kind).payload)
         val samePlan = read(DocumentKind.PLAN) { AppJson.decodeFromJsonElement<MealPlan>(it) }
@@ -114,15 +141,7 @@ class EndToEndTest {
         assertTrue("shopping_list" in first.api.exportData())
         first.api.deleteAccount()
         assertTrue(second.api.documents().isEmpty())
-        assertFailsWith<CloudException.Rejected> { Phone().auth.signIn(email, "Password123") }
-    }
-
-    @Test
-    fun `stato dei connettori`() = runTest {
-        val chains = Phone().api.chains()
-        assertEquals(ChainId.entries.map { it.code }.toSet(), chains.map { it.id }.toSet())
-        assertEquals("partial", chains.single { it.id == "lidl" }.capabilities["prices"])
-        assertEquals("blocked", chains.single { it.id == "aldi" }.capabilities["prices"])
+        assertFailsWith<CloudException.Rejected> { Phone().auth.signIn(email, password) }
     }
 
     @Test

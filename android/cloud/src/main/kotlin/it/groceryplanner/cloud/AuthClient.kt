@@ -121,8 +121,8 @@ class AuthClient(
     private suspend fun post(path: String, body: JsonObject, token: String? = null): Answer = send("POST", path, body, token)
 
     private suspend fun send(method: String, path: String, body: JsonObject, token: String?): Answer {
-        if (!config.authEnabled) throw CloudException.NotConfigured()
-        val request = Request.Builder().url(url(config.authUrl, path).build())
+        if (!config.enabled) throw CloudException.NotConfigured()
+        val request = Request.Builder().url(url(config.url, path).build())
             .header("apikey", config.publishableKey)
             .apply { token?.let { header("Authorization", "Bearer $it") } }
             .method(method, jsonBody(body)).build()

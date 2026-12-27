@@ -2,6 +2,7 @@ package it.groceryplanner.cloud
 
 import it.groceryplanner.core.model.AppJson
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.jsonObject
 import mockwebserver3.Dispatcher
@@ -37,7 +38,7 @@ inline fun <reified T> json(value: T): JsonObject = AppJson.encodeToJsonElement(
 fun local(kind: DocumentKind, payload: JsonObject, revision: Int = 0, dirty: Boolean = true, updatedAt: Long = 1_000) =
     LocalDocument(kind, payload, revision, dirty, updatedAt)
 
-/** Server simulato con le stesse regole di revisione del backend. */
+/** Supabase simulato, con le stesse regole di revisione della funzione save_document. */
 class FakeServer : Dispatcher() {
     val documents = mutableMapOf<DocumentKind, RemoteDocument>()
     val requests = mutableListOf<String>()
@@ -63,20 +64,18 @@ class FakeServer : Dispatcher() {
             validToken = "nuovo"
             return answer(200, """{"access_token":"nuovo","refresh_token":"r2","expires_in":3600,"user":{"id":"u1","email":"prova@example.test"}}""")
         }
-        if (request.headers["Authorization"] != "Bearer $validToken") return answer(401, "{}")
-        if (request.method == "GET") return answer(200, AppJson.encodeToJsonElement(documents.values.toList()).toString())
+        if (request.headers["Authorization"] != "Bearer $validToken" || request.headers["apikey"] == null) return answer(401, "{}")
+        if (path == "/rest/v1/user_documents") return answer(200, AppJson.encodeToJsonElement(documents.values.toList()).toString())
+        if (path != "/rest/v1/rpc/save_document") return answer(404, "{}")
         beforeWrite?.let {
             beforeWrite = null
             it()
         }
-        val kind = DocumentKind.entries.single { path.endsWith(it.code) }
         val body = AppJson.parseToJsonElement(request.body!!.utf8()).jsonObject
-        val base = body.getValue("baseRevision").toString().toInt()
-        val current = documents[kind]
-        if ((current?.revision ?: 0) != base) {
-            return answer(409, """{"detail":"conflitto","current":${current?.let { AppJson.encodeToJsonElement(it) }}}""")
-        }
-        put(kind, body.getValue("payload").jsonObject, base + 1)
-        return answer(200, AppJson.encodeToJsonElement(documents.getValue(kind)).toString())
+        val kind = AppJson.decodeFromJsonElement<DocumentKind>(body.getValue("p_kind"))
+        val base = body.getValue("p_base_revision").toString().toInt()
+        val saved = (documents[kind]?.revision ?: 0) == base
+        if (saved) put(kind, body.getValue("p_payload").jsonObject, base + 1)
+        return answer(200, """{"saved":$saved,"document":${documents[kind]?.let { AppJson.encodeToJsonElement(it) }}}""")
     }
 }

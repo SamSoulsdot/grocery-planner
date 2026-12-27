@@ -29,7 +29,7 @@ class SyncEngineTest {
     private val web = MockWebServer()
     private val server = FakeServer()
     private val session = MemorySession(Session("u1", "prova@example.test", "buono", "r1", Long.MAX_VALUE))
-    private val config by lazy { CloudConfig(web.url("/").toString(), web.url("/").toString(), "chiave-di-prova") }
+    private val config by lazy { CloudConfig(web.url("/").toString(), "chiave-di-prova") }
     private val http = defaultHttpClient()
 
     @Before

@@ -9,7 +9,6 @@ from fastapi.responses import JSONResponse
 from psycopg.types.json import Jsonb
 
 from app.api.deps import UserDb
-from app.auth import CurrentUser
 from app.schemas import Conflict, Document, DocumentKind, DocumentWrite, Export
 
 router = APIRouter(prefix="/v1/me", tags=["dati personali"])
@@ -30,26 +29,15 @@ def read_document(db: UserDb, kind: DocumentKind) -> Document:
 
 
 @router.put("/documents/{kind}", responses={409: {"model": Conflict}})
-def write_document(db: UserDb, user: CurrentUser, kind: DocumentKind, body: DocumentWrite):
+def write_document(db: UserDb, kind: DocumentKind, body: DocumentWrite):
     """Scrive solo se nessun altro dispositivo ha modificato il documento nel frattempo."""
-    if body.base_revision == 0:
-        row = db.execute(
-            f"""insert into user_documents (user_id, kind, payload) values (%s, %s, %s)
-                on conflict (user_id, kind) do nothing returning {_COLUMNS}""",  # noqa: S608
-            (user.id, kind.value, Jsonb(body.payload)),
-        ).fetchone()
-    else:
-        row = db.execute(
-            f"""update user_documents set payload = %s, revision = revision + 1, updated_at = now()
-                where kind = %s and revision = %s returning {_COLUMNS}""",  # noqa: S608
-            (Jsonb(body.payload), kind.value, body.base_revision),
-        ).fetchone()
-    if row is None:
-        current = db.execute(f"select {_COLUMNS} from user_documents where kind = %s", (kind.value,)).fetchone()  # noqa: S608
-        conflict = Conflict(detail="Il documento è stato modificato da un altro dispositivo",
-                            current=Document.model_validate(current) if current else None)
+    result = db.execute("select public.save_document(%s, %s, %s) as result",
+                        (kind.value, body.base_revision, Jsonb(body.payload))).fetchone()["result"]
+    current = Document.model_validate(result["document"]) if result["document"] else None
+    if not result["saved"]:
+        conflict = Conflict(detail="Il documento è stato modificato da un altro dispositivo", current=current)
         return JSONResponse(conflict.model_dump(mode="json", by_alias=True), status.HTTP_409_CONFLICT)
-    return Document.model_validate(row)
+    return current
 
 
 @router.get("/export")

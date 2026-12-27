@@ -1,5 +1,7 @@
 package it.groceryplanner.cloud
 
+import it.groceryplanner.core.model.AppJson
+import it.groceryplanner.core.model.Profile
 import it.groceryplanner.core.price.PriceOrigin
 import it.groceryplanner.core.price.PromoState
 import java.time.LocalDate
@@ -12,6 +14,7 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.jsonObject
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import org.junit.After
@@ -22,7 +25,7 @@ class ClientsTest {
     private val web = MockWebServer()
     private val store = MemorySession()
     private val http = defaultHttpClient()
-    private val config by lazy { CloudConfig(web.url("/").toString(), web.url("/").toString(), "chiave-di-prova") }
+    private val config by lazy { CloudConfig(web.url("/").toString(), "chiave-di-prova") }
     private val auth by lazy { AuthClient(config, http, store) { 1_000 } }
     private val api by lazy { ApiClient(config, http, auth) }
 
@@ -119,8 +122,8 @@ class ClientsTest {
 
     @Test
     fun `senza configurazione non parte nessuna richiesta`() = runTest {
-        val empty = CloudConfig("", "", "")
-        assertFalse(empty.apiEnabled || empty.authEnabled)
+        val empty = CloudConfig("", "")
+        assertFalse(empty.enabled)
         val client = AuthClient(empty, http, store)
         assertFailsWith<CloudException.NotConfigured> { client.signIn("a@example.test", "x") }
         assertFailsWith<CloudException.NotConfigured> { ApiClient(empty, http, client).catalog(null) }
@@ -128,15 +131,49 @@ class ClientsTest {
 
     @Test
     fun `catalogo aggiornato, invariato o corrotto`() = runTest {
-        reply(304)
+        reply(200, "[]")
         assertNull(api.catalog("v1"))
-        assertEquals("\"v1\"", web.takeRequest().headers["If-None-Match"])
-        reply(200, """{"version":"v2","schemaVersion":1,"priceReferences":[],"ingredients":[],"recipes":[]}""")
+        val request = web.takeRequest()
+        assertEquals("/rest/v1/catalog_versions", request.url.encodedPath)
+        assertEquals("neq.v1" to "is.true", request.url.queryParameter("version") to request.url.queryParameter("active"))
+        assertEquals("chiave-di-prova", request.headers["apikey"])
+        // La chiave pubblicabile non è un token: Supabase la rifiuterebbe come Authorization.
+        assertNull(request.headers["Authorization"])
+        reply(200, """[{"payload":{"version":"v2","schemaVersion":1,"priceReferences":[],"ingredients":[],"recipes":[]}}]""")
         assertEquals("v2", api.catalog("v1")!!.version)
-        reply(200, """{"version":"v3","schemaVersion":99,"priceReferences":[],"ingredients":[],"recipes":[]}""")
-        assertFailsWith<CloudException.Unreadable> { api.catalog("v1") }
-        reply(200, "{}")
-        assertFailsWith<CloudException.Unreadable> { api.catalog("v1") }
+        for (broken in listOf("""[{"payload":{"version":"v3","schemaVersion":99,"priceReferences":[],"ingredients":[],"recipes":[]}}]""", """[{"payload":{}}]""", "{}")) {
+            reply(200, broken)
+            assertFailsWith<CloudException.Unreadable> { api.catalog("v1") }
+        }
+    }
+
+    @Test
+    fun `i prezzi oltre il limite di una risposta arrivano a pagine`() = runTest {
+        fun rows(count: Int) = List(count) {
+            """{"id":$it,"chainId":"lidl","ingredientId":"burro","price":1.99,"amount":250,"observedOn":"2026-12-20","isPromo":false,"status":"verified","source":"x"}"""
+        }.joinToString(",", "[", "]")
+        reply(200, rows(1000))
+        reply(200, rows(3))
+        assertEquals(1003, api.prices().size)
+        assertEquals(listOf("0", "1000"), List(2) { web.takeRequest().url.queryParameter("offset") })
+    }
+
+    @Test
+    fun `un account eliminato altrove chiede di accedere di nuovo`() = runTest {
+        store.session = Session("u1", "prova@example.test", "a", "r", 9_999)
+        reply(409, """{"code":"23503"}""")
+        assertFailsWith<CloudException.SignedOut> { api.write(DocumentKind.PROFILE, 0, json(Profile())) }
+        reply(400, """{"code":"23514"}""")
+        assertFailsWith<CloudException.Rejected> { api.write(DocumentKind.PROFILE, 0, json(Profile())) }
+    }
+
+    @Test
+    fun `l'esportazione contiene tutti i documenti`() = runTest {
+        store.session = Session("u1", "prova@example.test", "a", "r", 9_999)
+        reply(200, """[{"kind":"profile","revision":2,"updatedAt":"2026-12-28T10:00:00+00:00","payload":{"people":3}}]""")
+        val export = AppJson.parseToJsonElement(api.exportData()).jsonObject
+        assertEquals("""[{"kind":"profile","revision":2,"updatedAt":"2026-12-28T10:00:00+00:00","payload":{"people":3}}]""", export["documents"].toString())
+        assertTrue("exportedAt" in export)
     }
 
     @Test

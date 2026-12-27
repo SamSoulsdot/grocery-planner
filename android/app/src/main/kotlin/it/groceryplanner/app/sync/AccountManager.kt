@@ -41,14 +41,13 @@ class AccountManager(
     private val engine = SyncEngine(api, documents)
     private val syncing = Mutex()
 
-    val enabled: Boolean get() = config.authEnabled
-    val online: Boolean get() = config.apiEnabled
+    val enabled: Boolean get() = config.enabled
 
     val state: Flow<AccountState> = combine(
         sessions.session, documents.pendingCount, preferences.lastSync, preferences.lastError, preferences.owner,
     ) { session, pending, lastSync, lastError, owner ->
         when {
-            !config.authEnabled -> AccountState.NotConfigured
+            !config.enabled -> AccountState.NotConfigured
             session == null -> AccountState.SignedOut
             else -> AccountState.SignedIn(session.email, pending, lastSync, lastError, owner != null && owner != session.userId)
         }
@@ -101,7 +100,7 @@ class AccountManager(
 
     /** Aggiorna catalogo e prezzi verificati. Se il server non risponde restano quelli presenti. */
     suspend fun refreshPublicData() {
-        if (!config.apiEnabled) return
+        if (!config.enabled) return
         val current = catalogs.load().data.version
         api.catalog(current)?.let { catalogs.install(it) }
         prices.replaceRemote(api.prices())

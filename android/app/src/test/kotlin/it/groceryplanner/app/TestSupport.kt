@@ -29,7 +29,7 @@ val context: Context get() = ApplicationProvider.getApplicationContext()
 
 fun memoryDatabase(): AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
 
-fun container(config: CloudConfig = CloudConfig("", "", ""), database: AppDatabase = memoryDatabase(), clock: Clock = MONDAY_MORNING): AppContainer {
+fun container(config: CloudConfig = CloudConfig("", ""), database: AppDatabase = memoryDatabase(), clock: Clock = MONDAY_MORNING): AppContainer {
     WorkManagerTestInitHelper.initializeTestWorkManager(context, Configuration.Builder().setExecutor(SynchronousExecutor()).build())
     return AppContainer(context, database, config, ReversingCipher(), clock)
 }

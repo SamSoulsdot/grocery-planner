@@ -1,8 +1,8 @@
-name: Verifiche backend
+name: Verifiche
 
 on:
   push:
-    paths: ["backend/**", "data/**", "supabase/**", ".github/workflows/verifiche.yml"]
+    paths: ["android/**", "backend/**", "data/**", "scripts/**", "supabase/**", ".github/workflows/verifiche.yml"]
   pull_request:
 
 permissions:
@@ -24,6 +24,7 @@ jobs:
           pip install --quiet -e ".[dev]"
           ruff check .
           python -m app.catalog.build --check
+          python -m app.connectors.build_rules --check
           pytest -q
 
   immagine:
@@ -41,3 +42,22 @@ jobs:
           # Senza database risponde comunque, e lo dichiara con 503.
           for _ in $(seq 30); do code=$(curl -s -o /tmp/health -w '%{http_code}' http://127.0.0.1:10000/health || true); [ "$code" = 503 ] && break; sleep 1; done
           docker logs backend; cat /tmp/health; [ "$code" = 503 ] && grep -q '"database":false' /tmp/health
+
+  end-to-end:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Client dell'app contro PostgreSQL e PostgREST veri
+        run: |
+          pip install --quiet -e "backend[dev]"
+          PYTHON=python scripts/e2e.sh

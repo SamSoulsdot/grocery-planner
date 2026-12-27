@@ -23,7 +23,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -57,7 +56,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -160,7 +158,7 @@ fun AccountScreen(onBack: () -> Unit, viewModel: AccountViewModel = appViewModel
     val recovering by viewModel.recoveringEmail.collectAsStateWithLifecycle()
     Screen("Account", onBack = onBack) { padding ->
         Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(padding), Arrangement.spacedBy(12.dp)) {
-            if (ui.busy) Waiting()
+            if (ui.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             ui.error?.let { Notice(it, tone = NoticeTone.PROBLEM) }
             ui.info?.let { Notice(it) }
             when (val current = state) {
@@ -194,18 +192,6 @@ private fun SignIn(viewModel: AccountViewModel, busy: Boolean) {
     Button({ viewModel.signIn(email, password) }, Modifier.fillMaxWidth(), enabled = ready) { Text("Accedi") }
     OutlinedButton({ viewModel.signUp(email, password) }, Modifier.fillMaxWidth(), enabled = ready) { Text("Crea un account") }
     TextButton({ viewModel.resetPassword(email) }, enabled = !busy && '@' in email) { Text("Ho dimenticato la password") }
-}
-
-/** Il server gratuito si ferma quando non serve: dopo qualche secondo spiega perché si aspetta. */
-@Composable
-private fun Waiting() {
-    var slow by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        delay(6_000)
-        slow = true
-    }
-    LinearProgressIndicator(Modifier.fillMaxWidth())
-    if (slow) Text("Il server si sta avviando: può volerci un minuto.", style = MaterialTheme.typography.bodyMedium)
 }
 
 @Composable

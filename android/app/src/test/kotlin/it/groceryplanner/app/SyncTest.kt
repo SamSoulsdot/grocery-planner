@@ -44,11 +44,11 @@ class SyncTest {
                         200, """{"access_token":"t-$user","refresh_token":"r","expires_in":3600,"user":{"id":"$user","email":"$user@example.test"}}""",
                     )
                     path == "/auth/v1/logout" -> answer(204)
-                    path == "/v1/me/documents" -> answer(200, "[]")
-                    request.method == "PUT" -> answer(200, """{"kind":"${path.substringAfterLast('/')}","revision":1,"updatedAt":"2026-12-28T10:00:00Z","payload":{}}""")
-                    path == "/v1/me" -> answer(204)
-                    path == "/v1/catalog" -> answer(304)
-                    path == "/v1/prices" -> answer(200, """[{"chainId":"lidl","ingredientId":"burro","price":1.99,"amount":250,"observedOn":"2026-12-20","isPromo":false,"status":"verified","source":"Dato di prova"}]""")
+                    path == "/rest/v1/user_documents" -> answer(200, "[]")
+                    path == SAVE -> answer(200, """{"saved":true,"document":{"kind":"profile","revision":1,"updatedAt":"2026-12-28T10:00:00Z","payload":{}}}""")
+                    path == "/rest/v1/rpc/delete_own_account" -> answer(204)
+                    path == "/rest/v1/catalog_versions" -> answer(200, "[]")
+                    path == "/rest/v1/current_prices" -> answer(200, """[{"chainId":"lidl","ingredientId":"burro","price":1.99,"amount":250,"observedOn":"2026-12-20","isPromo":false,"status":"verified","source":"Dato di prova"}]""")
                     else -> answer(404)
                 }
             }
@@ -59,7 +59,7 @@ class SyncTest {
     @After
     fun stop() = web.close()
 
-    private fun connected() = container(CloudConfig(web.url("/").toString(), web.url("/").toString(), "chiave-di-prova"))
+    private fun connected() = container(CloudConfig(web.url("/").toString(), "chiave-di-prova"))
 
     private suspend fun AppContainer.fill(people: Int) = repository.edit { UserData(Profile(people = people)) }
 
@@ -88,9 +88,9 @@ class SyncTest {
         app.account.signIn("bruno@example.test", "Password123")
         assertNull(app.account.syncDocuments())
         assertTrue(app.signedIn().otherOwner)
-        assertTrue(requests.none { it.startsWith("PUT") })
+        assertTrue(requests.none { it.endsWith(SAVE) })
         app.account.useThisAccount()
-        assertTrue(requests.none { it.startsWith("PUT") })
+        assertTrue(requests.none { it.endsWith(SAVE) })
         assertTrue(!app.signedIn().otherOwner)
     }
 
@@ -143,5 +143,9 @@ class SyncTest {
         assertNull(app.account.syncDocuments())
         assertEquals(AccountState.NotConfigured, app.account.state.first())
         assertTrue(requests.isEmpty())
+    }
+
+    private companion object {
+        const val SAVE = "/rest/v1/rpc/save_document"
     }
 }

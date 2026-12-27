@@ -31,7 +31,6 @@ android {
         versionCode = 2
         versionName = "0.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "API_URL", "\"${setting("grocery.api.url")}\"")
         buildConfigField("String", "SUPABASE_URL", "\"${setting("grocery.supabase.url")}\"")
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"${setting("grocery.supabase.key")}\"")
     }

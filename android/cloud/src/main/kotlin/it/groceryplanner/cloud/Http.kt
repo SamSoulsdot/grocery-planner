@@ -17,10 +17,9 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import okhttp3.coroutines.executeAsync
 
-/** Indirizzi pubblici del server. Vuoti: l'app lavora solo sul telefono. */
-data class CloudConfig(val apiUrl: String, val authUrl: String, val publishableKey: String) {
-    val apiEnabled: Boolean get() = apiUrl.toHttpUrlOrNull() != null
-    val authEnabled: Boolean get() = apiEnabled && authUrl.toHttpUrlOrNull() != null && publishableKey.isNotBlank()
+/** Progetto Supabase e sua chiave pubblicabile. Vuoti: l'app lavora solo sul telefono. */
+data class CloudConfig(val url: String, val publishableKey: String) {
+    val enabled: Boolean get() = url.toHttpUrlOrNull() != null && publishableKey.isNotBlank()
 }
 
 /** Errori con un messaggio già adatto all'utente. */
@@ -43,11 +42,10 @@ internal fun jsonBody(value: JsonElement): RequestBody = value.toString().toRequ
 internal fun url(base: String, path: String): HttpUrl.Builder =
     (base.trimEnd('/') + path).toHttpUrlOrNull()?.newBuilder() ?: throw CloudException.NotConfigured()
 
-/** Senza rete si arrende in 10 secondi; attende di più la risposta, perché un server gratuito può doversi risvegliare. */
 fun defaultHttpClient(): OkHttpClient = OkHttpClient.Builder()
     .connectTimeout(10, TimeUnit.SECONDS)
-    .readTimeout(75, TimeUnit.SECONDS)
-    .callTimeout(90, TimeUnit.SECONDS)
+    .readTimeout(20, TimeUnit.SECONDS)
+    .callTimeout(40, TimeUnit.SECONDS)
     .build()
 
 internal class Answer(val code: Int, val headers: okhttp3.Headers, val body: String) {

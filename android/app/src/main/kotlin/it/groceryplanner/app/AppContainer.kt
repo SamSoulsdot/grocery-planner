@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
 class AppContainer(
     context: Context,
     database: AppDatabase = AppDatabase.open(context),
-    config: CloudConfig = CloudConfig(BuildConfig.API_URL, BuildConfig.SUPABASE_URL, BuildConfig.SUPABASE_PUBLISHABLE_KEY),
+    config: CloudConfig = CloudConfig(BuildConfig.SUPABASE_URL, BuildConfig.SUPABASE_PUBLISHABLE_KEY),
     cipher: TextCipher = KeystoreCipher(),
     val clock: Clock = Clock.systemDefaultZone(),
     val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
@@ -53,7 +53,7 @@ class AppContainer(
 
     fun start() {
         scope.launch { catalogs.load() }
-        if (!account.online) return
+        if (!account.enabled) return
         scheduler.schedulePeriodic()
         scope.launch {
             combine(account.state, documents.latestEdit) { state, edit -> edit.takeIf { state is AccountState.SignedIn && !state.otherOwner } }

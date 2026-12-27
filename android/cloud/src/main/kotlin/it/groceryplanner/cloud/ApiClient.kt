@@ -1,16 +1,20 @@
 package it.groceryplanner.cloud
 
+import it.groceryplanner.core.model.AppJson
 import it.groceryplanner.core.model.Catalog
 import it.groceryplanner.core.model.ChainId
 import it.groceryplanner.core.model.LocalDateSerializer
 import it.groceryplanner.core.price.PriceOrigin
 import it.groceryplanner.core.price.PriceRecord
+import java.time.Instant
 import java.time.LocalDate
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.put
+import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
@@ -33,62 +37,73 @@ sealed interface WriteResult {
 
 data class CatalogUpdate(val json: String, val version: String)
 
-@Serializable
-data class SourceStatus(val source: String, val lastSuccess: String? = null, val lastAttempt: String? = null, val lastError: String? = null)
-
-@Serializable
-data class ChainStatus(
-    val id: String, val name: String, val verifiedPrices: Int, val capabilities: Map<String, String>,
-    val notes: List<String>, val sources: List<SourceStatus>,
-)
-
-/** Client dell'API v1 di Grocery Planner. */
+/**
+ * Client delle API di Supabase (PostgREST). Tabelle, permessi e funzioni sono in supabase/migrations:
+ * ogni utente legge e scrive soltanto i propri documenti, qualunque richiesta arrivi al server.
+ */
 class ApiClient(private val config: CloudConfig, private val http: OkHttpClient, private val auth: AuthClient) {
 
     /** null se la versione installata è già quella attuale. Un catalogo incoerente viene rifiutato. */
     suspend fun catalog(currentVersion: String?): CatalogUpdate? {
-        val request = Request.Builder().url(url(config.apiUrl, "/v1/catalog").build())
-            .apply { currentVersion?.let { header("If-None-Match", "\"$it\"") } }.build()
-        val answer = http.send(request)
-        if (answer.code == 304) return null
-        check(answer)
+        val target = table("catalog_versions").addQueryParameter("select", "payload").addQueryParameter("active", "is.true")
+        currentVersion?.let { target.addQueryParameter("version", "neq.$it") }
+        val json = check(http.send(request(target).build())).decode<List<CatalogRow>>().firstOrNull()?.payload?.toString() ?: return null
         val catalog = try {
-            Catalog.parse(answer.body)
+            Catalog.parse(json)
         } catch (error: IllegalArgumentException) { // comprende gli errori di serializzazione
             throw CloudException.Unreadable(error)
         }
-        return CatalogUpdate(answer.body, catalog.data.version)
+        return CatalogUpdate(json, catalog.data.version)
     }
 
     suspend fun prices(): List<PriceRecord> {
-        val request = Request.Builder().url(url(config.apiUrl, "/v1/prices").addQueryParameter("limit", "2000").build()).build()
-        return check(http.send(request)).decode<List<RemotePrice>>().mapNotNull { it.toRecord() }
+        val rows = mutableListOf<RemotePrice>()
+        do {
+            val target = table("current_prices").addQueryParameter("order", "id")
+                .addQueryParameter("limit", "$PAGE").addQueryParameter("offset", "${rows.size}")
+            val page = check(http.send(request(target).build())).decode<List<RemotePrice>>()
+            rows += page
+        } while (page.size == PAGE)
+        return rows.mapNotNull { it.toRecord() }
     }
 
-    suspend fun chains(): List<ChainStatus> =
-        check(http.send(Request.Builder().url(url(config.apiUrl, "/v1/chains").build()).build())).decode()
-
-    suspend fun documents(): List<RemoteDocument> = check(authorised("/v1/me/documents") { get() }).decode()
+    suspend fun documents(): List<RemoteDocument> {
+        val target = table("user_documents").addQueryParameter("select", "kind,revision,updatedAt:updated_at,payload").addQueryParameter("order", "kind")
+        return check(authorised(target) { get() }).decode()
+    }
 
     suspend fun write(kind: DocumentKind, baseRevision: Int, payload: JsonObject): WriteResult {
         val body = jsonBody(buildJsonObject {
-            put("baseRevision", baseRevision)
-            put("payload", payload)
+            put("p_kind", kind.code)
+            put("p_base_revision", baseRevision)
+            put("p_payload", payload)
         })
-        val answer = authorised("/v1/me/documents/${kind.code}") { put(body) }
-        if (answer.code == 409) return WriteResult.Conflict(answer.decode<ConflictBody>().current)
-        return WriteResult.Saved(check(answer).decode())
+        val answer = authorised(table("rpc/save_document")) { post(body) }
+        // Un accesso ancora valido per un account appena eliminato da un altro telefono.
+        if (answer.code == 409) throw CloudException.SignedOut()
+        val result = check(answer).decode<SaveResult>()
+        return if (result.saved && result.document != null) WriteResult.Saved(result.document) else WriteResult.Conflict(result.document)
     }
 
-    suspend fun exportData(): String = check(authorised("/v1/me/export") { get() }).body
+    /** Copia completa dei dati personali conservati online. */
+    suspend fun exportData(): String = buildJsonObject {
+        put("exportedAt", Instant.now().toString())
+        put("documents", AppJson.encodeToJsonElement(documents()))
+    }.toString()
 
     suspend fun deleteAccount() {
-        check(authorised("/v1/me") { delete() })
+        check(authorised(table("rpc/delete_own_account")) { post(jsonBody(buildJsonObject { })) })
     }
 
-    private suspend fun authorised(path: String, method: Request.Builder.() -> Request.Builder): Answer {
-        val target = url(config.apiUrl, path).build()
-        suspend fun attempt(token: String) = http.send(Request.Builder().url(target).header("Authorization", "Bearer $token").method().build())
+    private fun table(name: String): HttpUrl.Builder {
+        if (!config.enabled) throw CloudException.NotConfigured()
+        return url(config.url, "/rest/v1/$name")
+    }
+
+    private fun request(target: HttpUrl.Builder) = Request.Builder().url(target.build()).header("apikey", config.publishableKey)
+
+    private suspend fun authorised(target: HttpUrl.Builder, method: Request.Builder.() -> Request.Builder): Answer {
+        suspend fun attempt(token: String) = http.send(request(target).header("Authorization", "Bearer $token").method().build())
         val token = auth.accessToken()
         val answer = attempt(token)
         if (answer.code != 401) return answer
@@ -103,7 +118,10 @@ class ApiClient(private val config: CloudConfig, private val http: OkHttpClient,
     }
 
     @Serializable
-    private data class ConflictBody(val current: RemoteDocument? = null)
+    private data class CatalogRow(val payload: JsonObject)
+
+    @Serializable
+    private data class SaveResult(val saved: Boolean, val document: RemoteDocument? = null)
 
     @Serializable
     private data class RemotePrice(
@@ -127,5 +145,8 @@ class ApiClient(private val config: CloudConfig, private val http: OkHttpClient,
 
     private companion object {
         const val OPEN_PRICES = "Open Prices"
+
+        /** Numero massimo di righe che Supabase restituisce in una risposta. */
+        const val PAGE = 1000
     }
 }
