@@ -199,6 +199,23 @@ class PlannerTest {
     }
 
     @Test
+    fun `cambiare il profilo adatta il piano senza rifarlo`() {
+        val first = plan(richProfile).plan.update(Slot(0, MealType.DINNER)) { it.copy(servings = 6) }
+        val changed = richProfile.copy(avoidAllergens = setOf(Allergen.MILK), people = 3, planDays = 5, mealsPerDay = 2)
+        val planner = planner(changed)
+        assertTrue(planner.conflicts(first).isNotEmpty())
+        val adapted = (planner.adapt(first, richProfile.people) as PlanResult.Ready).plan
+        assertEquals(10, adapted.meals.size)
+        assertTrue(planner.conflicts(adapted).isEmpty())
+        assertTrue(adapted.meals.filter { it.slot != Slot(0, MealType.DINNER) }.all { it.servings == 3 })
+        for (meal in first.meals.filter { it.slot.day < 5 && planner.stillValid(it) }) {
+            assertEquals(meal.recipeId, adapted.meal(meal.slot)!!.recipeId)
+        }
+        val kept = first.meals.filter { it.slot == Slot(0, MealType.DINNER) && planner.stillValid(it) }
+        assertTrue(kept.all { adapted.meal(it.slot)!!.servings == 6 })
+    }
+
+    @Test
     fun `un pasto fuori casa bloccato non genera costi`() {
         val out = PlannedMeal(Slot(0, MealType.LUNCH), null, 2, locked = true)
         val plan = (planner(richProfile).generate(today, 0, listOf(out)) as PlanResult.Ready).plan

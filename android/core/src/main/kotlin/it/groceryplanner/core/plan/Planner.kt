@@ -46,10 +46,11 @@ sealed interface BudgetAlternative {
     /** Stessi pasti, ricette ripetute e più economiche. */
     data class CheapestPlan(val plan: MealPlan, override val costCents: Long) : BudgetAlternative
 
-    data class FewerDays(val days: Int, override val costCents: Long) : BudgetAlternative
+    data class FewerDays(val days: Int, val plan: MealPlan, override val costCents: Long) : BudgetAlternative
 
-    data class FewerMeals(val mealsPerDay: Int, override val costCents: Long) : BudgetAlternative
+    data class FewerMeals(val mealsPerDay: Int, val plan: MealPlan, override val costCents: Long) : BudgetAlternative
 
+    /** Budget che copre il piano attuale così com'è. */
     data class RaiseBudget(override val costCents: Long) : BudgetAlternative
 
     /** Costo se questi prodotti base, che forse sono già in casa, non vanno comprati. */
@@ -75,19 +76,44 @@ class Planner(
     private val costs = CostModel(catalog, pantry) { prices.quote(profile.preferredChain, it) }
     private val candidates = MealType.entries.associateWith { RecipeFilter.candidates(catalog, profile, it) }
 
-    fun generate(startDate: LocalDate, seed: Int = 0, keep: List<PlannedMeal> = emptyList()): PlanResult {
+    /** Nuovo piano. Dei pasti in [keep] restano quelli bloccati e ancora compatibili con il profilo. */
+    fun generate(startDate: LocalDate, seed: Int = 0, keep: List<PlannedMeal> = emptyList()): PlanResult =
+        fill(startDate, seed, keep.filter { it.locked })
+
+    /**
+     * Adatta un piano esistente a un profilo modificato: conserva i pasti ancora validi, sostituisce
+     * gli altri e aggiunge o toglie giorni e pasti. Le porzioni cambiate a mano restano.
+     */
+    fun adapt(plan: MealPlan, previousPeople: Int): PlanResult = fill(
+        plan.startDate, plan.seed,
+        plan.meals.map { if (it.servings == previousPeople) it.copy(servings = profile.people) else it },
+    )
+
+    private fun fill(startDate: LocalDate, seed: Int, keep: List<PlannedMeal>): PlanResult {
         val slots = slots(profile.planDays, profile.mealTypes)
-        val fixed = keep.filter { it.locked && it.slot in slots && stillValid(it) }
+        val fixed = keep.filter { it.slot in slots && stillValid(it) }
         slots.map { it.type }.distinct().firstOrNull { type ->
             candidates.getValue(type).isEmpty() && slots.any { s -> s.type == type && fixed.none { it.slot == s } }
         }?.let { return PlanResult.NoRecipes(it, RecipeFilter.recoverable(catalog, profile, it)) }
 
         val meals = search(slots, fixed, seed, Weights.VARIED)
         val plan = MealPlan(startDate, profile.planDays, meals, seed, catalog.data.version)
-        val cost = cost(meals)
-        val alternatives = if (cost <= profile.weeklyBudgetCents) emptyList() else alternatives(plan, fixed, cost)
-        return PlanResult.Ready(plan, BudgetCheck(cost, profile.weeklyBudgetCents, alternatives), available(slots))
+        return PlanResult.Ready(plan, check(plan), available(slots))
     }
+
+    /** Confronto con il budget. Le alternative si calcolano solo se il piano non ci rientra. */
+    fun check(plan: MealPlan): BudgetCheck {
+        val cost = cost(plan.meals)
+        val fixed = plan.meals.filter { it.locked && stillValid(it) }
+        val alternatives = if (cost <= profile.weeklyBudgetCents) emptyList() else alternatives(plan, fixed, cost)
+        return BudgetCheck(cost, profile.weeklyBudgetCents, alternatives)
+    }
+
+    /** Pasti del piano che non rispettano (più) i vincoli, con il motivo. */
+    fun conflicts(plan: MealPlan): Map<Slot, Set<Constraint>> = plan.meals.mapNotNull { meal ->
+        val recipe = meal.recipeId?.let(catalog.recipes::get) ?: return@mapNotNull null
+        RecipeFilter.violations(recipe, profile).takeIf { it.isNotEmpty() }?.let { meal.slot to it }
+    }.toMap()
 
     private fun available(slots: List<Slot>) = slots.map { it.type }.distinct().associateWith { candidates.getValue(it).size }
 
@@ -147,7 +173,7 @@ class Planner(
                 val meals = search(slots(days, profile.mealTypes), fixed.filter { it.slot.day < days }, plan.seed, Weights.CHEAPEST)
                 val reduced = cost(meals)
                 if (reduced <= budget) {
-                    add(BudgetAlternative.FewerDays(days, reduced))
+                    add(BudgetAlternative.FewerDays(days, plan.copy(days = days, meals = meals), reduced))
                     break
                 }
             }
@@ -155,10 +181,10 @@ class Planner(
                 val types = profile.copy(mealsPerDay = profile.mealsPerDay - 1).mealTypes
                 val meals = search(slots(profile.planDays, types), fixed.filter { it.slot.type in types }, plan.seed, Weights.CHEAPEST)
                 val reduced = cost(meals)
-                if (reduced <= budget) add(BudgetAlternative.FewerMeals(profile.mealsPerDay - 1, reduced))
+                if (reduced <= budget) add(BudgetAlternative.FewerMeals(profile.mealsPerDay - 1, plan.copy(meals = meals), reduced))
             }
         }
-        add(BudgetAlternative.RaiseBudget(roundUp(minOf(cost, cheapest))))
+        add(BudgetAlternative.RaiseBudget(roundUp(cost)))
     }
 
     /** Arrotonda all'euro superiore, così il budget proposto basta davvero. */

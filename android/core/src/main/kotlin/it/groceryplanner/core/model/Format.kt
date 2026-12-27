@@ -59,4 +59,20 @@ object Format {
         total % 60 == 0 -> "${total / 60} h"
         else -> "${total / 60} h ${total % 60} min"
     }
+
+    /** Numero scritto con la virgola o il punto: "1,5", "1.200", "1.200,50". null se non valido. */
+    fun parseNumber(text: String): Double? {
+        val clean = text.trim().removePrefix("€").trim()
+        val normal = when {
+            ',' in clean -> clean.replace(".", "").replace(',', '.')
+            THOUSANDS.matches(clean) -> clean.replace(".", "")
+            else -> clean
+        }
+        return if (NUMBER.matches(normal)) normal.toDouble() else null
+    }
+
+    fun parseEuro(text: String): Long? = parseNumber(text)?.let { (it * 100).roundToLong() }
+
+    private val THOUSANDS = Regex("\\d{1,3}(\\.\\d{3})+")
+    private val NUMBER = Regex("\\d{1,9}(\\.\\d{0,4})?")
 }

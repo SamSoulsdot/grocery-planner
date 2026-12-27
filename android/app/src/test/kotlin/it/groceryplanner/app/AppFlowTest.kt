@@ -1,0 +1,240 @@
+package it.groceryplanner.app
+
+import android.graphics.Bitmap
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.unit.Density
+import it.groceryplanner.app.data.ThemeChoice
+import it.groceryplanner.app.ui.GroceryApp
+import it.groceryplanner.app.ui.LocalContainer
+import it.groceryplanner.app.ui.theme.GroceryTheme
+import it.groceryplanner.core.UserData
+import it.groceryplanner.core.Workspace
+import it.groceryplanner.core.model.Allergen
+import it.groceryplanner.core.model.ChainId
+import it.groceryplanner.core.model.MealType
+import it.groceryplanner.core.model.Profile
+import it.groceryplanner.core.model.Slot
+import java.io.File
+import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Percorsi completi sull'interfaccia vera, con database e dataset reali. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(application = TestApplication::class, qualifiers = "it-w393dp-h852dp-440dpi")
+class AppFlowTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val app = container()
+    private val space: Workspace get() = runBlocking { app.repository.workspace.first() }
+
+    private fun launch(theme: ThemeChoice = ThemeChoice.LIGHT, fontScale: Float = 1f) {
+        app.start()
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalContainer provides app, LocalDensity provides Density(density.density, fontScale)) {
+                GroceryTheme(theme) { GroceryApp() }
+            }
+        }
+    }
+
+    private fun prepared(profile: Profile = Profile(cap = "20121", preferredChain = ChainId.LIDL)) = runBlocking {
+        app.catalogs.load()
+        app.repository.edit { Workspace(it.catalog, UserData(profile), it.records, it.today).newPlan(it.today).user }
+    }
+
+    private fun waitFor(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun tab(label: String) = compose.onNode(hasText(label) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)).performClick()
+
+    private fun shot(name: String) {
+        compose.waitForIdle()
+        val file = File("build/screenshots/$name.png").apply { parentFile!!.mkdirs() }
+        file.outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test
+    fun `configurazione iniziale fino al primo piano`() {
+        launch()
+        waitFor("Persone a tavola")
+        shot("01-inizio")
+        compose.onNodeWithContentDescription("Aumenta: Persone a tavola").performClick()
+        compose.onNodeWithText("Continua").performClick()
+        compose.onNodeWithText("Budget settimanale").performTextReplacement("85,50")
+        compose.onNodeWithText("CAP").performTextInput("20121")
+        compose.onNodeWithText("Lidl").performScrollTo().performClick()
+        shot("02-spesa")
+        compose.onNodeWithText("Continua").performClick()
+        compose.onNodeWithText("Arachidi").performScrollTo().performClick()
+        shot("03-cibo")
+        compose.onNodeWithText("Continua").performClick()
+        compose.onNodeWithText("Prepara la settimana").performClick()
+        waitFor("Spesa prevista")
+        shot("04-home")
+        val profile = space.user.profile!!
+        assertEquals(listOf(3, 8550L, "20121", ChainId.LIDL), listOf(profile.people, profile.weeklyBudgetCents, profile.cap, profile.preferredChain))
+        assertEquals(setOf(Allergen.PEANUTS), profile.avoidAllergens)
+        assertEquals(14, space.plan!!.meals.size)
+    }
+
+    @Test
+    fun `cambiare una cena aggiorna piano, lista e costo`() {
+        prepared()
+        launch()
+        waitFor("Spesa prevista")
+        val before = space
+        val dinner = Slot(0, MealType.DINNER)
+        val title = before.catalog.recipes.getValue(before.plan!!.meal(dinner)!!.recipeId!!).title
+        tab("Piano")
+        waitFor("Domani")
+        shot("05-piano")
+        compose.onAllNodesWithText(title).onFirst().performClick()
+        waitFor("Cambia ricetta")
+        shot("06-pasto")
+        compose.onNodeWithText("Cambia ricetta").performClick()
+        waitFor("Scegli")
+        shot("07-cambia")
+        compose.onAllNodesWithText("Scegli").onFirst().performClick()
+        waitFor("Domani")
+        compose.waitUntil(10_000) { space.plan != before.plan }
+        val after = space
+        assertNotEquals(before.plan!!.meal(dinner)!!.recipeId, after.plan!!.meal(dinner)!!.recipeId)
+        assertEquals(after.planner.cost(after.plan!!.meals), after.spendCents)
+        assertNotEquals(before.list.lines.map { it.id to it.needed }, after.list.lines.map { it.id to it.needed })
+    }
+
+    @Test
+    fun `spuntare, segnare un prezzo e aggiungere un articolo`() {
+        prepared()
+        launch()
+        waitFor("Spesa prevista")
+        tab("Lista")
+        waitFor("Nel carrello 0")
+        shot("08-lista")
+        val line = space.list.departments.first().second.first()
+        compose.onNodeWithContentDescription("Nel carrello: ${line.ingredient.name}").performClick()
+        waitFor("Nel carrello 1")
+        compose.onNodeWithContentDescription("Nel carrello: ${line.ingredient.name}").assertIsOn()
+        val packed = space.list.departments.first().second.last { !it.checked && it.basket.purchases.size == 1 }
+        compose.onAllNodesWithText(packed.ingredient.name).onFirst().performScrollTo().performClick()
+        waitFor("Quanto l'hai pagato")
+        shot("09-prodotto")
+        compose.onNodeWithText("Quanto l'hai pagato").performTextInput("2,40")
+        compose.onNodeWithText("Metti nel carrello").performScrollTo().performClick()
+        waitFor("Nel carrello 2")
+        compose.waitUntil(10_000) { space.records.isNotEmpty() }
+        assertEquals(240L, space.list.lines.first { it.id == packed.id }.paidCents)
+        compose.onNodeWithText("Aggiungi").performClick()
+        compose.onNodeWithText("Prodotto").performTextInput("Detersivo piatti")
+        compose.onNode(hasText("Aggiungi") and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+        compose.waitUntil(10_000) { space.list.custom.isNotEmpty() }
+        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText("Detersivo piatti"))
+        compose.onNodeWithText("Detersivo piatti").assertIsDisplayed()
+    }
+
+    @Test
+    fun `supermercati con distanze e dati insufficienti dichiarati`() {
+        prepared()
+        launch()
+        waitFor("Spesa prevista")
+        tab("Supermercati")
+        waitFor("Non ho abbastanza prezzi verificati")
+        shot("10-supermercati")
+        compose.onNodeWithText("Coop").performScrollTo().performClick()
+        waitFor("Fai la spesa qui")
+        compose.onNodeWithText("Fai la spesa qui").performScrollTo().performClick()
+        compose.waitUntil(10_000) { space.list.chain == ChainId.COOP }
+    }
+
+    @Test
+    fun `aggiungere un'allergia dal profilo ripulisce il piano`() {
+        prepared()
+        launch(ThemeChoice.DARK)
+        waitFor("Spesa prevista")
+        shot("11-home-scura")
+        tab("Profilo")
+        waitFor("Preferenze")
+        shot("12-profilo-scuro")
+        compose.onNodeWithText("Preferenze").performClick()
+        compose.onNodeWithText("Glutine").performScrollTo().performClick()
+        compose.onNodeWithText("Salva").performClick()
+        compose.waitUntil(10_000) { space.user.profile!!.avoidAllergens == setOf(Allergen.GLUTEN) }
+        assertTrue(space.conflicts.isEmpty())
+        assertTrue(space.list.lines.none { Allergen.GLUTEN in it.ingredient.allergens + it.ingredient.possibleAllergens })
+    }
+
+    @Test
+    fun `budget insufficiente con alternative applicabili`() {
+        prepared(Profile(people = 4, weeklyBudgetCents = 3000))
+        launch()
+        waitFor("oltre il budget")
+        compose.onNodeWithText("Vedi come rientrare").performScrollTo().performClick()
+        waitFor("Puoi rientrare così")
+        shot("13-budget")
+        compose.onNodeWithText("Porta il budget a", substring = true).performScrollTo().performClick()
+        compose.waitUntil(10_000) { space.remainingCents >= 0 }
+    }
+
+    @Test
+    fun `la ricetta mostra dosi, allergeni e fonte`() {
+        prepared()
+        launch()
+        waitFor("Spesa prevista")
+        val meal = space.nextMeal(app.time())!!
+        val recipe = space.catalog.recipes.getValue(meal.recipeId!!)
+        compose.onNodeWithText(recipe.title).performScrollTo().performClick()
+        waitFor("Ingredienti per 2")
+        compose.onNodeWithText("Allergeni").assertIsDisplayed()
+        shot("14-ricetta")
+        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText(recipe.source.name))
+        compose.onNodeWithText("Segna come cucinato").performClick()
+        compose.waitUntil(10_000) { space.plan!!.meal(meal.slot)!!.done }
+    }
+
+    @Test
+    fun `con caratteri grandi le azioni restano raggiungibili`() {
+        prepared()
+        launch(fontScale = 1.6f)
+        waitFor("Spesa prevista")
+        shot("15-home-caratteri-grandi")
+        tab("Lista")
+        waitFor("Nel carrello 0")
+        shot("16-lista-caratteri-grandi")
+        assertTrue(compose.onAllNodes(isToggleable()).fetchSemanticsNodes().isNotEmpty())
+        compose.onNodeWithText("Aggiungi").assertIsDisplayed()
+    }
+}
