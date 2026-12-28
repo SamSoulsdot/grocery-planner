@@ -2,6 +2,26 @@
 
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e le versioni [SemVer](https://semver.org/lang/it/).
 
+## [0.4.0] - 2026-12-28
+
+Cambia solo l'aspetto: piano, budget, ricette, dati e account funzionano come nella 0.3.0.
+
+### Modificato
+
+- Nuova identità visiva in tutte le schermate: verde profondo, avorio e dettagli in rame, carattere DM Sans, icone a linea. I nomi dei piatti
+  in evidenza usano Cormorant Garamond.
+- Home: prima quanto resta del budget, con spesa prevista e budget settimanale, poi il prossimo pasto, lo stato della settimana e che cosa comprare.
+- Piano: un riquadro per giorno; ogni pasto si cambia con un tocco.
+- Lista: un riquadro per reparto, quantità più leggibili, avanzamento della spesa. I prezzi verificati hanno una spunta, le offerte in corso la scadenza.
+- Supermercati: per ogni catena si vedono i prezzi verificati e le offerte in corso sui prodotti della lista.
+- Tema scuro ridisegnato. Il tema iniziale è quello chiaro; dal profilo si sceglie chiaro, scuro o come il telefono.
+- Icona dell'app.
+
+### Corretto
+
+- Le icone di sistema in alto seguono il tema scelto nell'app, anche quando è diverso da quello del telefono.
+- All'avvio non compare più per un attimo il tema sbagliato (da Android 12; prima può restare lo sfondo del tema del telefono).
+
 ## [0.3.0] - 2026-12-27
 
 ### Aggiunto

@@ -1,6 +1,6 @@
 # Stato del progetto
 
-Aggiornato il 27 dicembre 2026. Versione 0.3.0.
+Aggiornato il 28 dicembre 2026. Versione 0.4.0.
 
 ## In sintesi
 
@@ -9,7 +9,9 @@ provato dal vero: l'app gli parla direttamente. **I prezzi reali sono pochissimi
 le catene non offrono un accesso autorizzato e l'archivio aperto Open Prices copre poco l'Italia. I costi sono quindi quasi tutti stime,
 dichiarate come tali, e il confronto fra supermercati resta spesso "dati insufficienti".
 
-La 0.3.0 porta la nuova grafica, la scelta di più supermercati e cucine, gli obiettivi nutrizionali e un ricettario raddoppiato. Quattro
+La 0.4.0 ridisegna tutte le schermate, con tema chiaro e scuro, senza toccare motore, dati e servizi.
+
+La 0.3.0 ha portato la scelta di più supermercati e cucine, gli obiettivi nutrizionali e un ricettario raddoppiato. Quattro
 settimane di fila da 14 pasti, con budget ampio, danno 56 piatti diversi.
 
 ## Cicli
@@ -28,24 +30,33 @@ settimane di fila da 14 pasti, con budget ampio, danno 56 piatti diversi.
 
 ## Test
 
-Ultima esecuzione completa: 27 dicembre 2026.
+Ultima esecuzione completa: 28 dicembre 2026 per l'app, 27 dicembre per catalogo e database, che non sono cambiati.
 
 | Suite | Superati | Falliti |
 |---|---|---|
 | Motore Android (`:core`) | 96 | 0 |
 | Client e sincronizzazione (`:cloud`) | 28 | 0 |
-| App su Robolectric: dati, account, sincronizzazione (MockK), percorsi completi (`:app`) | 37 | 0 |
+| App su Robolectric: dati, account, sincronizzazione (MockK), percorsi completi, contrasti e temi (`:app`) | 44 | 0 |
 | Catalogo, valori nutrizionali, database e API Python con PostgreSQL reale | 303 | 0 |
 | End-to-end: client dell'app, PostgREST e PostgreSQL reali, accesso simulato (GitHub Actions) | 4 | 0 |
 | Le stesse prove sul progetto Supabase reale, con account usa e getta poi eliminati | 4 | 0 |
 
 Altri controlli: Android Lint e ruff senza segnalazioni, `pip-audit` senza vulnerabilità note, nessun segreto trovato nel repository.
 
+### Aspetto
+
+- Ogni schermata viene aperta e fotografata con il tema chiaro, con quello scuro e su un telefono da 320 dp con caratteri ingranditi.
+- Contrasti misurati nei due temi: almeno 4,5 a 1 per i testi, 3 a 1 per icone, contorni e barre.
+- Il costo del singolo pasto non è mostrato: il motore calcola il costo della settimana intera, perché le confezioni servono a più piatti.
+  Quando si cambia un pasto si vede di quanto varia la spesa.
+
 ### Prova su emulatore (Android 14)
 
 - **APK release** (firmato con una chiave usa e getta): configurazione iniziale, piano, lista, funzionamento senza rete, supermercati,
   sostituzione di un pasto con ricalcolo di costo e budget, avviso di budget superato con alternative.
 - **Aggiornamento** da una versione precedente: piano e dati conservati.
+- **Aggiornamento dalla 0.3.0 alla 0.4.0** (APK debug): piano, spesa e budget conservati. Il tema scelto resta dopo il riavvio, vale anche se il
+  telefono usa l'altro, e "Come il telefono" cambia insieme al telefono.
 - **APK debug**: configurazione iniziale, piano e lista.
 - Nessun crash dell'app. L'emulatore non aveva accelerazione hardware, quindi i suoi tempi non dicono nulla su un telefono vero.
 

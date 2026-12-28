@@ -41,6 +41,10 @@ riammettere una ricetta esclusa. Un allergene "possibile" vale come presente.
 **Tutto deriva da `Workspace`.** Profilo, dispensa, piano e decisioni sulla lista sono documenti salvati;
 quantità, costi, budget residuo e conflitti sono sempre ricalcolati. Cambiare un pasto aggiorna quindi l'intera catena.
 
+**L'aspetto sta in due cartelle.** `ui/theme` contiene colori, caratteri, distanze e angoli dei due temi; `ui/components` i pezzi comuni:
+pannelli, righe, pulsanti, campi, prezzi, avvisi, finestre. Le schermate non definiscono colori propri. Il verde pieno è riservato all'azione
+principale, alla scelta attiva e al budget; il rame segna momento e offerte; il salvia dice fatto, risparmiato o verificato.
+
 **Il costo è quello alla cassa.** Si contano confezioni intere (o peso arrotondato per lo sfuso) dopo aver
 sommato gli ingredienti di tutto il piano. Quanto comprato e quanto consumato restano distinti.
 

@@ -10,14 +10,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedSecureTextField
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -45,8 +41,13 @@ import it.groceryplanner.app.ui.components.Loading
 import it.groceryplanner.app.ui.components.Notice
 import it.groceryplanner.app.ui.components.NoticeTone
 import it.groceryplanner.app.ui.components.OutlinedButton
+import it.groceryplanner.app.ui.components.Panel
+import it.groceryplanner.app.ui.components.PasswordInput
+import it.groceryplanner.app.ui.components.Question
 import it.groceryplanner.app.ui.components.Screen
 import it.groceryplanner.app.ui.components.TextButton
+import it.groceryplanner.app.ui.components.TextInput
+import it.groceryplanner.app.ui.theme.LocalTones
 import it.groceryplanner.cloud.CloudException
 import it.groceryplanner.cloud.SignUpResult
 import java.io.IOException
@@ -157,7 +158,7 @@ fun AccountScreen(onBack: () -> Unit, viewModel: AccountViewModel = appViewModel
     val recovering by viewModel.recoveringEmail.collectAsStateWithLifecycle()
     Screen("Account", onBack = onBack) { padding ->
         Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(padding), Arrangement.spacedBy(12.dp)) {
-            if (ui.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (ui.busy) LinearProgressIndicator(Modifier.fillMaxWidth(), trackColor = MaterialTheme.colorScheme.outlineVariant)
             ui.error?.let { Notice(it, tone = NoticeTone.PROBLEM) }
             ui.info?.let { Notice(it) }
             when (val current = state) {
@@ -180,14 +181,8 @@ private fun SignIn(viewModel: AccountViewModel, busy: Boolean) {
     val password = secret.text.toString()
     val ready = !busy && '@' in email && password.length >= 8
     Text("Con un account ritrovi piano, lista e preferenze su più telefoni. I dati viaggiano su una connessione cifrata e gli altri utenti non possono vederli.", style = MaterialTheme.typography.bodyLarge)
-    OutlinedTextField(
-        email, { email = it }, Modifier.fillMaxWidth().semantics { contentType = ContentType.EmailAddress }, label = { Text("Email") }, singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-    )
-    OutlinedSecureTextField(
-        secret, Modifier.fillMaxWidth().semantics { contentType = ContentType.Password }, label = { Text("Password") },
-        supportingText = { Text("Almeno 8 caratteri") },
-    )
+    TextInput(email, { email = it }, "Email", Modifier.semantics { contentType = ContentType.EmailAddress }, keyboard = KeyboardType.Email)
+    PasswordInput(secret, "Password", Modifier.semantics { contentType = ContentType.Password })
     Button({ viewModel.signIn(email, password) }, Modifier.fillMaxWidth(), enabled = ready) { Text("Accedi") }
     OutlinedButton({ viewModel.signUp(email, password) }, Modifier.fillMaxWidth(), enabled = ready) { Text("Crea un account") }
     TextButton({ viewModel.resetPassword(email) }, enabled = !busy && '@' in email) { Text("Ho dimenticato la password") }
@@ -199,14 +194,8 @@ private fun NewPassword(viewModel: AccountViewModel, email: String, busy: Boolea
     val secret = rememberTextFieldState()
     val password = secret.text.toString()
     Text("Scrivi il codice inviato a $email e scegli una nuova password.", style = MaterialTheme.typography.bodyLarge)
-    OutlinedTextField(
-        code, { code = it }, Modifier.fillMaxWidth().semantics { contentType = ContentType.SmsOtpCode }, label = { Text("Codice") }, singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-    )
-    OutlinedSecureTextField(
-        secret, Modifier.fillMaxWidth().semantics { contentType = ContentType.NewPassword }, label = { Text("Nuova password") },
-        supportingText = { Text("Almeno 8 caratteri") },
-    )
+    TextInput(code, { code = it }, "Codice", Modifier.semantics { contentType = ContentType.SmsOtpCode }, keyboard = KeyboardType.Number)
+    PasswordInput(secret, "Nuova password", Modifier.semantics { contentType = ContentType.NewPassword })
     Button(
         { viewModel.changePassword(code, password) }, Modifier.fillMaxWidth(),
         enabled = !busy && code.count(Char::isDigit) >= 6 && password.length >= 8,
@@ -224,7 +213,7 @@ private fun SignedIn(viewModel: AccountViewModel, state: AccountState.SignedIn, 
             context.contentResolver.openOutputStream(target)?.use { it.write(text.encodeToByteArray()) } ?: throw IOException("Destinazione non disponibile")
         }
     }
-    Text(state.email, style = MaterialTheme.typography.titleLarge)
+    Text(state.email, style = MaterialTheme.typography.titleLarge, color = LocalTones.current.heading)
     if (state.otherOwner) {
         Notice(
             "Su questo telefono ci sono dati di un altro account. Non li mescolo: puoi sostituirli con quelli di ${state.email} oppure uscire.",
@@ -241,38 +230,30 @@ private fun SignedIn(viewModel: AccountViewModel, state: AccountState.SignedIn, 
             style = MaterialTheme.typography.bodyLarge,
         )
     }
-    Column {
+    Panel {
         if (!state.otherOwner) ListRow("Sincronizza ora", icon = R.drawable.ic_sync, onClick = viewModel::sync)
         ListRow("Esporta i miei dati", detail = "Un file con tutto quello che è salvato online", icon = R.drawable.ic_share, onClick = { export.launch("grocery-planner.json") })
-        ListRow("Esci", icon = R.drawable.ic_close, onClick = { signingOut = true })
+        ListRow("Esci", icon = R.drawable.ic_logout, onClick = { signingOut = true })
         ListRow("Elimina l'account", detail = "Cancella per sempre i dati online", icon = R.drawable.ic_delete, onClick = { deleting = true })
     }
-    if (signingOut) AlertDialog(
-        { signingOut = false }, title = { Text("Uscire dall'account?") },
-        text = { Text(if (state.pending > 0) "Alcune modifiche non sono ancora online. Se cancelli i dati dal telefono andranno perse." else "Puoi tenere piano e preferenze su questo telefono oppure cancellarli.") },
-        confirmButton = {
-            TextButton({
-                signingOut = false
-                viewModel.signOut(false)
-            }, enabled = !busy) { Text("Esci e tieni i dati") }
+    if (signingOut) Question(
+        "Uscire dall'account?", { signingOut = false },
+        "Esci e tieni i dati", {
+            signingOut = false
+            viewModel.signOut(false)
         },
-        dismissButton = {
-            TextButton({
-                signingOut = false
-                viewModel.signOut(true)
-            }, enabled = !busy) { Text("Esci e cancella") }
-        },
-    )
-    if (deleting) AlertDialog(
-        { deleting = false }, title = { Text("Eliminare l'account?") }, text = { Text("I dati online vengono cancellati per sempre. Quelli su questo telefono restano.") },
-        confirmButton = {
-            TextButton({
-                deleting = false
-                viewModel.deleteAccount()
-            }, enabled = !busy) { Text("Elimina l'account") }
-        },
-        dismissButton = { TextButton({ deleting = false }) { Text("Annulla") } },
-    )
+        "Esci e cancella", {
+            signingOut = false
+            viewModel.signOut(true)
+        }, enabled = !busy,
+    ) { Text(if (state.pending > 0) "Alcune modifiche non sono ancora online. Se cancelli i dati dal telefono andranno perse." else "Puoi tenere piano e preferenze su questo telefono oppure cancellarli.") }
+    if (deleting) Question(
+        "Eliminare l'account?", { deleting = false },
+        "Elimina l'account", {
+            deleting = false
+            viewModel.deleteAccount()
+        }, "Annulla", enabled = !busy, danger = true,
+    ) { Text("I dati online vengono cancellati per sempre. Quelli su questo telefono restano.") }
 }
 
 private fun moment(millis: Long): String =

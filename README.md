@@ -3,7 +3,7 @@
 Organizza i pasti della settimana partendo da budget, persone, allergie, tempo e dispensa, poi prepara la lista della spesa con
 confezioni, quantità e costo previsto. App Android nativa; un progetto Supabase, facoltativo, aggiunge account e sincronizzazione.
 
-Versione 0.3.0. Lo stato reale di ogni modulo è in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+Versione 0.4.0. Lo stato reale di ogni modulo è in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Che cosa fa
 
@@ -45,4 +45,4 @@ importa un listino autorizzato, i costi sono **stime** e l'app non consiglia un 
 
 Ricette da public-domain-recipes (Unlicense) e da Wikibooks (CC BY-SA 4.0, con adattamenti nella stessa licenza: vedi
 [la nota](data/recipes/sources/wikibooks-it/LICENZA.md)), valori nutrizionali USDA (pubblico dominio), negozi da Overture Maps, prodotti da Open Food
-Facts (ODbL), carattere Alegreya Sans (OFL), icone Material Symbols (Apache 2.0). La licenza del codice di questo progetto è ancora da scegliere: fino ad allora i diritti restano al titolare.
+Facts (ODbL), caratteri DM Sans e Cormorant Garamond (OFL), icone Material Symbols (Apache 2.0). La licenza del codice di questo progetto è ancora da scegliere: fino ad allora i diritti restano al titolare.

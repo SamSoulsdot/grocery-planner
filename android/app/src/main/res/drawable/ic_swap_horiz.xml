@@ -3,7 +3,9 @@
     android:height="24dp"
     android:viewportWidth="960"
     android:viewportHeight="960">
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M280,800L80,600L280,400L336,457L233,560L520,560L520,640L233,640L336,743L280,800ZM680,560L624,503L727,400L440,400L440,320L727,320L624,217L680,160L880,360L680,560Z"/>
+  <group android:translateY="960">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M281-180l-181-181l181-182l32 32l-127 127h313v45h-313l127 127l-32 32zM679-418l-32-32l127-126h-313v-46h313l-127-126l32-32l181 181l-181 181z"/>
+  </group>
 </vector>

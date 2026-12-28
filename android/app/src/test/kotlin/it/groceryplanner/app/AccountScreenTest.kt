@@ -45,7 +45,7 @@ class AccountScreenTest {
         coEvery { account.changePassword(any(), "111111", any()) } throws CloudException.Rejected("Codice sbagliato o scaduto. Chiedine uno nuovo")
         coEvery { account.changePassword(any(), "123456", any()) } returns Unit
         val viewModel = AccountViewModel(account)
-        compose.setContent { GroceryTheme { AccountScreen({}, viewModel) } }
+        compose.setContent { GroceryTheme(false) { AccountScreen({}, viewModel) } }
 
         compose.onNode(hasSetTextAction() and hasText("Email")).performTextInput("prova@example.test")
         compose.onNodeWithText("Ho dimenticato la password").performScrollTo().performClick()
@@ -72,7 +72,7 @@ class AccountScreenTest {
     @Test
     fun `dal codice si puo tornare all'accesso`() {
         val viewModel = AccountViewModel(account)
-        compose.setContent { GroceryTheme { AccountScreen({}, viewModel) } }
+        compose.setContent { GroceryTheme(false) { AccountScreen({}, viewModel) } }
         compose.onNode(hasSetTextAction() and hasText("Email")).performTextInput("prova@example.test")
         compose.onNodeWithText("Ho dimenticato la password").performScrollTo().performClick()
         compose.onNodeWithText("Torna all'accesso").performScrollTo().performClick()

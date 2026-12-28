@@ -4,12 +4,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-enum class ThemeChoice(val label: String) { SYSTEM("Come il telefono"), LIGHT("Chiaro"), DARK("Scuro") }
+enum class ThemeChoice(val label: String) { LIGHT("Chiaro"), DARK("Scuro"), SYSTEM("Come il telefono") }
 
 /** Impostazioni di questo telefono, mai sincronizzate. */
 class Preferences(private val settings: SettingDao) {
     val theme: Flow<ThemeChoice> = settings.observe(THEME).distinctUntilChanged()
-        .map { name -> ThemeChoice.entries.firstOrNull { it.name == name } ?: ThemeChoice.SYSTEM }
+        .map { name -> ThemeChoice.entries.firstOrNull { it.name == name } ?: ThemeChoice.LIGHT }
 
     suspend fun setTheme(choice: ThemeChoice) = settings.put(SettingRow(THEME, choice.name))
 

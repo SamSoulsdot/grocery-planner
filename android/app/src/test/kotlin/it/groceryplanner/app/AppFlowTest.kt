@@ -2,8 +2,13 @@ package it.groceryplanner.app
 
 import android.graphics.Bitmap
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -15,6 +20,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -23,6 +29,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Density
@@ -30,17 +37,22 @@ import it.groceryplanner.app.data.ThemeChoice
 import it.groceryplanner.app.ui.GroceryApp
 import it.groceryplanner.app.ui.LocalContainer
 import it.groceryplanner.app.ui.theme.GroceryTheme
+import it.groceryplanner.app.ui.theme.darkScheme
+import it.groceryplanner.app.ui.theme.isDark
+import it.groceryplanner.app.ui.theme.lightScheme
 import it.groceryplanner.core.UserData
 import it.groceryplanner.core.Workspace
 import it.groceryplanner.core.model.Allergen
 import it.groceryplanner.core.model.ChainId
 import it.groceryplanner.core.model.CuisineFamily
 import it.groceryplanner.core.model.MealType
-import it.groceryplanner.core.model.Pantry
 import it.groceryplanner.core.model.NutritionGoal
+import it.groceryplanner.core.model.Pantry
 import it.groceryplanner.core.model.Profile
 import it.groceryplanner.core.model.Slot
 import it.groceryplanner.core.model.family
+import it.groceryplanner.core.price.PriceOrigin
+import it.groceryplanner.core.price.PriceRecord
 import it.groceryplanner.core.search.search
 import java.io.File
 import kotlin.test.assertEquals
@@ -66,12 +78,15 @@ class AppFlowTest {
     private val app = container()
     private val space: Workspace get() = runBlocking { app.repository.workspace.first() }
 
-    private fun launch(theme: ThemeChoice = ThemeChoice.LIGHT, fontScale: Float = 1f) {
+    /** Il tema è quello salvato, come nell'app: chiaro se nessuno ha scelto. */
+    private fun launch(theme: ThemeChoice? = null, fontScale: Float = 1f) {
+        if (theme != null) runBlocking { app.preferences.setTheme(theme) }
         app.start()
         compose.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalContainer provides app, LocalDensity provides Density(density.density, fontScale)) {
-                GroceryTheme(theme) { GroceryApp() }
+                val choice by app.preferences.theme.collectAsState(null)
+                choice?.let { GroceryTheme(it.isDark()) { GroceryApp() } }
             }
         }
     }
@@ -163,11 +178,11 @@ class AppFlowTest {
         launch()
         waitFor("Restano")
         tab("Lista")
-        waitFor("Nel carrello 0")
+        waitFor("0 su ")
         shot("08-lista")
         val line = space.list.departments.first().second.first()
         compose.onNodeWithContentDescription("Nel carrello: ${line.ingredient.name}").performClick()
-        waitFor("Nel carrello 1")
+        waitFor("1 su ")
         compose.onNodeWithContentDescription("Nel carrello: ${line.ingredient.name}").assertIsOn()
         val packed = space.list.departments.first().second.last { !it.checked && it.basket.purchases.size == 1 }
         compose.onNode(isLazyList()).performScrollToNode(hasText(packed.ingredient.name))
@@ -229,7 +244,7 @@ class AppFlowTest {
         launch()
         waitFor("Restano")
         tab("Lista")
-        waitFor("Nel carrello 0")
+        waitFor("0 su ")
         val line = space.list.departments.first().second.first()
         compose.onNodeWithText(line.ingredient.name).performClick()
         waitFor("Dove lo compri")
@@ -283,7 +298,7 @@ class AppFlowTest {
     fun `budget insufficiente con alternative applicabili`() {
         prepared(Profile(people = 4, weeklyBudgetCents = 3000))
         launch()
-        waitFor("oltre il budget")
+        waitFor("Oltre il budget")
         compose.onNodeWithText("Vedi come rientrare").performScrollTo().performClick()
         waitFor("Ecco che cosa puoi fare")
         shot("13-budget")
@@ -348,7 +363,7 @@ class AppFlowTest {
         waitFor("Restano")
         shot("15-home-caratteri-grandi")
         tab("Lista")
-        waitFor("Nel carrello 0")
+        waitFor("0 su ")
         shot("16-lista-caratteri-grandi")
         assertTrue(compose.onAllNodes(isToggleable()).fetchSemanticsNodes().isNotEmpty())
         compose.onNodeWithText("Aggiungi un prodotto").assertIsDisplayed()
@@ -376,4 +391,129 @@ class AppFlowTest {
         assertEquals(List(14) { CuisineFamily.ITALIAN }, families)
         assertTrue(space.averageNutrition!!.fiber > before.averageNutrition!!.fiber)
     }
+
+    @Test
+    fun `il tema parte chiaro, si cambia dal profilo e resta salvato`() {
+        prepared()
+        launch()
+        waitFor("Restano")
+        assertEquals(lightScheme.background, corner())
+        tab("Profilo")
+        compose.onNodeWithText("Scuro").performScrollTo().performClick()
+        until { runBlocking { app.preferences.theme.first() } == ThemeChoice.DARK }
+        for (section in listOf("Home", "Piano", "Lista", "Supermercati", "Profilo")) {
+            tab(section)
+            compose.waitForIdle()
+            assertEquals(darkScheme.background, corner(), section)
+        }
+        compose.onNodeWithText("Chiaro").performScrollTo().performClick()
+        until { corner() == lightScheme.background }
+    }
+
+    @Test
+    @Config(qualifiers = "it-w393dp-h1900dp-320dpi")
+    fun `tutte le schermate con il tema chiaro`() = tour(ThemeChoice.LIGHT, "chiaro")
+
+    @Test
+    @Config(qualifiers = "it-w393dp-h1900dp-320dpi")
+    fun `tutte le schermate con il tema scuro`() = tour(ThemeChoice.DARK, "scuro")
+
+    @Test
+    @Config(qualifiers = "it-w320dp-h568dp-320dpi")
+    fun `tutte le schermate su un telefono piccolo con caratteri ingranditi`() = tour(ThemeChoice.LIGHT, "piccolo", 1.15f)
+
+    /** Il colore in alto a sinistra: il fondo della schermata. */
+    private fun corner(): Color = compose.onRoot().captureToImage().toPixelMap()[2, 2]
+
+    /** Apre ogni schermata, controlla che il fondo sia quello del tema e ne salva l'immagine da guardare. */
+    private fun tour(theme: ThemeChoice, folder: String, fontScale: Float = 1f) {
+        prepared(Profile(cap = "20121", weeklyBudgetCents = 9000, preferredChain = ChainId.LIDL, otherChains = setOf(ChainId.COOP), avoidAllergens = setOf(Allergen.PEANUTS), cuisines = setOf(CuisineFamily.ITALIAN, CuisineFamily.MEDITERRANEAN)))
+        val offered = space.list.lines.filter { !it.ingredient.loose }.take(3)
+        val today = space.today
+        // Prezzi inventati solo per questa prova: uno pieno e due in offerta, uno per catena scelta.
+        runBlocking {
+            for ((index, line) in offered.withIndex()) app.prices.add(
+                PriceRecord(
+                    if (index == 2) ChainId.COOP else ChainId.LIDL, line.id, 1.49 + index, line.ingredient.packSizes.first(), today, PriceOrigin.USER, "Prova",
+                    isPromo = index > 0, regularPrice = 3.99, validTo = if (index > 0) today.plusDays(5) else null,
+                ),
+            )
+            app.repository.edit { space ->
+                space.plan!!.meals.first().slot.let { slot -> space.user.copy(plan = space.plan!!.copy(meals = space.plan!!.meals.map { if (it.slot == slot) it.copy(done = true) else it })) }
+            }
+        }
+        launch(theme, fontScale)
+        waitFor("Restano")
+        val background = if (theme == ThemeChoice.DARK) darkScheme.background else lightScheme.background
+        fun look(name: String) {
+            shot("$folder/$name")
+            assertEquals(background, corner(), name)
+        }
+        look("01-home")
+        compose.onNodeWithText("Cerca un piatto o un ingrediente").performClick()
+        waitFor("ricette adatte a te")
+        look("02-ricerca")
+        compose.onNodeWithContentDescription("Indietro").performClick()
+        waitFor("Apri la ricetta")
+        compose.onNodeWithText("Apri la ricetta").performScrollTo().performClick()
+        waitFor("Allergeni")
+        look("03-ricetta")
+        compose.onNodeWithContentDescription("Indietro").performClick()
+        waitFor("Restano")
+        tab("Piano")
+        waitFor("Spesa prevista")
+        look("04-piano")
+        compose.onNodeWithContentDescription("Altre azioni").performClick()
+        compose.onNodeWithText("Nuova settimana").performClick()
+        waitFor("Il piano attuale viene sostituito")
+        shot("$folder/18-nuova-settimana")
+        compose.onNodeWithText("Annulla").performClick()
+        compose.onAllNodesWithContentDescription("Scambia cena").onFirst().performScrollTo().performClick()
+        waitFor("Più economiche")
+        look("05-cambia")
+        compose.onNodeWithContentDescription("Indietro").performClick()
+        tab("Lista")
+        waitFor("Nel carrello €")
+        look("06-lista")
+        tab("Supermercati")
+        waitFor("Dove vai")
+        look("07-supermercati")
+        compose.onNodeWithText("Lidl").performClick()
+        waitFor("Prezzi verificati per la tua lista")
+        shot("$folder/08-catena")
+        back()
+        tab("Profilo")
+        waitFor("Aspetto")
+        look("09-profilo")
+        for ((index, page) in listOf("Chi mangia e quando", "Budget e supermercati", "Cucine e obiettivi", "Dieta, allergie, esclusioni", "Dispensa", "Prezzi che hai segnato", "Account", "Fonti e licenze").withIndex()) {
+            compose.onNodeWithText(page).performScrollTo().performClick()
+            compose.onNodeWithContentDescription("Indietro").assertIsDisplayed()
+            look("${10 + index}-${page.lowercase().replace(Regex("[ ,]+"), "-")}")
+            compose.onNodeWithContentDescription("Indietro").performClick()
+            waitFor("Aspetto")
+        }
+    }
+
+    @Test
+    fun `senza un piano ogni sezione dice che cosa fare`() {
+        runBlocking {
+            app.catalogs.load()
+            app.repository.edit { UserData(Profile()) }
+        }
+        launch()
+        waitFor("La settimana è ancora vuota")
+        shot("27-home-vuota")
+        tab("Lista")
+        waitFor("Vai al piano")
+        shot("28-lista-vuota")
+        compose.onNodeWithText("Vai al piano").performClick()
+        waitFor("Nessun piano")
+        shot("29-piano-vuoto")
+        compose.onNodeWithText("Prepara la settimana").performClick()
+        waitFor("Restano")
+        assertEquals(14, space.plan!!.meals.size)
+    }
+
+    /** Chiude il foglio aperto, come il tasto Indietro. */
+    private fun back() = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.Dismiss)).performSemanticsAction(SemanticsActions.Dismiss)
 }

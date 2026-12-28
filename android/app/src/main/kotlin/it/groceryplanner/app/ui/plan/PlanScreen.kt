@@ -1,23 +1,23 @@
 package it.groceryplanner.app.ui.plan
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -52,21 +53,23 @@ import it.groceryplanner.app.ui.capitalised
 import it.groceryplanner.app.ui.components.BudgetBar
 import it.groceryplanner.app.ui.components.Choices
 import it.groceryplanner.app.ui.components.Empty
+import it.groceryplanner.app.ui.components.Figure
 import it.groceryplanner.app.ui.components.Glyph
 import it.groceryplanner.app.ui.components.ListRow
 import it.groceryplanner.app.ui.components.Loading
-import it.groceryplanner.app.ui.components.MARGIN
 import it.groceryplanner.app.ui.components.Muted
 import it.groceryplanner.app.ui.components.Notice
+import it.groceryplanner.app.ui.components.Panel
 import it.groceryplanner.app.ui.components.Price
+import it.groceryplanner.app.ui.components.Question
 import it.groceryplanner.app.ui.components.Screen
 import it.groceryplanner.app.ui.components.Sheet
 import it.groceryplanner.app.ui.components.Stepper
 import it.groceryplanner.app.ui.components.SwitchRow
-import it.groceryplanner.app.ui.components.TextButton
-import it.groceryplanner.app.ui.components.outdent
+import it.groceryplanner.app.ui.components.ruled
 import it.groceryplanner.app.ui.count
-import it.groceryplanner.app.ui.theme.LocalGlaze
+import it.groceryplanner.app.ui.theme.LocalTones
+import it.groceryplanner.app.ui.theme.Space
 import it.groceryplanner.core.Workspace
 import it.groceryplanner.core.model.Format
 import it.groceryplanner.core.model.MealPlan
@@ -96,7 +99,7 @@ fun PlanScreen(
     val space = workspace ?: return Loading()
     impossible?.let { NoRecipesDialog(it, viewModel::dismissNoRecipes) }
     val plan = space.plan ?: return Empty(
-        "Nessun piano", "Scelgo le ricette in base a budget, tempo e preferenze.", "Prepara la settimana",
+        "Nessun piano", "Scelgo le ricette in base a budget, tempo e preferenze.", "Prepara la settimana", R.drawable.ic_calendar_today,
     ) { viewModel.newPlan(space.today, false) }
 
     val rows = rememberLazyListState()
@@ -105,7 +108,7 @@ fun PlanScreen(
     Screen(
         if (plan.days == 1) Dates.long(plan.startDate) else Dates.range(plan.startDate, plan.endDate).capitalised(),
         actions = {
-            IconButton({ menu = true }) { Glyph(R.drawable.ic_more_vert, "Altre azioni", tint = MaterialTheme.colorScheme.primary) }
+            IconButton({ menu = true }) { Glyph(R.drawable.ic_more_vert, "Altre azioni", tint = LocalTones.current.heading) }
             DropdownMenu(menu, { menu = false }, shape = MaterialTheme.shapes.medium) {
                 DropdownMenuItem(
                     { Text("Cambia le ricette non bloccate", style = MaterialTheme.typography.bodyLarge) },
@@ -125,7 +128,7 @@ fun PlanScreen(
         },
     ) { padding ->
         Column {
-            if (plan.days > 1) Week(space, plan, shown, Modifier.padding(horizontal = MARGIN).padding(top = 4.dp, bottom = 10.dp)) { day ->
+            if (plan.days > 1) WeekStrip(space, plan, shown, Modifier.padding(horizontal = Space.margin).padding(top = 4.dp, bottom = 10.dp)) { day ->
                 scope.launch { rows.animateScrollToItem(day + FIRST_DAY) }
             }
             LazyColumn(Modifier.fillMaxSize(), rows, contentPadding = padding) {
@@ -133,9 +136,7 @@ fun PlanScreen(
                     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(bottom = 8.dp))
                     Summary(space, budget, viewModel, newWeek = { newWeek = true })
                 }
-                items(plan.days, key = { it }) { day ->
-                    DayRow(space, plan, day, Modifier.padding(top = if (day == 0) 14.dp else 22.dp)) { selected = it }
-                }
+                items(plan.days, key = { it }) { day -> DayPanel(space, plan, day, Modifier.padding(top = Space.m), openSwap) { selected = it } }
             }
         }
     }
@@ -150,87 +151,92 @@ fun PlanScreen(
 /** Posizione del primo giorno nell'elenco: prima c'è solo il riepilogo. */
 private const val FIRST_DAY = 1
 
-/** Una mattonella per giorno: porta al giorno e mostra oggi in giallo e i pasti cucinati. */
+/** Un giorno per casella: porta al giorno, segna oggi in verde e mette la spunta dove si è cucinato tutto. */
 @Composable
-private fun Week(space: Workspace, plan: MealPlan, shown: Int, modifier: Modifier = Modifier, open: (Int) -> Unit) = Row(
+fun WeekStrip(space: Workspace, plan: MealPlan, shown: Int?, modifier: Modifier = Modifier, open: (Int) -> Unit) = Row(
     modifier.fillMaxWidth(), Arrangement.spacedBy(5.dp),
 ) {
-    val glaze = LocalGlaze.current
     val scheme = MaterialTheme.colorScheme
+    val shape = MaterialTheme.shapes.small
     for (day in 0 until plan.days) {
         val date = plan.startDate.plusDays(day.toLong())
         val meals = plan.meals.filter { it.slot.day == day && it.recipeId != null }
         val cooked = meals.isNotEmpty() && meals.all { it.done }
         val today = date == space.today
-        val ink = when {
-            today -> glaze.onLemon
-            day == shown -> scheme.primary
-            else -> scheme.onSurface
-        }
+        val ink = if (today) scheme.onPrimary else scheme.onSurface
         Column(
-            Modifier.weight(1f).widthIn(max = 72.dp).clip(MaterialTheme.shapes.small)
-                .background(if (today) glaze.lemon else if (day == shown) scheme.primaryContainer else glaze.wash)
-                .clickable(onClickLabel = "Vai al giorno", role = Role.Button) { open(day) }.padding(vertical = 7.dp)
+            Modifier.weight(1f).widthIn(max = 72.dp).clip(shape).background(if (today) scheme.primary else if (shown == null) scheme.background else scheme.surfaceContainerLowest)
+                .border(if (day == shown && !today) 1.5.dp else 1.dp, if (today) scheme.primary else if (day == shown) LocalTones.current.copper else scheme.outlineVariant, shape)
+                .clickable(onClickLabel = "Vai al giorno", role = Role.Button) { open(day) }.padding(vertical = 8.dp)
                 .clearAndSetSemantics { contentDescription = Dates.day(date, space.today) + if (cooked) ", tutto cucinato" else "" },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(Dates.shortDay(date), style = MaterialTheme.typography.labelSmall, color = ink, maxLines = 1, softWrap = false)
-            if (cooked) Glyph(R.drawable.ic_check, null, Modifier.size(26.dp), if (today) glaze.onLemon else glaze.leaf)
+            Text(Dates.shortDay(date), style = MaterialTheme.typography.labelSmall, color = if (today) ink else scheme.onSurfaceVariant, maxLines = 1, softWrap = false)
+            if (cooked) Glyph(R.drawable.ic_check, null, Modifier.size(24.dp), if (today) ink else LocalTones.current.sage)
             else Text("${date.dayOfMonth}", style = MaterialTheme.typography.titleLarge, color = ink, maxLines = 1)
         }
     }
 }
 
 @Composable
-private fun Summary(space: Workspace, budget: BudgetCheck?, viewModel: PlanViewModel, newWeek: () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-    BudgetBar(space.spendCents, space.profile.weeklyBudgetCents)
-    Text(
-        "Spesa prevista ${Format.euro(space.spendCents)}, " +
-            if (space.remainingCents >= 0) "restano ${Format.euro(space.remainingCents)}" else "${Format.euro(-space.remainingCents)} oltre il budget",
-        style = MaterialTheme.typography.bodyLarge,
-    )
-    space.averageNutrition?.let { Muted("In media a pasto: ${it.short()}") }
-    if (space.otherCuisines > 0) Muted(
-        "${count(space.otherCuisines, "piatto viene", "piatti vengono")} da cucine diverse da quelle che hai scelto.",
-    )
+private fun Summary(space: Workspace, budget: BudgetCheck?, viewModel: PlanViewModel, newWeek: () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
+    val over = space.remainingCents < 0
     if (space.planEnded) Notice("Questa settimana è finita.", action = "Prepara la prossima", onAction = newWeek)
-    if (budget != null && !budget.fits) {
-        Text("Ecco che cosa puoi fare:", Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleMedium)
-        // Prima quelle che bastano davvero, poi quelle che riducono soltanto la spesa.
-        for (alternative in budget.alternatives.sortedBy { !it.solves(budget) }) {
-            val (title, detail) = alternative.describe(space)
-            ListRow(title, detail = if (alternative.solves(budget)) detail else "$detail Da solo non basta.", onClick = { viewModel.apply(alternative) }, trailing = { Price(alternative.costCents, false) })
+    Panel {
+        Column(Modifier.padding(Space.l), Arrangement.spacedBy(Space.m)) {
+            FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(Space.l), Arrangement.spacedBy(Space.s)) {
+                Figure("Spesa prevista", Format.euro(space.spendCents), Modifier.weight(1f), MaterialTheme.typography.headlineMedium)
+                Figure(
+                    if (over) "Oltre il budget" else "Restano", Format.euro(if (over) -space.remainingCents else space.remainingCents), Modifier.weight(1f),
+                    MaterialTheme.typography.headlineMedium, if (over) MaterialTheme.colorScheme.error else LocalTones.current.sage,
+                )
+            }
+            BudgetBar(space.spendCents, space.profile.weeklyBudgetCents)
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                space.averageNutrition?.let { Muted("In media a pasto: ${it.short()}") }
+                if (space.otherCuisines > 0) Muted("${count(space.otherCuisines, "piatto viene", "piatti vengono")} da cucine diverse da quelle che hai scelto.")
+            }
+        }
+        if (over && budget != null && !budget.fits) {
+            Text("Ecco che cosa puoi fare", Modifier.fillMaxWidth().padding(horizontal = Space.l).padding(top = Space.xs, bottom = Space.s), style = MaterialTheme.typography.titleSmall, color = LocalTones.current.heading)
+            // Prima quelle che bastano davvero, poi quelle che riducono soltanto la spesa.
+            for (alternative in budget.alternatives.sortedBy { !it.solves(budget) }) {
+                val (title, detail) = alternative.describe(space)
+                ListRow(title, detail = if (alternative.solves(budget)) detail else "$detail Da solo non basta.", onClick = { viewModel.apply(alternative) }, trailing = { Price(alternative.costCents, false) })
+            }
         }
     }
 }
 
 /** Come un'agenda: il giorno a sinistra, i suoi pasti a destra. */
 @Composable
-private fun DayRow(space: Workspace, plan: MealPlan, day: Int, modifier: Modifier = Modifier, open: (Slot) -> Unit) = Row(modifier.fillMaxWidth()) {
+private fun DayPanel(space: Workspace, plan: MealPlan, day: Int, modifier: Modifier = Modifier, swap: (Slot) -> Unit, open: (Slot) -> Unit) = Panel(modifier) {
     val date = plan.startDate.plusDays(day.toLong())
     val today = date == space.today
-    Column(Modifier.width(58.dp).padding(top = 6.dp).semantics(mergeDescendants = true) { heading() }) {
-        Text("${date.dayOfMonth}", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.primary)
-        Text(
-            if (today) "Oggi" else if (date == space.today.plusDays(1)) "Domani" else Dates.shortDay(date), maxLines = 1, softWrap = false,
-            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-    Column(Modifier.weight(1f)) {
-        for (meal in plan.meals.filter { it.slot.day == day }.sortedBy { it.slot }) MealRow(space, meal) { open(meal.slot) }
+    Row(Modifier.fillMaxWidth()) {
+        Column(Modifier.width(72.dp).padding(start = Space.l, top = 14.dp).semantics(mergeDescendants = true) { heading() }) {
+            Text("${date.dayOfMonth}", style = MaterialTheme.typography.headlineMedium, color = LocalTones.current.heading)
+            Text(
+                if (today) "Oggi" else if (date == space.today.plusDays(1)) "Domani" else Dates.shortDay(date), maxLines = 1, softWrap = false,
+                style = MaterialTheme.typography.labelMedium, color = if (today) LocalTones.current.copperInk else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Column(Modifier.weight(1f)) {
+            for (meal in plan.meals.filter { it.slot.day == day }.sortedBy { it.slot }) MealRow(space, meal, { swap(meal.slot) }) { open(meal.slot) }
+        }
     }
 }
 
 @Composable
-private fun MealRow(space: Workspace, meal: PlannedMeal, onClick: () -> Unit) {
+private fun MealRow(space: Workspace, meal: PlannedMeal, swap: () -> Unit, onClick: () -> Unit) {
     val recipe = meal.recipeId?.let(space.catalog.recipes::get)
     val scheme = MaterialTheme.colorScheme
     Row(
-        Modifier.outdent(8.dp).fillMaxWidth().clip(MaterialTheme.shapes.small).clickable(onClickLabel = "Modifica il pasto", onClick = onClick)
-            .heightIn(min = 60.dp).padding(horizontal = 8.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxWidth().ruled(scheme.outlineVariant, Space.s).clickable(onClickLabel = "Modifica il pasto", onClick = onClick)
+            .heightIn(min = 64.dp).padding(start = Space.s, end = Space.xs, top = Space.s, bottom = Space.s),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f), Arrangement.spacedBy(1.dp)) {
+        Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
             Muted(meal.slot.type.label + (recipe?.let { ", ${Format.time(it)}" } ?: "") + if (recipe != null && meal.servings != space.profile.people) ", per ${meal.servings}" else "")
             Text(
                 recipe?.title ?: "Fuori casa o da scegliere", style = MaterialTheme.typography.titleMedium,
@@ -239,50 +245,57 @@ private fun MealRow(space: Workspace, meal: PlannedMeal, onClick: () -> Unit) {
             )
             if (meal.slot in space.conflicts) Text("Non rispetta le tue preferenze: cambiala", style = MaterialTheme.typography.bodyMedium, color = scheme.error)
         }
-        if (meal.done) Glyph(R.drawable.ic_check, "Cucinato", Modifier.size(22.dp), LocalGlaze.current.leaf)
-        else if (meal.locked) Glyph(R.drawable.ic_lock, "Bloccato", Modifier.size(20.dp), scheme.outline)
+        when {
+            meal.done -> Mark(R.drawable.ic_check, "Cucinato", LocalTones.current.sage)
+            meal.locked -> Mark(R.drawable.ic_lock, "Bloccato", scheme.onSurfaceVariant)
+            else -> IconButton(swap) { Glyph(R.drawable.ic_swap_horiz, "Scambia ${meal.slot.type.label.lowercase()}", Modifier.size(22.dp), scheme.primary) }
+        }
     }
 }
 
 @Composable
+private fun Mark(@DrawableRes icon: Int, description: String, tint: Color) =
+    Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { Glyph(icon, description, Modifier.size(22.dp), tint) }
+
+@Composable
 private fun MealSheet(
     space: Workspace, meal: PlannedMeal, viewModel: PlanViewModel, openRecipe: (RecipeRoute) -> Unit, openSwap: (Slot) -> Unit, close: () -> Unit,
-) = Sheet(close) {
-    val plan = space.plan ?: return@Sheet
+) {
+    val plan = space.plan ?: return
     val recipe = meal.recipeId?.let(space.catalog.recipes::get)
-    Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = MARGIN).padding(bottom = 16.dp)) {
-        Muted("${meal.slot.type.label}, ${Dates.day(plan.date(meal.slot), space.today).lowercase()}")
-        Text(recipe?.title ?: "Fuori casa o da scegliere", Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-        if (recipe != null) {
-            ListRow("Apri la ricetta", icon = R.drawable.ic_restaurant, onClick = {
+    Sheet(recipe?.title ?: "Fuori casa o da scegliere", close, above = "${meal.slot.type.label}, ${Dates.day(plan.date(meal.slot), space.today).lowercase()}") {
+        Panel {
+            if (recipe != null) {
+                ListRow("Apri la ricetta", icon = R.drawable.ic_article, onClick = {
+                    close()
+                    openRecipe(RecipeRoute(recipe.id, meal.servings, meal.slot))
+                })
+            }
+            ListRow(if (recipe == null) "Scegli una ricetta" else "Cambia ricetta", icon = R.drawable.ic_swap_horiz, onClick = {
                 close()
-                openRecipe(RecipeRoute(recipe.id, meal.servings, meal.slot))
+                openSwap(meal.slot)
             })
-        }
-        ListRow(if (recipe == null) "Scegli una ricetta" else "Cambia ricetta", icon = R.drawable.ic_swap_horiz, onClick = {
-            close()
-            openSwap(meal.slot)
-        })
-        if (recipe == null) {
-            ListRow("Scegli per me", icon = R.drawable.ic_refresh, onClick = {
+            if (recipe == null) ListRow("Scegli per me", icon = R.drawable.ic_refresh, onClick = {
                 close()
                 viewModel.restore(meal.slot)
             })
-            return@Column
         }
-        Stepper("Porzioni", meal.servings, Profile.PEOPLE, { viewModel.servings(meal.slot, it) })
-        ListRow(
-            if (meal.locked) "Sblocca" else "Blocca", detail = if (meal.locked) "Potrà cambiare con le nuove ricette" else "Resta anche se cambi le altre ricette",
-            icon = if (meal.locked) R.drawable.ic_lock_open else R.drawable.ic_lock, onClick = { viewModel.lock(meal.slot) },
-        )
-        ListRow(if (meal.done) "Segna come da cucinare" else "Segna come cucinato", icon = R.drawable.ic_check, onClick = {
-            close()
-            viewModel.done(meal.slot)
-        })
-        ListRow("Mangio fuori", detail = "Toglie i suoi ingredienti dalla lista", icon = R.drawable.ic_close, onClick = {
-            close()
-            viewModel.skip(meal.slot)
-        })
+        if (recipe == null) return@Sheet
+        Panel {
+            Stepper("Porzioni", meal.servings, Profile.PEOPLE, { viewModel.servings(meal.slot, it) })
+            ListRow(
+                if (meal.locked) "Sblocca" else "Blocca", detail = if (meal.locked) "Potrà cambiare con le nuove ricette" else "Resta anche se cambi le altre ricette",
+                icon = if (meal.locked) R.drawable.ic_lock_open else R.drawable.ic_lock, onClick = { viewModel.lock(meal.slot) },
+            )
+            ListRow(if (meal.done) "Segna come da cucinare" else "Segna come cucinato", icon = R.drawable.ic_check, onClick = {
+                close()
+                viewModel.done(meal.slot)
+            })
+            ListRow("Mangio fuori", detail = "Toglie i suoi ingredienti dalla lista", icon = R.drawable.ic_close, onClick = {
+                close()
+                viewModel.skip(meal.slot)
+            })
+        }
     }
 }
 
@@ -294,31 +307,18 @@ private fun NewWeekDialog(space: Workspace, close: () -> Unit, create: (LocalDat
     var start by remember { mutableStateOf(options.last()) }
     val hasShopping = space.user.shopping.bought.isNotEmpty()
     var leftovers by remember { mutableStateOf(hasShopping) }
-    AlertDialog(
-        close, title = { Text("Nuova settimana") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Il piano attuale viene sostituito e la lista riparte da zero.")
-                Choices(options, { it == start }, { Dates.day(it, today) }, { start = it })
-                if (hasShopping) SwitchRow("Salva gli avanzi in dispensa", leftovers, "Quello che hai comprato e non serviva tutto") { leftovers = it }
-            }
-        },
-        confirmButton = { TextButton({ create(start, leftovers) }) { Text("Prepara") } },
-        dismissButton = { TextButton(close) { Text("Annulla") } },
-    )
+    Question("Nuova settimana", close, "Prepara", { create(start, leftovers) }, "Annulla") {
+        Text("Il piano attuale viene sostituito e la lista riparte da zero.")
+        Choices(options, { it == start }, { Dates.day(it, today) }, { start = it })
+        if (hasShopping) Panel { SwitchRow("Salva gli avanzi in dispensa", leftovers, "Quello che hai comprato e non serviva tutto") { leftovers = it } }
+    }
 }
 
 @Composable
-private fun NoRecipesDialog(problem: PlanResult.NoRecipes, close: () -> Unit) = AlertDialog(
-    close, title = { Text("Nessuna ricetta adatta per ${problem.type.label.lowercase()}") },
-    text = {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Nessuna ricetta verificata rispetta tutte le tue preferenze insieme.")
-            // Allergie, dieta e alcol non si propongono mai come vincoli da allentare.
-            val relaxable = problem.recoverable.filterKeys { it.relaxable }
-            for ((constraint, count) in relaxable) Text("${constraint.label}: allentandolo tornano disponibili $count ricette.")
-            if (relaxable.isEmpty()) Text("Le allergie e la dieta non vengono mai ignorate, quindi per ora questo pasto va organizzato a parte.")
-        }
-    },
-    confirmButton = { TextButton(close) { Text("Ho capito") } },
-)
+private fun NoRecipesDialog(problem: PlanResult.NoRecipes, close: () -> Unit) = Question("Nessuna ricetta adatta per ${problem.type.label.lowercase()}", close, "Ho capito", close) {
+    Text("Nessuna ricetta verificata rispetta tutte le tue preferenze insieme.")
+    // Allergie, dieta e alcol non si propongono mai come vincoli da allentare.
+    val relaxable = problem.recoverable.filterKeys { it.relaxable }
+    for ((constraint, count) in relaxable) Text("${constraint.label}: allentandolo tornano disponibili $count ricette.")
+    if (relaxable.isEmpty()) Text("Le allergie e la dieta non vengono mai ignorate, quindi per ora questo pasto va organizzato a parte.")
+}

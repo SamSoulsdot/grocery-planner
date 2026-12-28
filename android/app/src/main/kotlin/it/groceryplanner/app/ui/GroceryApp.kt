@@ -17,6 +17,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -26,6 +27,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -62,7 +65,7 @@ import it.groceryplanner.app.ui.profile.ProfileSection
 import it.groceryplanner.app.ui.profile.SourcesScreen
 import it.groceryplanner.app.ui.search.SearchScreen
 import it.groceryplanner.app.ui.stores.StoresScreen
-import it.groceryplanner.app.ui.theme.LocalGlaze
+import it.groceryplanner.app.ui.theme.LocalTones
 import it.groceryplanner.core.model.MealType
 import it.groceryplanner.core.model.Slot
 import kotlin.reflect.KClass
@@ -99,7 +102,7 @@ data class RecipeRoute(val id: String, val servings: Int, val day: Int = -1, val
 
 private enum class Tab(val route: Any, val type: KClass<*>, val label: String, @DrawableRes val icon: Int) {
     HOME(HomeRoute, HomeRoute::class, "Home", R.drawable.ic_home),
-    PLAN(PlanRoute, PlanRoute::class, "Piano", R.drawable.ic_calendar_month),
+    PLAN(PlanRoute, PlanRoute::class, "Piano", R.drawable.ic_calendar_today),
     LIST(ListRoute, ListRoute::class, "Lista", R.drawable.ic_shopping_cart),
     STORES(StoresRoute, StoresRoute::class, "Supermercati", R.drawable.ic_storefront),
     PROFILE(ProfileRoute, ProfileRoute::class, "Profilo", R.drawable.ic_person),
@@ -124,7 +127,7 @@ private fun Main(snackbar: SnackbarHostState) {
     val entry by navigation.currentBackStackEntryAsState()
     Scaffold(
         bottomBar = { Tabs(navigation, entry?.destination) },
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { SnackbarHost(snackbar) { Snackbar(it, shape = MaterialTheme.shapes.medium) } },
         contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp),
     ) { padding ->
         val back: () -> Unit = { navigation.popBackStack() }
@@ -158,28 +161,34 @@ private fun NavController.openTab(route: Any) = navigate(route) {
 }
 
 /** Larghezza di "Supermercati" con i caratteri di dimensione normale. */
-private val LONGEST_TAB = 72.dp
+private val LONGEST_TAB = 80.dp
+
+/** "Supermercati" ha più spazio delle altre sezioni, così non si stringe sui telefoni piccoli. */
+private const val WIDE_TAB = 1.4f
 
 @Composable
 private fun Tabs(navigation: NavController, destination: NavDestination?) {
     // Nelle schermate di dettaglio la barra lascia spazio al contenuto.
     if (destination != null && Tab.entries.none { destination.hasRoute(it.type) }) return
     val density = LocalDensity.current
-    val tabWidth = with(density) { LocalWindowInfo.current.containerSize.width.toDp() } / Tab.entries.size
+    val tabWidth = with(density) { LocalWindowInfo.current.containerSize.width.toDp() } * WIDE_TAB / (Tab.entries.size - 1 + WIDE_TAB)
     // Le etichette crescono con i caratteri di sistema finché "Supermercati" sta nella sua colonna.
     val labels = Density(density.density, density.fontScale.coerceAtMost((tabWidth / LONGEST_TAB).coerceAtLeast(1f)))
     val scheme = MaterialTheme.colorScheme
-    Row(Modifier.fillMaxWidth().background(scheme.surface).navigationBarsPadding().selectableGroup()) {
+    Row(
+        Modifier.fillMaxWidth().background(scheme.surfaceContainerLowest).drawBehind { drawRect(scheme.outlineVariant, size = Size(size.width, 1.dp.toPx())) }
+            .navigationBarsPadding().selectableGroup(),
+    ) {
         for (tab in Tab.entries) {
             val selected = destination?.hasRoute(tab.type) == true
             val ink = if (selected) scheme.primary else scheme.onSurfaceVariant
             Column(
-                Modifier.weight(1f).selectable(selected, role = Role.Tab) { navigation.openTab(tab.route) }.padding(bottom = 8.dp),
+                Modifier.weight(if (tab == Tab.STORES) WIDE_TAB else 1f).selectable(selected, role = Role.Tab) { navigation.openTab(tab.route) }.padding(bottom = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                // La sezione aperta ha un filo di limone sopra l'icona.
-                Box(Modifier.width(34.dp).height(4.dp).background(if (selected) LocalGlaze.current.lemon else Color.Transparent, RoundedCornerShape(bottomStart = 3.dp, bottomEnd = 3.dp)))
-                Glyph(tab.icon, null, Modifier.padding(top = 7.dp, bottom = 2.dp), ink)
+                // La sezione aperta ha un filo di rame sopra l'icona.
+                Box(Modifier.width(28.dp).height(3.dp).background(if (selected) LocalTones.current.copper else Color.Transparent, RoundedCornerShape(bottomStart = 3.dp, bottomEnd = 3.dp)))
+                Glyph(tab.icon, null, Modifier.padding(top = 8.dp, bottom = 3.dp), ink)
                 CompositionLocalProvider(LocalDensity provides labels) {
                     Text(
                         tab.label, style = MaterialTheme.typography.labelSmall, fontWeight = if (selected) FontWeight.Bold else null,

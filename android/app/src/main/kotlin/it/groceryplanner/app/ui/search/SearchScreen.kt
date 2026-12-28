@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,11 +34,14 @@ import it.groceryplanner.app.ui.components.Heading
 import it.groceryplanner.app.ui.components.ListRow
 import it.groceryplanner.app.ui.components.Loading
 import it.groceryplanner.app.ui.components.Muted
+import it.groceryplanner.app.ui.components.Notice
 import it.groceryplanner.app.ui.components.Price
 import it.groceryplanner.app.ui.components.Screen
 import it.groceryplanner.app.ui.components.SearchField
+import it.groceryplanner.app.ui.components.panel
 import it.groceryplanner.app.ui.count
 import it.groceryplanner.app.ui.list.quantityText
+import it.groceryplanner.app.ui.theme.Space
 import it.groceryplanner.core.Workspace
 import it.groceryplanner.core.model.CuisineFamily
 import it.groceryplanner.core.model.Format
@@ -107,7 +109,7 @@ fun SearchScreen(onBack: () -> Unit, openRecipe: (RecipeRoute) -> Unit, openList
             }
             if (results.meals.isNotEmpty()) {
                 item(key = "piano") { Heading("Nel tuo piano") }
-                items(results.meals, key = { (meal, _) -> "piano-${meal.slot.day}-${meal.slot.type}" }) { (meal, recipe) ->
+                panel(results.meals, { (meal, _) -> "piano-${meal.slot.day}-${meal.slot.type}" }) { (meal, recipe) ->
                     ListRow(
                         recipe.title, detail = "${Dates.day(checkNotNull(space.plan).date(meal.slot), space.today)}, ${meal.slot.type.label.lowercase()}",
                         onClick = { openRecipe(RecipeRoute(recipe.id, meal.servings, meal.slot)) },
@@ -116,7 +118,7 @@ fun SearchScreen(onBack: () -> Unit, openRecipe: (RecipeRoute) -> Unit, openList
             }
             if (results.lines.isNotEmpty()) {
                 item(key = "lista") { Heading("Nella lista della spesa") }
-                items(results.lines, key = { "lista-${it.id}" }) { line ->
+                panel(results.lines, { "lista-${it.id}" }) { line ->
                     ListRow(
                         line.ingredient.name, detail = line.quantityText() + if (line.checked) ", già nel carrello" else "", onClick = openList,
                         trailing = { Price(line.cents, line.paidCents != null || line.quote.status == PriceStatus.VERIFIED) },
@@ -129,7 +131,7 @@ fun SearchScreen(onBack: () -> Unit, openRecipe: (RecipeRoute) -> Unit, openList
             }
             recipes(space, recipes, openRecipe)
             if (recipes.isEmpty() && results.meals.isEmpty() && results.lines.isEmpty() && results.pantry.isEmpty()) item(key = "nulla") {
-                Text("Non ho trovato nulla. Prova con meno parole o con un'altra cucina.", Modifier.padding(vertical = 24.dp), style = MaterialTheme.typography.bodyLarge)
+                Notice("Prova con meno parole o con un'altra cucina.", Modifier.padding(top = Space.l), title = "Non ho trovato nulla")
             }
         }
     }
@@ -139,14 +141,14 @@ private fun LazyListScope.recipes(space: Workspace, matches: List<RecipeMatch>, 
     val (good, others) = matches.partition { it.allowed }
     if (good.isNotEmpty()) {
         item(key = "ricette") { Heading(count(good.size, "ricetta adatta a te", "ricette adatte a te")) }
-        items(good, key = { "ricetta-${it.recipe.id}" }) { RecipeRow(space, it, open) }
+        panel(good, { "ricetta-${it.recipe.id}" }) { RecipeRow(space, it, open) }
     }
     if (others.isNotEmpty()) {
         item(key = "altre") {
             Heading(count(others.size, "ricetta fuori dalle tue preferenze", "ricette fuori dalle tue preferenze"))
-            Muted("Per tempo, dieta, allergie o alimenti esclusi. Il piano non le propone mai.")
+            Muted("Per tempo, dieta, allergie o alimenti esclusi. Il piano non le propone mai.", Modifier.padding(bottom = Space.s))
         }
-        items(others, key = { "ricetta-${it.recipe.id}" }) { RecipeRow(space, it, open) }
+        panel(others, { "ricetta-${it.recipe.id}" }) { RecipeRow(space, it, open) }
     }
 }
 

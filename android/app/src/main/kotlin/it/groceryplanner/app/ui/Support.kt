@@ -61,6 +61,7 @@ object Dates {
     private val weekday = DateTimeFormatter.ofPattern("EEEE", Locale.ITALY)
     private val short = DateTimeFormatter.ofPattern("EEE", Locale.ITALY)
     private val dayShort = DateTimeFormatter.ofPattern("d MMM", Locale.ITALY)
+    private val dayMonth = DateTimeFormatter.ofPattern("d MMMM", Locale.ITALY)
     private val full = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ITALY)
 
     /** "Lunedì 28 dicembre", oppure "Oggi" e "Domani". */
@@ -79,6 +80,7 @@ object Dates {
 
     fun shortDay(date: LocalDate): String = date.format(short).capitalised()
     fun long(date: LocalDate): String = date.format(dayLong).capitalised()
+    fun dayMonth(date: LocalDate): String = date.format(dayMonth)
     fun range(from: LocalDate, to: LocalDate): String = if (from == to) from.format(dayShort) else "${from.format(dayShort)} – ${to.format(dayShort)}"
     fun full(date: LocalDate): String = date.format(full)
 }

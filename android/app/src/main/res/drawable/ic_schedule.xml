@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+  <group android:translateY="960">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M630-295l34-34l-159-160v-201h-45v219l170 176zM480-100q-78 0-147-30q-70-30-121-82q-52-51-82-121q-30-69-30-147q0-78 30-147q30-70 82-121q51-52 121-82q69-30 147-30q78 0 147 30q70 30 121 82q52 51 82 121q30 69 30 147q0 78-30 147q-30 70-82 121q-51 52-121 82q-69 30-147 30zM480-480zM480-145q138 0 236-99q99-98 99-236q0-138-99-236q-98-99-236-99q-138 0-236 99q-99 98-99 236q0 138 99 236q98 99 236 99z"/>
+  </group>
+</vector>

@@ -1,17 +1,14 @@
 package it.groceryplanner.app.ui.plan
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +18,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import it.groceryplanner.app.R
@@ -28,19 +27,23 @@ import it.groceryplanner.app.ui.Dates
 import it.groceryplanner.app.ui.RecipeRoute
 import it.groceryplanner.app.ui.appViewModel
 import it.groceryplanner.app.ui.capitalised
+import it.groceryplanner.app.ui.components.BottomBar
 import it.groceryplanner.app.ui.components.Button
 import it.groceryplanner.app.ui.components.CHECK_LABEL
 import it.groceryplanner.app.ui.components.Glyph
 import it.groceryplanner.app.ui.components.Heading
 import it.groceryplanner.app.ui.components.ListRow
 import it.groceryplanner.app.ui.components.Loading
-import it.groceryplanner.app.ui.components.MARGIN
 import it.groceryplanner.app.ui.components.Muted
 import it.groceryplanner.app.ui.components.Notice
 import it.groceryplanner.app.ui.components.NoticeTone
+import it.groceryplanner.app.ui.components.Panel
 import it.groceryplanner.app.ui.components.Screen
 import it.groceryplanner.app.ui.components.Sheet
 import it.groceryplanner.app.ui.components.TextButton
+import it.groceryplanner.app.ui.theme.LocalTones
+import it.groceryplanner.app.ui.theme.Space
+import it.groceryplanner.app.ui.theme.dishTitle
 import it.groceryplanner.core.Workspace
 import it.groceryplanner.core.model.Format
 import it.groceryplanner.core.model.PlannedMeal
@@ -65,37 +68,40 @@ fun RecipeScreen(route: RecipeRoute, onBack: () -> Unit, viewModel: PlanViewMode
     Screen(
         meal?.slot?.type?.label ?: "Ricetta", onBack = onBack,
         bottom = {
-            val button = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = MARGIN, vertical = 12.dp)
-            if (meal != null) Button({ viewModel.done(meal.slot) }, button) { Text(if (meal.done) "Segna come da cucinare" else "Segna come cucinato") }
-            else if (RecipeFilter.allowed(recipe, space.profile) && places(space, recipe).isNotEmpty()) Button({ placing = true }, button) { Text("Metti nel piano") }
+            if (meal != null) BottomBar { Button({ viewModel.done(meal.slot) }, Modifier.fillMaxWidth()) { Text(if (meal.done) "Segna come da cucinare" else "Segna come cucinato") } }
+            else if (RecipeFilter.allowed(recipe, space.profile) && places(space, recipe).isNotEmpty()) BottomBar { Button({ placing = true }, Modifier.fillMaxWidth()) { Text("Metti nel piano") } }
         },
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
             item {
-                Text(recipe.title, style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.primary)
+                Text(recipe.title, Modifier.semantics { heading() }, style = dishTitle, color = LocalTones.current.heading)
                 Text(
-                    "Cucina ${recipe.cuisine}, ${recipe.kind.label.lowercase()}, ${if (recipe.difficulty == "media") "difficoltà media" else recipe.difficulty}. ${times(recipe)}.",
-                    Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyLarge,
+                    "Cucina ${recipe.cuisine}, ${recipe.kind.label.lowercase()}, ${if (recipe.difficulty == "media") "difficoltà media" else recipe.difficulty}.",
+                    Modifier.padding(top = Space.s), style = MaterialTheme.typography.bodyLarge,
                 )
+                Row(Modifier.padding(top = Space.xs, bottom = Space.l), Arrangement.spacedBy(6.dp)) {
+                    Glyph(R.drawable.ic_schedule, null, Modifier.padding(top = 2.dp).size(18.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("${times(recipe)}.", style = MaterialTheme.typography.bodyLarge)
+                }
                 Allergens(space, recipe)
                 Heading("Ingredienti per $servings")
             }
             item {
                 var original by rememberSaveable { mutableStateOf(false) }
-                for (row in recipe.ingredients) IngredientRow(space, row, servings.toDouble() / recipe.servings, original)
+                Panel { for (row in recipe.ingredients) IngredientRow(space, row, servings.toDouble() / recipe.servings, original) }
                 TextButton({ original = !original }, Modifier.offset(x = (-10).dp)) { Text(if (original) "Nascondi le dosi originali" else "Mostra le dosi originali") }
                 for (omitted in recipe.omitted) Muted(
-                    "Tolto dalla ricetta originale: ${omitted.sourceText}. ${omitted.reason}".trimEnd('.') + ".", Modifier.padding(top = 8.dp),
+                    "Tolto dalla ricetta originale: ${omitted.sourceText}. ${omitted.reason}".trimEnd('.') + ".", Modifier.padding(top = Space.s),
                 )
                 Heading("Preparazione")
                 if (servings != recipe.servings) Muted(
                     "I tempi e le quantità citate nei passaggi si riferiscono alla ricetta originale per ${recipe.servings}.",
-                    Modifier.padding(bottom = 8.dp),
+                    Modifier.padding(bottom = Space.s),
                 )
             }
             items(recipe.steps.size) { index ->
-                Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("${index + 1}", Modifier.width(26.dp), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                Row(Modifier.padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(Space.m)) {
+                    Text("${index + 1}", Modifier.width(26.dp), style = MaterialTheme.typography.titleLarge, color = LocalTones.current.copperInk)
                     Text(recipe.steps[index], Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                 }
             }
@@ -104,15 +110,15 @@ fun RecipeScreen(route: RecipeRoute, onBack: () -> Unit, viewModel: PlanViewMode
                 if (nutrition != null) NutritionFacts(nutrition, recipe.nutritionNote, space.profile.goals)
                 else Muted("Valori nutrizionali non calcolati: alla fonte mancano dosi che pesano sul risultato, oppure una parte degli ingredienti non finisce nel piatto.", Modifier.padding(top = 20.dp))
                 Heading("Da dove viene")
-                ListRow(
+                Panel { ListRow(
                     recipe.source.name, onClick = { links.openUri(recipe.source.url) },
                     detail = listOfNotNull(
                         recipe.source.author?.let { "Autore: $it." }, "Licenza: ${recipe.source.license}.",
                         recipe.source.notice ?: "Tradotta e adattata alle misure metriche.",
                         "Letta il ${Dates.full(LocalDate.parse(recipe.source.retrievedOn))}.",
                     ).joinToString(" "),
-                    trailing = { Glyph(R.drawable.ic_open_in_new, "Apri la ricetta originale") },
-                )
+                    trailing = { Glyph(R.drawable.ic_open_in_new, "Apri la ricetta originale", Modifier.size(20.dp), MaterialTheme.colorScheme.primary) },
+                ) }
             }
         }
     }
@@ -124,10 +130,9 @@ private fun places(space: Workspace, recipe: Recipe): List<PlannedMeal> =
     space.plan?.meals.orEmpty().filter { RecipeFilter.suits(recipe, it.slot.type) && !it.done && it.recipeId != recipe.id }.sortedBy { it.slot }
 
 @Composable
-private fun PlaceSheet(space: Workspace, recipe: Recipe, choose: (Slot) -> Unit, close: () -> Unit) = Sheet(close) {
+private fun PlaceSheet(space: Workspace, recipe: Recipe, choose: (Slot) -> Unit, close: () -> Unit) = Sheet("Quando la cucini?", close) {
     val plan = space.plan ?: return@Sheet
-    Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = MARGIN).padding(bottom = 16.dp)) {
-        Text("Quando la cucini?", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+    Panel {
         for (meal in places(space, recipe)) ListRow(
             "${Dates.day(plan.date(meal.slot), space.today)}, ${meal.slot.type.label.lowercase()}",
             detail = meal.recipeId?.let(space.catalog.recipes::get)?.let { "Al posto di ${it.title}" } ?: "Libero",
@@ -149,7 +154,7 @@ private fun times(recipe: Recipe): String {
 }
 
 @Composable
-private fun Allergens(space: Workspace, recipe: Recipe) = Column(Modifier.padding(top = 16.dp), Arrangement.spacedBy(4.dp)) {
+private fun Allergens(space: Workspace, recipe: Recipe) {
     val unsafe = RecipeFilter.unsafeAllergens(recipe, space.profile)
     val certain = recipe.allergens.sortedBy { it.ordinal }.joinToString(", ") { it.label.lowercase() }
     val possible = (recipe.possibleAllergens - recipe.allergens).sortedBy { it.ordinal }.joinToString(", ") { it.label.lowercase() }
@@ -170,6 +175,6 @@ private fun IngredientRow(space: Workspace, row: RecipeIngredient, factor: Doubl
     ListRow(
         ingredient.name, detail = listOfNotNull(row.note?.capitalised(), if (original) "Originale: ${row.sourceText}" else null)
             .joinToString(". ").ifEmpty { null },
-        trailing = { Text(row.amount?.let { Format.amount(it * factor, ingredient) } ?: "quanto basta", style = MaterialTheme.typography.titleSmall) },
+        trailing = { Text(row.amount?.let { Format.amount(it * factor, ingredient) } ?: "quanto basta", style = MaterialTheme.typography.titleSmall, color = LocalTones.current.heading) },
     )
 }

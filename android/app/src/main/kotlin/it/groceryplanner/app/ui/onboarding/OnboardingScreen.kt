@@ -2,14 +2,18 @@ package it.groceryplanner.app.ui.onboarding
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,20 +31,22 @@ import it.groceryplanner.app.data.GroceryRepository
 import it.groceryplanner.app.ui.LocalContainer
 import it.groceryplanner.app.ui.WorkspaceViewModel
 import it.groceryplanner.app.ui.appViewModel
+import it.groceryplanner.app.ui.components.BottomBar
 import it.groceryplanner.app.ui.components.Button
 import it.groceryplanner.app.ui.components.Choices
 import it.groceryplanner.app.ui.components.FoodFields
 import it.groceryplanner.app.ui.components.HouseholdFields
-import it.groceryplanner.app.ui.components.MARGIN
 import it.groceryplanner.app.ui.components.MoneyFields
 import it.groceryplanner.app.ui.components.Muted
+import it.groceryplanner.app.ui.components.Notice
+import it.groceryplanner.app.ui.components.NoticeTone
 import it.groceryplanner.app.ui.components.OutlinedButton
 import it.groceryplanner.app.ui.components.Screen
 import it.groceryplanner.app.ui.components.TasteFields
 import it.groceryplanner.app.ui.components.TextButton
-import it.groceryplanner.app.ui.components.TileBand
-import it.groceryplanner.app.ui.components.outdent
 import it.groceryplanner.app.ui.profile.AccountScreen
+import it.groceryplanner.app.ui.theme.LocalTones
+import it.groceryplanner.app.ui.theme.Space
 import it.groceryplanner.core.UserData
 import it.groceryplanner.core.Workspace
 import it.groceryplanner.core.model.Pantry
@@ -99,13 +105,15 @@ fun OnboardingScreen(viewModel: OnboardingViewModel = appViewModel { OnboardingV
     Screen(
         TITLES[step], onBack = if (step > 0) ({ step-- }) else null,
         bottom = {
-            Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = MARGIN, vertical = 12.dp), Arrangement.spacedBy(12.dp)) {
-                if (step < TITLES.lastIndex) {
-                    Button({ step++ }, Modifier.weight(1f), enabled = step != 1 || problems.isEmpty()) { Text("Continua") }
-                } else {
-                    OutlinedButton({ step-- }) { Text("Indietro") }
-                    Button(viewModel::finish, Modifier.weight(1f), enabled = !draft.saving && problems.isEmpty()) {
-                        Text(if (draft.saving) "Preparo il piano" else "Prepara la settimana")
+            BottomBar {
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(Space.m)) {
+                    if (step < TITLES.lastIndex) {
+                        Button({ step++ }, Modifier.weight(1f), enabled = step != 1 || problems.isEmpty()) { Text("Continua") }
+                    } else {
+                        OutlinedButton({ step-- }) { Text("Indietro") }
+                        Button(viewModel::finish, Modifier.weight(1f), enabled = !draft.saving && problems.isEmpty()) {
+                            Text(if (draft.saving) "Preparo il piano" else "Prepara la settimana")
+                        }
                     }
                 }
             }
@@ -113,23 +121,22 @@ fun OnboardingScreen(viewModel: OnboardingViewModel = appViewModel { OnboardingV
     ) { padding ->
         AnimatedContent(step, label = "passo") { current ->
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding)) {
-                if (current == 0) TileBand(Modifier.outdent(MARGIN).padding(bottom = 12.dp), rows = 2)
-                Muted("Passo ${current + 1} di ${TITLES.size}")
+                Steps(current)
                 when (current) {
                     0 -> {
                         HouseholdFields(draft.profile, viewModel::profile)
-                        if (LocalContainer.current.account.enabled) TextButton({ signingIn = true }, Modifier.padding(top = 16.dp)) { Text("Ho già un account") }
+                        if (LocalContainer.current.account.enabled) TextButton({ signingIn = true }, Modifier.padding(top = Space.l).offset(x = (-10).dp)) { Text("Ho già un account") }
                     }
                     1 -> {
                         MoneyFields(draft.profile, viewModel::profile)
-                        problems.firstOrNull()?.let { Text(it, Modifier.padding(top = 12.dp), color = MaterialTheme.colorScheme.error) }
+                        problems.firstOrNull()?.let { Notice(it, Modifier.padding(top = Space.m), tone = NoticeTone.PROBLEM) }
                     }
                     2 -> TasteFields(draft.profile, catalog, viewModel::profile)
                     3 -> FoodFields(draft.profile, catalog, viewModel::profile)
                     else -> {
                         Text(
                             "Segna i prodotti base che hai in casa: non finiranno nella lista. Gli altri si aggiungono dopo, dal profilo.",
-                            Modifier.padding(vertical = 12.dp), style = MaterialTheme.typography.bodyLarge,
+                            Modifier.padding(vertical = Space.m), style = MaterialTheme.typography.bodyLarge,
                         )
                         Choices(Pantry.BASICS, { it in draft.basics }, { catalog.ingredient(it).name }, viewModel::toggleBasic, multiple = true)
                     }
@@ -137,4 +144,15 @@ fun OnboardingScreen(viewModel: OnboardingViewModel = appViewModel { OnboardingV
             }
         }
     }
+}
+
+/** A che punto si è: un tratto per passo, e lo stesso a parole. */
+@Composable
+private fun Steps(current: Int) = Column(Modifier.padding(bottom = Space.s), Arrangement.spacedBy(Space.s)) {
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
+        for (step in TITLES.indices) Box(
+            Modifier.weight(1f).height(4.dp).background(if (step <= current) LocalTones.current.copper else MaterialTheme.colorScheme.outlineVariant, CircleShape),
+        )
+    }
+    Muted("Passo ${current + 1} di ${TITLES.size}")
 }

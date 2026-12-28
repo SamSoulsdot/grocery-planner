@@ -12,6 +12,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import it.groceryplanner.app.ui.components.Heading
 import it.groceryplanner.app.ui.components.Muted
+import it.groceryplanner.app.ui.components.Panel
+import it.groceryplanner.app.ui.components.ruled
+import it.groceryplanner.app.ui.theme.LocalTones
+import it.groceryplanner.app.ui.theme.Space
 import it.groceryplanner.core.model.DailyReference
 import it.groceryplanner.core.model.Nutrition
 import it.groceryplanner.core.model.NutritionGoal
@@ -29,9 +33,13 @@ fun NutritionFacts(nutrition: Nutrition, note: String?, goals: Set<NutritionGoal
         "Energia" to "${nutrition.kcal.roundToInt()} kcal", "Proteine" to grams(nutrition.protein), "Carboidrati" to grams(nutrition.carbs),
         "di cui zuccheri" to grams(nutrition.sugars), "Grassi" to grams(nutrition.fat), "di cui saturi" to grams(nutrition.saturated), "Fibre" to grams(nutrition.fiber),
     )
-    for ((name, value) in main) Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), Arrangement.SpaceBetween) {
-        Text(name, Modifier.padding(start = if (name.startsWith("di cui")) 16.dp else 0.dp), style = MaterialTheme.typography.bodyLarge)
-        Text(value, style = MaterialTheme.typography.titleMedium)
+    Panel {
+        for ((name, value) in main) Row(
+            Modifier.fillMaxWidth().ruled(MaterialTheme.colorScheme.outlineVariant, if (name.startsWith("di cui")) 32.dp else Space.l).padding(horizontal = Space.l, vertical = 9.dp), Arrangement.SpaceBetween,
+        ) {
+            Text(name, Modifier.padding(start = if (name.startsWith("di cui")) Space.l else 0.dp), style = MaterialTheme.typography.bodyLarge)
+            Text(value, style = MaterialTheme.typography.titleSmall, color = LocalTones.current.heading)
+        }
     }
     val rich = listOf(
         "vitamina A" to nutrition.vitaminA / DailyReference.VITAMIN_A, "vitamina C" to nutrition.vitaminC / DailyReference.VITAMIN_C,
@@ -41,7 +49,7 @@ fun NutritionFacts(nutrition: Nutrition, note: String?, goals: Set<NutritionGoal
     ).filter { it.second >= SOURCE_OF }.sortedByDescending { it.second }
     if (rich.isNotEmpty()) Text(
         "Copre di una giornata: " + rich.joinToString(", ") { (name, share) -> "$name ${percent(share)}" } + ".",
-        Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyLarge,
+        Modifier.padding(top = Space.m), style = MaterialTheme.typography.bodyLarge,
     )
     val fits = goals.filter { it.score(nutrition) >= GOOD_FIT }
     if (fits.isNotEmpty()) Text("Adatta ai tuoi obiettivi: ${fits.joinToString(", ") { it.label.lowercase() }}.", Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge)

@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:autoMirrored="true"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+  <group android:translateY="960">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M198-140q-24 0-41-17q-17-17-17-41v-564q0-24 17-41q17-17 41-17h282v45h-282q-5 0-9 4q-4 4-4 9v564q0 5 4 9q4 4 9 4h282v45h-282zM668-328l-33-32l98-97h-369v-46h367l-97-97l33-33l153 154l-152 151z"/>
+  </group>
+</vector>
