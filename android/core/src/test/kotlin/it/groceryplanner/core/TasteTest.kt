@@ -154,7 +154,8 @@ class TasteTest {
         val known = catalog.ingredients.keys
         assertEquals(emptySet(), (Planner.BASES.keys + Planner.MEATLESS.keys) - known, "ingredienti che il catalogo non ha")
         fun base(recipe: Recipe) = recipe.ingredients.mapNotNull { row -> Planner.BASES[row.ingredientId]?.let { it to (row.amount ?: 0.0) } }.maxByOrNull { it.second }?.first
-        val profiles = listOf(richProfile, richProfile.copy(cuisines = setOf(CuisineFamily.ITALIAN)), Profile(cuisines = setOf(CuisineFamily.ITALIAN, CuisineFamily.MEDITERRANEAN)))
+        val profiles = listOf(richProfile, richProfile.copy(cuisines = setOf(CuisineFamily.ITALIAN)), Profile(cuisines = setOf(CuisineFamily.ITALIAN, CuisineFamily.MEDITERRANEAN))) +
+            NutritionGoal.entries.map { Profile(weeklyBudgetCents = 9_000, cuisines = setOf(CuisineFamily.ITALIAN, CuisineFamily.MEDITERRANEAN), goals = setOf(it)) }
         for (profile in profiles) for (seed in 0..3) {
             val days = plan(profile, seed = seed).plan.meals.filter { it.slot.type != MealType.BREAKFAST }.groupBy { it.slot.day }.values
             val twice = days.count { day -> day.mapNotNull { base(catalog.recipes.getValue(it.recipeId!!)) }.let { it.size > it.toSet().size } }

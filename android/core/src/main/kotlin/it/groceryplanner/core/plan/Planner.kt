@@ -479,13 +479,13 @@ class Planner(
         const val OTHER_CUISINE = 2_500.0
         const val RECENT_MAIN = 1_500.0
         const val RECENT_BREAKFAST = 150.0
-        const val GOAL = 900.0
+        const val GOAL = 1400.0
         const val SAME_CUISINE = 60.0
         const val SAME_MAIN = 90.0
         const val SAME_BASE = 90.0
 
         /** Due piatti di pasta, o di riso, a pranzo e a cena dello stesso giorno: solo se non c'è di meglio. */
-        const val SAME_DAY_BASE = 300.0
+        const val SAME_DAY_BASE = 600.0
         const val WEEKLY_MAIN = 40.0
         const val WEEKLY_BASE = 35.0
         const val WEEKLY_FAMILY = 45.0
