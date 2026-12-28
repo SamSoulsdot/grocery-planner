@@ -30,7 +30,7 @@ settimane di fila da 14 pasti, con budget ampio, danno 56 piatti diversi.
 
 ## Test
 
-Ultima esecuzione completa: 28 dicembre 2026 per l'app, 27 dicembre per catalogo e database, che non sono cambiati.
+Ultima esecuzione completa: 28 dicembre 2026. Le prove sul progetto Supabase reale sono del 27 dicembre.
 
 | Suite | Superati | Falliti |
 |---|---|---|

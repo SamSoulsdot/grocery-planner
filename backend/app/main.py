@@ -35,7 +35,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         yield
         database.close()
 
-    app = FastAPI(title="Grocery Planner API", version="0.3.0", lifespan=lifespan)
+    app = FastAPI(title="Grocery Planner API", version="0.4.0", lifespan=lifespan)
     app.state.settings, app.state.database, app.state.verifier = settings, database, TokenVerifier(settings)
     app.add_middleware(GZipMiddleware, minimum_size=2048)
     if origins := [o.strip() for o in settings.cors_origins.split(",") if o.strip()]:
